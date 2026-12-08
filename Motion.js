@@ -71,5 +71,18 @@ if(!reduce&&settings.page===0){
   const onKey=e=>{if(intro.classList.contains("out"))return;e.preventDefault();e.stopImmediatePropagation();close();document.removeEventListener("keydown",onKey,true);};
   document.addEventListener("keydown",onKey,true);
 }
-render();
+/* טלפון: שם הפרק בין החצים, והחלקה באצבע למעבר בין מסכים */
+const now=document.createElement("span");now.className="mx-now";
+const arrows=document.querySelector(".arrows");arrows.insertBefore(now,document.getElementById("next"));
+function updateNow(){const t=textCopy(),pos=sequence.indexOf(settings.page);
+  now.innerHTML=t.names[settings.page]+'<small dir="ltr">'+(pos+1)+' / '+sequence.length+'</small>';}
+new MutationObserver(updateNow).observe(document.getElementById("count"),{childList:true,characterData:true,subtree:true});
+let tx=0,ty=0,tOk=false;
+document.addEventListener("touchstart",e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;
+  tOk=e.touches.length===1&&!e.target.closest(".route,.brand-picker,.product-tabs,.tabs,select,video,dialog,.mx-intro");},{passive:true});
+document.addEventListener("touchend",e=>{if(!tOk)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+  if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*0.6)return;
+  const forward=settings.lang==="he"?dx>0:dx<0;advance(forward?1:-1);},{passive:true});
+
+render();updateNow();
 })();
