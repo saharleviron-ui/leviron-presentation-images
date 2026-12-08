@@ -123,17 +123,34 @@ function weld(intro){
   (async()=>{await wait(1700);while(alive()){await pass("he");await pass("en");}})();
 }
 
-/* פתיחה קולנועית — פעם אחת לכל פתיחה, לחיצה מדלגת */
+/* פתיחה קולנועית.
+   נגיעה ראשונה: עוברים למסך מלא והפתיחה מתחילה מחדש, כדי לראות אותה במסך מלא.
+   נגיעה שנייה (או כשאין תמיכה במסך מלא, למשל באייפון): נכנסים למצגת. */
 if(!reduce&&settings.page===0){
-  const intro=document.createElement("div");intro.className="mx-intro";intro.setAttribute("aria-hidden","true");
-  intro.innerHTML='<span class="flare"></span><span class="bar"></span><div class="stack"><div class="gaugebox"><img class="gimg" src="'+media.gauge+'" alt=""><svg class="gneedle" viewBox="0 0 712 915"><defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d41"/><stop offset=".5" stop-color="#0c0d0e"/><stop offset="1" stop-color="#000"/></linearGradient></defs><g transform="translate(355 354)"><path transform="translate(3 6)" opacity=".22" d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="#000"/><path d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="url(#ng)"/></g></svg><img class="ghub" src="'+media.hub+'" alt=""></div><div class="plate"><span class="shade"></span><span class="rv a"></span><span class="rv b"></span><span class="rv c"></span><span class="rv d"></span><span class="light"></span><div class="txt"><div class="win"><div class="inner"><span class="cold"></span><span class="hot"></span></div></div></div><span class="torch"></span><span class="serial" dir="ltr">EST. 1984 · ISRAEL</span><div class="sparks"></div></div></div>';
-  document.body.appendChild(intro);
-  const close=()=>{if(intro.classList.contains("out"))return;
-    /* הלחיצה שנכנסת למצגת פותחת גם מסך מלא (כשהדפדפן תומך) */
-    if(document.fullscreenEnabled&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});intro.classList.add("out");last="";render();setTimeout(()=>intro.remove(),790);};
-  weld(intro);
-  intro.addEventListener("click",close);
-  const onKey=e=>{if(intro.classList.contains("out"))return;e.preventDefault();e.stopImmediatePropagation();close();document.removeEventListener("keydown",onKey,true);};
+  let fsDone=!document.fullscreenEnabled;
+  function makeIntro(){
+    const intro=document.createElement("div");intro.className="mx-intro";intro.setAttribute("aria-hidden","true");
+    intro.innerHTML='<span class="flare"></span><span class="bar"></span><div class="stack"><div class="gaugebox"><img class="gimg" src="'+media.gauge+'" alt=""><svg class="gneedle" viewBox="0 0 712 915"><defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d41"/><stop offset=".5" stop-color="#0c0d0e"/><stop offset="1" stop-color="#000"/></linearGradient></defs><g transform="translate(355 354)"><path transform="translate(3 6)" opacity=".22" d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="#000"/><path d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="url(#ng)"/></g></svg><img class="ghub" src="'+media.hub+'" alt=""></div><div class="plate"><span class="shade"></span><span class="rv a"></span><span class="rv b"></span><span class="rv c"></span><span class="rv d"></span><span class="light"></span><div class="txt"><div class="win"><div class="inner"><span class="cold"></span><span class="hot"></span></div></div></div><span class="torch"></span><span class="serial" dir="ltr">EST. 1984 · ISRAEL</span><div class="sparks"></div></div></div>';
+    document.body.appendChild(intro);
+    weld(intro);
+    return intro;
+  }
+  let intro=makeIntro(),busy=false;
+  function enterDeck(){
+    if(intro.classList.contains("out"))return;
+    intro.classList.add("out");last="";render();const old=intro;setTimeout(()=>old.remove(),790);
+    document.removeEventListener("click",onTap,true);document.removeEventListener("keydown",onKey,true);
+  }
+  async function onFirst(){
+    fsDone=true;busy=true;
+    try{await document.documentElement.requestFullscreen();}catch(e){busy=false;return enterDeck();}
+    const old=intro;intro=makeIntro();old.remove();   /* מתחילים את הפתיחה מההתחלה */
+    setTimeout(()=>busy=false,400);
+  }
+  function act(){if(busy)return;if(!fsDone&&!document.fullscreenElement)onFirst();else enterDeck();}
+  function onTap(e){if(!e.target.closest(".mx-intro"))return;e.preventDefault();e.stopImmediatePropagation();act();}
+  function onKey(e){if(intro.classList.contains("out"))return;e.preventDefault();e.stopImmediatePropagation();act();}
+  document.addEventListener("click",onTap,true);
   document.addEventListener("keydown",onKey,true);
 }
 /* טלפון: שם הפרק בין החצים, והחלקה באצבע למעבר בין מסכים */
