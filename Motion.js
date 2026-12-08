@@ -58,7 +58,16 @@ function animate(){
     s.style.setProperty("--dx",(Math.random()*80-40)+"px");s.style.animationDelay=(Math.random()*3.2)+"s";fin.appendChild(s);}
 }
 let last="";
-new MutationObserver(()=>{const key=settings.page+"|"+settings.lang;
+/* מסך מלא בטלפון: כפתור השפה מתקצר לשתי אותיות */
+function compactHeader(){
+  const small=document.fullscreenElement&&innerWidth<=700,lang=document.getElementById("language"),fs=document.getElementById("fullscreen"),t=textCopy();
+  lang.textContent=small?(settings.lang==="he"?"EN":"עב"):t.language;
+  lang.setAttribute("aria-label",t.language);
+  if(small)fs.textContent=settings.lang==="he"?"יציאה":"Exit";
+}
+document.addEventListener("fullscreenchange",()=>setTimeout(compactHeader,0));
+addEventListener("resize",compactHeader);
+new MutationObserver(()=>{compactHeader();const key=settings.page+"|"+settings.lang;
   if(key!==last){last=key;animate();}}).observe(stage,{childList:true});
 
 /* פתיחה קולנועית — פעם אחת לכל פתיחה, לחיצה מדלגת */
