@@ -90,3 +90,78 @@ button:active:not(:disabled){transform:scale(.97)}
 .stats-grid .metric b{font-size:clamp(28px,2.9vw,48px);text-align:start}
 .stats-grid .metric span{font-size:15px;margin-top:4px}
 @media (max-width:900px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ================= אנימציה לכל סוג תמונה =================
+   כל אנימציה רצה כשהתמונה מופיעה על המסך (גם בהחלפת מותג או מוצר) */
+
+/* 1. הקרנף בפתיחה — "זרקור": עיגול אור נפתח מהמרכז והמצלמה מתרחקת */
+.heroImage:not(.filmFrame) img{animation:imSpot 1.6s var(--ease-out) .3s both}
+@keyframes imSpot{from{clip-path:circle(0% at 55% 40%);transform:scale(1.18);filter:brightness(1.6) saturate(.6)}
+ 60%{filter:brightness(1.15) saturate(1)}to{clip-path:circle(150% at 55% 40%);transform:none;filter:none}}
+
+/* 2. תמונות מוצר — "עולה מהרצפה": המוצר מתרומם מתוך הילה כתומה */
+.product-image{position:relative;overflow:hidden;isolation:isolate}
+.product-image::before{content:"";position:absolute;inset:auto 10% 4% 10%;height:26%;border-radius:50%;background:radial-gradient(ellipse,#ff7a0066,transparent 70%);z-index:-1;opacity:0;animation:imGlow 1.1s var(--ease-out) .25s forwards}
+@keyframes imGlow{to{opacity:1}}
+.product-image img{animation:imRise .95s var(--ease-out) both;animation-delay:calc(.2s + var(--k,0)*.14s)}
+.product-card:nth-child(2) .product-image img{--k:1}
+@keyframes imRise{from{opacity:0;transform:translateY(26px) scale(.9);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+/* הבזק מתכתי שעובר על המוצר */
+.product-image::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff55 50%,transparent 65%);transform:translateX(-130%);animation:imSweep 1.2s var(--ease-in-out) .9s forwards;pointer-events:none}
+@keyframes imSweep{to{transform:translateX(130%)}}
+
+/* 3. תמונת מותג גדולה — חשיפה אלכסונית כמו הבאנר הכתום, ואחריה זום איטי */
+.brand-image-button{overflow:hidden;position:relative}
+.brand-image-button img{animation:imSlash .9s var(--ease-in-out) both,imKen 14s linear .9s both}
+@keyframes imSlash{from{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}to{clip-path:polygon(-20% 0,100% 0,100% 100%,0 100%)}}
+[dir=ltr] .brand-image-button img{animation-name:imSlashL,imKen}
+@keyframes imSlashL{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}}
+@keyframes imKen{from{transform:scale(1)}to{transform:scale(1.07)}}
+.brand-image-button::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 46%,#ff7a00 46% 49%,transparent 49%);transform:translateX(110%);animation:imBand .9s var(--ease-in-out) forwards}
+[dir=ltr] .brand-image-button::after{transform:translateX(-110%)}
+@keyframes imBand{to{transform:translateX(-120%)}}
+[dir=ltr] .brand-image-button::after{animation-name:imBandL}
+@keyframes imBandL{to{transform:translateX(120%)}}
+
+/* 4. לוח הקרנף במסך "המותגים שצומחים איתנו" — נכנס בעומק */
+.portfolio-art>img{animation:imDepth 1.2s var(--ease-out) .2s both}
+@keyframes imDepth{from{opacity:0;transform:perspective(900px) rotateY(-18deg) scale(.92);filter:brightness(.4)}to{opacity:1;transform:none;filter:none}}
+
+/* 5. לוגואים של מותגי הייבוא — "לוח תצוגה" שמתהפך אחד אחרי השני */
+.portfolio-logos>div{perspective:600px}
+.portfolio-logos img{transform-origin:50% 0;animation:imFlap .8s var(--ease-out) both}
+.portfolio-logos>div:nth-child(1) img{animation-delay:.15s}.portfolio-logos>div:nth-child(2) img{animation-delay:.27s}
+.portfolio-logos>div:nth-child(3) img{animation-delay:.39s}.portfolio-logos>div:nth-child(4) img{animation-delay:.51s}
+.portfolio-logos>div:nth-child(5) img{animation-delay:.63s}.portfolio-logos>div:nth-child(6) img{animation-delay:.75s}
+@keyframes imFlap{from{opacity:0;transform:rotateX(-95deg)}70%{transform:rotateX(8deg)}to{opacity:1;transform:none}}
+
+/* 6. לוגואים בגלריית המותגים — הופעה מדורגת עדינה */
+.brand-picker .choice img,.brand-picker .choice b{animation:imPop .5s var(--ease-out) both;animation-delay:calc(var(--n,0)*40ms + 100ms)}
+@keyframes imPop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+
+/* 7. תמונות סרטונים — "מסך קולנוע": פסים שחורים נפתחים מלמעלה ומלמטה */
+.demo-thumb img{animation:imCinema .9s var(--ease-in-out) both;animation-delay:calc(var(--n,0)*90ms + 250ms)}
+@keyframes imCinema{from{clip-path:inset(50% 0 50% 0);filter:brightness(2)}to{clip-path:inset(0 0 0 0);filter:none}}
+
+/* 8. סרטון הסיום — "מקרן": הבהוב קצר ואז זום קולנועי איטי */
+.filmFrame img{animation:imProjector 1.3s linear .3s both,imKen 18s linear 1.6s both}
+@keyframes imProjector{0%{opacity:0}10%{opacity:.7}14%{opacity:.15}22%{opacity:.85}26%{opacity:.4}40%,100%{opacity:1}}
+.filmFrame::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,#000a 100%)}
+
+/* 9. לוגו KARNAF בסיום — "חותמת" */
+.karnafLockup{animation:imStamp .7s var(--ease-out) .4s both}
+@keyframes imStamp{from{opacity:0;transform:scale(1.5) rotate(-8deg)}60%{opacity:1;transform:scale(.96) rotate(1deg)}to{transform:none}}
+
+/* 10. תמונה מוגדלת — נפתחת מהמרכז */
+#brand-preview[open] img{animation:imZoom .45s var(--ease-out) both}
+@keyframes imZoom{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+
+/* הטיה תלת־ממדית לפי העכבר — רק במחשב */
+.mx-tilt{transition:transform .5s var(--ease-out);transform-style:preserve-3d;will-change:transform}
+
+@media (prefers-reduced-motion:reduce){
+ .heroImage img,.product-image img,.brand-image-button img,.portfolio-art>img,.portfolio-logos img,.brand-picker .choice img,.brand-picker .choice b,.demo-thumb img,.filmFrame img,.karnafLockup,#brand-preview[open] img{animation:imFade .3s ease both!important;clip-path:none!important}
+ .product-image::after,.product-image::before,.brand-image-button::after{display:none}
+ .mx-tilt{transform:none!important}
+}
+@keyframes imFade{from{opacity:0}}

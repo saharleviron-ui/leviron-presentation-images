@@ -93,5 +93,20 @@ document.addEventListener("touchend",e=>{if(!tOk)return;const t=e.changedTouches
   if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*0.6)return;
   const forward=settings.lang==="he"?dx>0:dx<0;advance(forward?1:-1);},{passive:true});
 
-render();updateNow();
+/* מספור לתמונות לצורך דירוג, והטיה תלת־ממדית לפי העכבר */
+const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+function prepImages(){
+  stage.querySelectorAll(".demo-card").forEach((c,i)=>c.querySelector(".demo-thumb img")?.style.setProperty("--n",i));
+  stage.querySelectorAll(".brand-picker .choice").forEach((c,i)=>{const el=c.querySelector("img,b");el&&el.style.setProperty("--n",Math.min(i,14));});
+  if(!fine||reduce)return;
+  stage.querySelectorAll(".heroImage:not(.filmFrame),.product-image,.brand-image-button,.portfolio-art").forEach(el=>{
+    if(el.dataset.tilt)return;el.dataset.tilt=1;el.classList.add("mx-tilt");
+    el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transition="transform .12s linear";el.style.transform="perspective(1000px) rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg) scale(1.015)";});
+    el.addEventListener("pointerleave",()=>{el.style.transition="";el.style.transform="";});
+  });
+}
+new MutationObserver(prepImages).observe(stage,{childList:true});
+
+render();updateNow();prepImages();
 })();
