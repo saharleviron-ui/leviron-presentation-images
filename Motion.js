@@ -1,0 +1,73 @@
+/* ===== שכבת אנימציה — מצגת לוירון ===== */
+(function(){
+"use strict";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const stage=document.getElementById("stage");
+
+/* מחזיר את מסך "לוירון במבט אחד" לרצף, אחרי פרקי הסיפור */
+if(!sequence.includes(1)) sequence.splice(sequence.indexOf(11)+1,0,1);
+
+/* מגב כתום במעבר בין מסכים */
+const wipe=document.createElement("div");wipe.className="mx-wipe";document.body.appendChild(wipe);
+const baseGo=go;
+go=function(i){
+  if(!sequence.includes(i)||i===settings.page)return;
+  if(reduce){baseGo(i);return;}
+  wipe.classList.remove("run");void wipe.offsetWidth;wipe.classList.add("run");
+  setTimeout(()=>baseGo(i),170);
+};
+
+/* כניסה מדורגת של אלמנטים */
+const pick=[".chapter",".lede",".cta",".metric",".slab",".row",".tabs .choice",".domain-copy",".product-card",".demo-card",".switch",".portfolio-text",".brand-sidebar",".brand-picker .choice",".steps-route button",".brand-detail .hint"];
+function countUp(el){
+  const m=el.textContent.match(/\d[\d,]*/);if(!m)return;
+  const target=parseInt(m[0].replace(/,/g,""),10);if(!target)return;
+  const from=target>1900&&target<2100?target-25:0;
+  const pre=el.textContent.slice(0,m.index),post=el.textContent.slice(m.index+m[0].length);
+  el.classList.add("mx-count");const t0=performance.now(),dur=1000;
+  (function step(now){const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
+    el.textContent=pre+Math.round(from+(target-from)*e).toLocaleString("en-US").replace(/,/g,target>1900&&target<2100?"":",")+post;
+    if(p<1)requestAnimationFrame(step);})(t0);
+}
+function animate(){
+  if(reduce)return;
+  const h1=stage.querySelector("h1");
+  if(h1&&!h1.querySelector(".mx-mask")){h1.classList.add("mx-title");h1.innerHTML='<span class="mx-mask">'+h1.innerHTML+'</span>';}
+  let i=0;
+  stage.getAnimations().forEach(a=>a.cancel());
+  stage.querySelectorAll(pick.join(",")).forEach(el=>{el.classList.add("mx");el.style.setProperty("--i",Math.min(i++,10));});
+  stage.querySelectorAll(".heroImage,.story-card,.portfolio-art,.brand-figure,.category-brand-feature,.product-panel:not(:has(.product-card))").forEach(el=>{el.classList.add("mx-side");});
+  setTimeout(()=>stage.querySelectorAll(".metric b bdi,.metric b:not(:has(bdi)),.story-card strong").forEach(countUp),350);
+  /* פס התקדמות בפרקי הסיפור */
+  const route=stage.querySelector(".steps-route");
+  if(route){const bar=document.createElement("span");bar.className="mx-progress";route.appendChild(bar);
+    const n=route.querySelectorAll("button").length,cur=[...route.querySelectorAll("button")].findIndex(b=>b.hasAttribute("aria-current"));
+    bar.style.setProperty("--from",cur/n);requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.transform="scaleX("+((cur+1)/n)+")"));}
+  /* תצוגה מקדימה של סרטון במעבר עכבר */
+  stage.querySelectorAll(".demo-card[data-film]").forEach(card=>{
+    const clip=fieldClips.find(c=>c.key===card.dataset.film);if(!clip)return;
+    card.addEventListener("mouseenter",()=>{let v=card.querySelector("video");
+      if(!v){v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.src=clip.source;card.querySelector(".demo-thumb").appendChild(v);}
+      v.play().catch(()=>{});});
+    card.addEventListener("mouseleave",()=>card.querySelector("video")?.pause());
+  });
+  /* ניצוצות בסיום */
+  const fin=stage.querySelector(".finale");
+  if(fin)for(let k=0;k<14;k++){const s=document.createElement("span");s.className="mx-spark";
+    s.style.left=(40+Math.random()*55)+"%";s.style.top=(55+Math.random()*40)+"%";
+    s.style.setProperty("--dx",(Math.random()*80-40)+"px");s.style.animationDelay=(Math.random()*3.2)+"s";fin.appendChild(s);}
+}
+let last="";
+new MutationObserver(()=>{const key=settings.page+"|"+settings.lang;
+  if(key!==last){last=key;animate();}}).observe(stage,{childList:true});
+
+/* פתיחה קולנועית — פעם אחת לכל פתיחה, לחיצה מדלגת */
+if(!reduce&&settings.page===0){
+  const intro=document.createElement("div");intro.className="mx-intro";intro.setAttribute("aria-hidden","true");
+  intro.innerHTML='<span class="flare"></span><span class="bar"></span><span class="lock"><img src="'+media.karnaf+'" alt=""><i></i><img src="'+media.lev+'" alt=""></span><span class="tag">'+tagline[settings.lang]+'</span>';
+  document.body.appendChild(intro);
+  const close=()=>{if(intro.classList.contains("out"))return;intro.classList.add("out");last="";render();setTimeout(()=>intro.remove(),400);};
+  intro.addEventListener("click",close);setTimeout(close,2300);
+}
+render();
+})();

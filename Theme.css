@@ -1,0 +1,81 @@
+/* ===== עיצוב בסגנון פוסטר KARNAF | Leviron =====
+   שחור-כתום-כרום · כותרות כרום · באנר כתום אלכסוני · סדנה חשוכה עם הבזקים כתומים
+   פסי אזהרה · רצפת פח מחורץ · קופסאות כתומות זוהרות */
+:root{--bg:#0d0f11;--panel:#17191c;--raised:#202327;--ink:#ffffff;--muted:#c9ced3;--accent:#ff7a00;--accent2:#ffa53a;--edge:#3a3f45;--black:#0b0b0c;
+ --chrome:linear-gradient(180deg,#ffffff 0%,#f3f5f7 30%,#a7b0b8 48%,#5d666e 52%,#e9edf0 68%,#ffffff 100%);
+ --orange:linear-gradient(180deg,#ffb24a 0%,#ff7a00 45%,#e85d00 100%);
+ --hazard:repeating-linear-gradient(-45deg,#ff7a00 0 14px,#0b0b0c 14px 28px)}
+body{font-family:"Heebo",Arial,sans-serif;background:
+  radial-gradient(ellipse 45% 40% at 85% 12%,#ff7a0040,transparent 70%),
+  radial-gradient(ellipse 40% 45% at 8% 70%,#ff6a0030,transparent 70%),
+  radial-gradient(circle at 50% 120%,#ff7a0026,transparent 55%),#0d0f11}
+body::before{opacity:.42!important;filter:contrast(1.15) saturate(1.2)}
+/* בוקה והבזקים */
+body::after{content:"";position:fixed;inset:auto 0 0 0;height:26vh;z-index:-1;pointer-events:none;
+ background:linear-gradient(180deg,#0d0f11 0%,#0d0f1100 35%),
+  repeating-linear-gradient(45deg,#ffffff0d 0 2px,transparent 2px 22px),
+  repeating-linear-gradient(-45deg,#ffffff0d 0 2px,transparent 2px 22px),
+  linear-gradient(180deg,#1a1c1f,#2a2d31);
+ -webkit-mask:linear-gradient(180deg,transparent,#000 40%);mask:linear-gradient(180deg,transparent,#000 40%)}
+/* כותרת עליונה: לוגו כפול */
+body>header{background:linear-gradient(180deg,#000,#0b0c0ecc);border-bottom:0;position:relative}
+body>header::after{content:"";position:absolute;inset:auto 0 -3px 0;height:3px;background:var(--orange);box-shadow:0 0 18px #ff7a00aa}
+body .logo{background:#fff;border-radius:6px;box-shadow:0 0 0 2px #ff7a0055}
+.mx-lockup{display:flex;align-items:center;gap:14px}
+.mx-lockup img.k{height:42px;width:auto;border-radius:4px}
+.mx-lockup i{width:2px;height:34px;background:#ffffff55}
+/* כותרת תחתונה עם פסי אזהרה */
+body>footer{background:#000;position:relative}
+body>footer::before{content:"";position:absolute;inset:-9px 0 auto 0;height:9px;background:var(--hazard)}
+body .route button[aria-current=step]{color:#000;background:var(--orange);border-radius:4px;font-weight:800;border-color:transparent}
+body .route button:hover{color:#fff}
+body .arrows button{background:var(--orange);color:#000;border:0;font-weight:900}
+/* כותרות כרום */
+body h1,body h1 .mx-mask{font-family:"Heebo",Arial,sans-serif;font-weight:900;letter-spacing:-.02em;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #2a2e33) drop-shadow(0 6px 14px #000c)}
+body h1{line-height:1.08}
+body h2{font-weight:900}
+body .lede{color:#e8ebee;font-weight:500}
+/* באנר כתום אלכסוני לתווית הפרק */
+body .chapter{display:inline-block;background:var(--orange);color:#000;font-weight:900;font-size:clamp(15px,1.3vw,20px);padding:6px 22px 7px;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);box-shadow:0 0 20px #ff7a0066;letter-spacing:0}
+body .chapter.mx::after{display:none}
+/* כפתורים */
+body .primary{background:var(--orange);color:#000;border:0;font-weight:900;border-radius:6px;box-shadow:0 0 0 1px #ffd08a inset,0 6px 0 #a84300,0 10px 24px #ff7a0055;transition:transform .16s cubic-bezier(.23,1,.32,1),box-shadow .16s ease}
+@media (hover:hover) and (pointer:fine){body .primary:hover{background:var(--orange);transform:translateY(-2px);box-shadow:0 0 0 1px #ffd08a inset,0 8px 0 #a84300,0 14px 30px #ff7a0088}}
+body .ghost{border-color:#5b6168;background:#ffffff0a}
+body .lightButton{background:linear-gradient(180deg,#fff,#cfd5da);border:0;color:#000;font-weight:800;box-shadow:0 4px 0 #7f878e}
+/* כרטיסים וקופסאות: פלדה כהה עם מסגרת כתומה זוהרת */
+body .slab,body .panelBody,body .story-card{background:linear-gradient(160deg,#24272b 0%,#121416 100%);color:#fff;border:2px solid #ff7a00;border-radius:12px;box-shadow:0 0 0 1px #000,0 0 28px #ff7a0040,inset 0 1px 0 #ffffff22}
+body .slab .hint,body .panelBody .hint,body .row span{color:#c9ced3}
+body .row{border-top-color:#ffffff22}
+body .row b{color:#ffa53a}
+body .story-card{border-inline-start-width:2px}
+body .story-card strong{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
+body .story-card .chapter{font-size:14px}
+/* מספרים: קופסאות מחיר זוהרות */
+body .metric{background:var(--orange);border:0!important;border-radius:10px;padding:12px 14px 10px!important;box-shadow:0 0 0 2px #ffd08a inset,0 6px 0 #8a3700,0 0 26px #ff7a0055;position:relative;overflow:hidden}
+body .metric::before{content:"";position:absolute;inset:0 0 55% 0;background:linear-gradient(180deg,#ffffff40,transparent)}
+body .metric b{color:#fff!important;font-weight:900;text-shadow:0 3px 0 #8a3700,0 6px 12px #0006;position:relative}
+body .metric span{color:#1a0c00!important;font-weight:800;position:relative}
+body .metrics{border-top:0}
+/* לשוניות ובחירה */
+body .choice{background:linear-gradient(180deg,#25282c,#16181b);border-color:#41464c;font-weight:800}
+body .choice[aria-selected=true]{background:var(--orange);color:#000;border-color:#ffd08a}
+body .brand-picker .choice{background:#fff}
+body .brand-picker .choice[aria-selected=true]{background:#fff;border:3px solid #ff7a00;box-shadow:0 0 16px #ff7a00aa}
+body .brand-sidebar{background:#0f1113;border-color:#ff7a0066}
+/* כרטיסי מוצר ווידאו */
+body .product-card,body .demo-card{border:2px solid #3a3f45;border-radius:10px;background:#141618}
+body .product-card:hover,body .demo-card:hover{border-color:#ff7a00;box-shadow:0 0 26px #ff7a0066}
+body .play{background:var(--orange)!important;color:#000!important}
+body .equipment-brand{background:var(--orange);color:#000;font-weight:900}
+/* תגית מברשת */
+.mx-brush{display:inline-block;background:#fff;color:#000;font-weight:900;padding:6px 26px;margin-top:14px;clip-path:polygon(2% 18%,10% 0,96% 6%,100% 60%,94% 100%,6% 92%,0 70%);transform:rotate(-2deg);font-size:clamp(16px,1.5vw,22px)}
+/* הדגשה מתחת לכותרת */
+.heroImage{border:3px solid #ff7a00;box-shadow:0 0 40px #ff7a0055}
+body .notes{background:#000;border:2px solid #ff7a00}
+body .chapter{width:fit-content;max-width:100%;align-self:flex-start}
+body h1{font-size:clamp(44px,6vw,96px)}
+body .story-card strong{filter:drop-shadow(0 3px 0 #2a2e33)}
+body .brand-picker .choice b{color:#000}
+body .chapter:empty{display:none}
+body .primary:active{transform:scale(.97) translateY(2px);box-shadow:0 0 0 1px #ffd08a inset,0 3px 0 #a84300,0 6px 14px #ff7a0055}
