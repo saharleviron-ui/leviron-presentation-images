@@ -140,14 +140,14 @@ if(!reduce&&settings.page===0){
     intro.classList.add("out");last="";render();const old=intro;setTimeout(()=>old.remove(),790);
     document.removeEventListener("click",onTap,true);document.removeEventListener("keydown",onKey,true);
   }
-  /* נגיעה ראשונה: מסך מלא + הפתיחה רצה מההתחלה כ־5 שניות, ואז כניסה אוטומטית למצגת.
+  /* נגיעה ראשונה: מסך מלא + הפתיחה רצה מההתחלה כ־8 שניות, ואז כניסה אוטומטית למצגת.
      נגיעה נוספת בזמן ההרצה החוזרת נכנסת מיד. */
   function act(){
     if(replayed)return enterDeck();
     replayed=true;
     if(document.fullscreenEnabled&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
     const old=intro;intro=makeIntro();old.remove();
-    auto=setTimeout(enterDeck,5400);
+    auto=setTimeout(enterDeck,8000);
   }
   function onTap(e){if(!e.target.closest(".mx-intro"))return;e.preventDefault();e.stopImmediatePropagation();act();}
   function onKey(e){if(intro.classList.contains("out"))return;e.preventDefault();e.stopImmediatePropagation();act();}
