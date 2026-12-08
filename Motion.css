@@ -81,7 +81,7 @@ button:active:not(:disabled){transform:scale(.97)}
 .mx-intro .light{position:absolute;left:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;opacity:0;pointer-events:none;
  background:radial-gradient(circle,#ffb04a40,transparent 62%);z-index:1;will-change:transform,opacity;transition:opacity .3s}
 .mx-intro .sparks{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}
-.mx-intro .sparks i{position:absolute;opacity:0;width:8px;height:8px;margin:-4px;border-radius:50%;background:radial-gradient(circle,#fff3c4 0 22%,#ffb347 34%,#ff7a0000 70%);will-change:transform,opacity}
+.mx-intro .sparks i{position:absolute;opacity:0;width:8px;height:8px;margin:-4px;border-radius:50%;background:radial-gradient(circle,#fff3c4 0 22%,#ffb347 34%,#ff7a0000 70%)}
 .mx-intro .skip{position:absolute;bottom:clamp(22px,7vh,64px);left:0;right:0;margin-inline:auto;width:fit-content;color:#000;background:linear-gradient(180deg,#ffb24a,#ff7a00 45%,#e85d00);font-weight:900;font-size:clamp(16px,1.5vw,20px);padding:10px 26px;border-radius:6px;box-shadow:0 0 0 1px #ffd08a inset,0 5px 0 #8a3700,0 0 24px #ff7a0066;white-space:nowrap;opacity:0;animation:mxBallIn 0.86s var(--ease-out) 3.43s forwards}
 .mx-intro.out{animation:mxOut 0.71s var(--ease-out) forwards}
 @keyframes mxOut{to{opacity:0;visibility:hidden}}
@@ -195,10 +195,10 @@ button:active:not(:disabled){transform:scale(.97)}
 /* מד לחץ מעל לוחית הריתוך */
 .mx-intro .stack{gap:0}
 .mx-intro .gaugebox{position:relative;height:min(56vh,104vw);aspect-ratio:712/915;margin-bottom:-4.5%;z-index:0;
- opacity:0;transform:translateY(-26px) scale(.96);animation:mxBallIn 1s var(--ease-out) .5s forwards;}
+ opacity:0;transform:translateY(-26px) scale(.96);animation:mxBallIn .9s var(--ease-out) .3s forwards;}
 .mx-intro .gimg{filter:drop-shadow(0 24px 34px #000d)}
 .mx-intro .gaugebox>*{position:absolute;inset:0;width:100%;height:100%}
 .mx-intro .gneedle{transform-origin:49.86% 38.69%;will-change:transform;backface-visibility:hidden}
 .mx-intro .ghub{width:9.7%;height:auto;inset:auto;left:45.1%;top:34.97%}
-.mx-intro .plate{z-index:1;animation-delay:1.2s}
+.mx-intro .plate{z-index:1;animation-delay:.9s}
 @media (max-width:700px){.mx-intro .gaugebox{height:min(44vh,100vw)}}

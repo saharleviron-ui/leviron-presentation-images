@@ -78,11 +78,11 @@ function weld(intro){
         sparkBox=plate.querySelector(".sparks"),nd=intro.querySelector(".gneedle");
   const alive=()=>document.body.contains(intro)&&!intro.classList.contains("out");
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
-  const EZ="cubic-bezier(.65,0,.35,1)",ez=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+  const EZ="linear",ez=p=>p;
   const A0=138.7,SW=264.7,MAX=25,TOP=20,deg=v=>"rotate("+(A0+v/MAX*SW).toFixed(2)+"deg)";
   nd.style.transform=deg(0);
   /* מאגר ניצוצות קבוע — בלי יצירה ומחיקה של אלמנטים בזמן אמת */
-  const pool=[];for(let i=0;i<90;i++){const s=document.createElement("i");sparkBox.appendChild(s);pool.push(s);}let pi=0;
+  const pool=[];for(let i=0;i<60;i++){const s=document.createElement("i");sparkBox.appendChild(s);pool.push(s);}let pi=0;
   function spark(x,y,spread,power){const s=pool[pi++%pool.length];
     const a=-Math.PI/2+(Math.random()-.5)*spread,v=(40+Math.random()*90)*power,vx=Math.cos(a)*v,vy=Math.sin(a)*v;
     s.style.left=x+"px";s.style.top=y+"px";
@@ -99,13 +99,13 @@ function weld(intro){
     hot.textContent=cold.textContent=tagline[lang];txt.style.fontSize="";
     const pr=plate.getBoundingClientRect(),room=pr.width-70;let tr=txt.getBoundingClientRect();
     if(tr.width>room){txt.style.fontSize=(parseFloat(getComputedStyle(txt).fontSize)*room/tr.width)+"px";tr=txt.getBoundingClientRect();}
-    const x0=(he?tr.right:tr.left)-pr.left,x1=(he?tr.left:tr.right)-pr.left,y=tr.top-pr.top+tr.height*.55,dur=he?2600:2900;
+    const x0=(he?tr.right:tr.left)-pr.left,x1=(he?tr.left:tr.right)-pr.left,y=tr.top-pr.top+tr.height*.55,dur=he?2400:2600;
     torch.style.top=light.style.top=y+"px";
     const o={duration:dur,easing:EZ,fill:"forwards"};
     win.animate([{transform:`translate3d(${he?100:-100}%,0,0)`},{transform:"translate3d(0,0,0)"}],o);
     inner.animate([{transform:`translate3d(${he?-100:100}%,0,0)`},{transform:"translate3d(0,0,0)"}],o);
-    for(const el of [torch,light])el.animate([{transform:`translate3d(${x0}px,0,0)`,opacity:0},{transform:`translate3d(${x0+(x1-x0)*.02}px,0,0)`,opacity:1,offset:.03},{transform:`translate3d(${x1}px,0,0)`,opacity:1}],o);
-    moveNeedle([{transform:deg(0)},{transform:deg(TOP)}],{duration:dur,easing:EZ});
+    for(const el of [torch,light])el.animate([{transform:`translate3d(${x0}px,0,0)`,opacity:0},{transform:`translate3d(${x0+(x1-x0)*.03}px,0,0)`,opacity:1,offset:.03},{transform:`translate3d(${x1}px,0,0)`,opacity:1}],o);
+    moveNeedle([{transform:deg(0)},{transform:deg(TOP)}],{duration:dur,easing:"cubic-bezier(.3,.6,.4,1)"});
     const t0=performance.now();
     await new Promise(res=>{const iv=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/dur);
       if(!alive()||p>=1){clearInterval(iv);return res();}
@@ -113,14 +113,14 @@ function weld(intro){
     if(!alive())return;
     for(const el of [torch,light])el.animate([{opacity:1},{opacity:0}],{duration:300,fill:"forwards",composite:"replace"});
     hot.animate([{opacity:1},{opacity:0}],{duration:1600,easing:"ease-out",fill:"forwards"});
-    await wait(2900);if(!alive())return;
+    await wait(1900);if(!alive())return;
     /* שחרור לחץ: המחוג חוזר לאפס עם קפיצה קטנה; הטקסט מושחז ונמחק */
     const r2=txt.getBoundingClientRect();for(let k=0;k<28;k++)spark(r2.left-pr.left+Math.random()*r2.width,y,2.6,1.1);
-    moveNeedle([{transform:deg(TOP)},{transform:deg(-.6),offset:.72},{transform:deg(.9),offset:.86},{transform:deg(0)}],{duration:1400,easing:"cubic-bezier(.33,0,.2,1)"});
-    await txt.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.97)"}],{duration:650,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"}).finished;
-    await wait(500);
+    moveNeedle([{transform:deg(TOP)},{transform:deg(-.6),offset:.72},{transform:deg(.9),offset:.86},{transform:deg(0)}],{duration:1100,easing:"cubic-bezier(.33,0,.2,1)"});
+    await txt.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.97)"}],{duration:550,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"}).finished;
+    await wait(150);
   }
-  (async()=>{await wait(2400);while(alive()){await pass("he");await pass("en");}})();
+  (async()=>{await wait(1700);while(alive()){await pass("he");await pass("en");}})();
 }
 
 /* פתיחה קולנועית — פעם אחת לכל פתיחה, לחיצה מדלגת */
