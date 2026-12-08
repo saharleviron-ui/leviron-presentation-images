@@ -108,5 +108,15 @@ function prepImages(){
 }
 new MutationObserver(prepImages).observe(stage,{childList:true});
 
+/* תעודת ISO נפתחת בתוך המצגת; לחיצה נוספת סוגרת */
+const cert=document.createElement("dialog");cert.id="cert";cert.className="mx-cert";
+cert.innerHTML='<img alt="" src="'+media.cert+'"><span class="mx-cert-hint"></span>';
+document.body.appendChild(cert);
+cert.addEventListener("click",()=>cert.close());
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cert]");if(!b)return;
+  const he=settings.lang==="he";cert.querySelector("img").alt=he?"תעודת ISO 9001:2015 של לוירון":"Leviron ISO 9001:2015 certificate";
+  cert.querySelector(".mx-cert-hint").textContent=he?"לחיצה לסגירה":"Click to close";cert.showModal();});
+document.addEventListener("keydown",e=>{if(cert.open&&e.key!=="Escape"){e.stopImmediatePropagation();if(e.key==="Enter"||e.key===" "){e.preventDefault();cert.close();}}},true);
+
 render();updateNow();prepImages();
 })();

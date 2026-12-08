@@ -165,3 +165,12 @@ button:active:not(:disabled){transform:scale(.97)}
  .mx-tilt{transform:none!important}
 }
 @keyframes imFade{from{opacity:0}}
+
+/* חלון תעודת ISO */
+.mx-cert{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;display:none;place-items:center;cursor:zoom-out}
+.mx-cert[open]{display:grid}
+.mx-cert::backdrop{background:#000c;backdrop-filter:blur(6px)}
+.mx-cert img{max-height:calc(100dvh - 120px);max-width:calc(100vw - 32px);width:auto;height:auto;border-radius:8px;box-shadow:0 0 0 3px #ff7a00,0 0 50px #ff7a0066,0 30px 60px #000;animation:imCert .5s var(--ease-out) both}
+@keyframes imCert{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
+.mx-cert-hint{position:fixed;bottom:16px;left:0;right:0;margin-inline:auto;width:fit-content;color:#fff;background:#000a;padding:6px 16px;border-radius:20px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.mx-cert img{animation:imFade .3s ease both}}
