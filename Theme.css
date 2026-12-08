@@ -88,7 +88,8 @@ body .primary:active{transform:scale(.97) translateY(2px);box-shadow:0 0 0 1px #
  .mx-lockup i{height:24px}
  body .logo{width:74px;height:34px;padding:3px 5px}
  body .controls{flex-wrap:nowrap;gap:6px;flex:none}
- #notes,#fullscreen{display:none!important}
+ #notes{display:none!important}
+ #fullscreen{min-height:36px;padding:4px 10px;font-size:14px;white-space:nowrap}
  #language{min-height:36px;padding:4px 12px;font-size:14px}
  /* ניווט תחתון: קבוע בתחתית המסך, רק חצים ושם הפרק */
  body>footer{position:sticky;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));min-height:0}
