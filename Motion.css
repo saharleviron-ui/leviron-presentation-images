@@ -41,19 +41,33 @@ button:active:not(:disabled){transform:scale(.97)}
 .steps-route{position:relative}
 .steps-route .mx-progress{position:absolute;inset-block-start:-10px;inset-inline:0;height:3px;background:var(--accent);border-radius:2px;transform:scaleX(var(--from,0));transform-origin:right;transition:transform .6s var(--ease-out)}
 [dir=ltr] .steps-route .mx-progress{transform-origin:left}
-/* פתיחה קולנועית (פעם אחת) */
+/* פתיחה קולנועית (פעם אחת) — איטית ב־30% מהמקור, כדי שיספיקו לקרוא */
 .mx-intro{position:fixed;inset:0;z-index:100;background:#0b0b0c;display:grid;place-items:center;cursor:pointer;overflow:hidden}
-.mx-intro .bar{position:absolute;height:22vh;width:160vw;background:linear-gradient(180deg,#ffb24a,#ff7a00 45%,#e85d00);transform:translateX(110%) skewX(-18deg);animation:mxBar .9s var(--ease-in-out) .1s forwards}
+.mx-intro .bar{position:absolute;height:22vh;width:160vw;background:linear-gradient(180deg,#ffb24a,#ff7a00 45%,#e85d00);transform:translateX(110%) skewX(-18deg);animation:mxBar 1.29s var(--ease-in-out) .14s forwards}
 @keyframes mxBar{0%{transform:translateX(110%) skewX(-18deg)}55%{transform:translateX(0) skewX(-18deg)}100%{transform:translateX(-120%) skewX(-18deg)}}
-.mx-intro .flare{position:absolute;width:60vmin;height:60vmin;border-radius:50%;background:radial-gradient(circle,#ff7a0066,transparent 65%);opacity:0;animation:mxFlare 1.8s .4s var(--ease-out) forwards}
+.mx-intro .flare{position:absolute;width:60vmin;height:60vmin;border-radius:50%;background:radial-gradient(circle,#ff7a0066,transparent 65%);opacity:0;animation:mxFlare 2.6s .57s var(--ease-out) forwards}
 @keyframes mxFlare{30%{opacity:1}100%{opacity:.3;transform:scale(1.5)}}
-.mx-intro .lock{position:relative;display:flex;align-items:center;gap:22px;opacity:0;transform:scale(.94);animation:mxLogo .6s var(--ease-out) .6s forwards}
+.mx-intro .stack{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(26px,5vh,48px)}
+.mx-intro .lock{position:relative;display:flex;align-items:center;gap:22px;opacity:0;transform:scale(.94);animation:mxLogo .86s var(--ease-out) .86s forwards}
 .mx-intro .lock img{height:min(96px,14vw);width:auto;border-radius:8px}
 .mx-intro .lock i{width:3px;height:min(80px,12vw);background:#ffffff66}
 @keyframes mxLogo{to{opacity:1;transform:none}}
-.mx-intro .tag{position:absolute;bottom:22vh;color:#fff;font-weight:900;font-size:clamp(20px,2.4vw,32px);background:#fff;color:#000;padding:6px 28px;clip-path:polygon(2% 18%,10% 0,96% 6%,100% 60%,94% 100%,6% 92%,0 70%);transform:rotate(-2deg);opacity:0;animation:mxTag .45s var(--ease-out) 1.05s forwards}
-@keyframes mxTag{from{opacity:0;transform:rotate(-2deg) translateY(10px)}to{opacity:1;transform:rotate(-2deg)}}
-.mx-intro.out{animation:mxOut .35s var(--ease-out) forwards}
+/* כדור מתהפך: עברית ואז אנגלית */
+.mx-intro .ball-wrap{perspective:900px;opacity:0;transform:translateY(16px) scale(.92);animation:mxBallIn .7s var(--ease-out) 1.5s forwards}
+@keyframes mxBallIn{to{opacity:1;transform:none}}
+.mx-intro .ball{position:relative;width:min(230px,48vw);aspect-ratio:1;transform-style:preserve-3d;animation:mxFlip 1.15s var(--ease-in-out) 3s forwards}
+@keyframes mxFlip{0%{transform:rotateY(0)}50%{transform:rotateY(90deg) scale(1.06)}100%{transform:rotateY(180deg)}}
+[dir=ltr] .mx-intro .ball{animation-name:mxFlipL}
+@keyframes mxFlipL{0%{transform:rotateY(0)}50%{transform:rotateY(-90deg) scale(1.06)}100%{transform:rotateY(-180deg)}}
+.mx-intro .face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;text-align:center;padding:14%;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ background:radial-gradient(circle at 34% 28%,#fff3dc 0%,#ffb24a 18%,#ff7a00 48%,#b84a00 82%,#5a2400 100%);
+ box-shadow:inset -14px -18px 34px #5a2400aa,inset 10px 12px 26px #ffe2b366,0 0 0 3px #ffd08a,0 0 60px #ff7a0088,0 24px 40px #000a;
+ color:#140800;font-weight:900;line-height:1.08;font-size:clamp(22px,3.3vw,34px)}
+.mx-intro .face::after{content:"";position:absolute;inset:9% 22% 58% 20%;border-radius:50%;background:radial-gradient(ellipse,#ffffffb0,transparent 70%);filter:blur(2px)}
+.mx-intro .face.en{transform:rotateY(180deg);font-size:clamp(19px,2.8vw,29px);direction:ltr;font-family:"Heebo",Arial,sans-serif}
+[dir=ltr] .mx-intro .face.en{transform:rotateY(-180deg)}
+.mx-intro .skip{position:absolute;bottom:22px;inset-inline-end:26px;color:#ffffff88;font-size:14px}
+.mx-intro.out{animation:mxOut .5s var(--ease-out) forwards}
 @keyframes mxOut{to{opacity:0;visibility:hidden}}
 /* סיום: ניצוצות (מסך נדיר, מותר) */
 .finale{position:relative}

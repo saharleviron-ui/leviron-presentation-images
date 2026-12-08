@@ -64,10 +64,10 @@ new MutationObserver(()=>{const key=settings.page+"|"+settings.lang;
 /* פתיחה קולנועית — פעם אחת לכל פתיחה, לחיצה מדלגת */
 if(!reduce&&settings.page===0){
   const intro=document.createElement("div");intro.className="mx-intro";intro.setAttribute("aria-hidden","true");
-  intro.innerHTML='<span class="flare"></span><span class="bar"></span><span class="lock"><img src="'+media.karnaf+'" alt=""><i></i><img src="'+media.lev+'" alt=""></span><span class="tag">'+tagline[settings.lang]+'</span>';
+  intro.innerHTML='<span class="flare"></span><span class="bar"></span><div class="stack"><span class="lock"><img src="'+media.karnaf+'" alt=""><i></i><img src="'+media.lev+'" alt=""></span><div class="ball-wrap"><div class="ball"><div class="face he" lang="he" dir="rtl">'+tagline.he+'</div><div class="face en" lang="en">'+tagline.en+'</div></div></div></div><span class="skip">'+(settings.lang==="he"?"לחיצה לדילוג":"Click to skip")+'</span>';
   document.body.appendChild(intro);
-  const close=()=>{if(intro.classList.contains("out"))return;intro.classList.add("out");last="";render();setTimeout(()=>intro.remove(),400);};
-  intro.addEventListener("click",close);setTimeout(close,2300);
+  const close=()=>{if(intro.classList.contains("out"))return;intro.classList.add("out");last="";render();setTimeout(()=>intro.remove(),550);};
+  intro.addEventListener("click",close);setTimeout(close,5600);
 }
 render();
 })();
