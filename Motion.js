@@ -77,6 +77,10 @@ function weld(intro){
   const alive=()=>document.body.contains(intro)&&!intro.classList.contains("out");
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const E="cubic-bezier(.45,.05,.55,.95)";
+  const nd=intro.querySelector(".nd"),A0=138.7,SW=264.7,MAX=25;let pv=0;
+  const needle=v=>{pv=v;nd.setAttribute("transform","translate(355 354) rotate("+(A0+v/MAX*SW)+")");};needle(0);
+  function release(ms){const v0=pv,t0=performance.now();return new Promise(res=>{(function f(now){const p=Math.min(1,(now-t0)/ms),
+    e=p<1?1-Math.pow(1-p,3):1,b=Math.sin(p*Math.PI*3)*(1-p)*1.2;needle(Math.max(0,v0*(1-e)+(p>.6?b:0)));p<1?requestAnimationFrame(f):res();})(t0);});}
   function burst(x,y,n,spread){
     for(let i=0;i<n;i++){const s=document.createElement("i");sparkBox.appendChild(s);
       const a=-Math.PI/2+(Math.random()-.5)*spread,v=40+Math.random()*90,vx=Math.cos(a)*v,vy=Math.sin(a)*v;
@@ -100,6 +104,7 @@ function weld(intro){
       if(!alive())return res();
       const p=Math.min(1,(now-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,x=x0+(x1-x0)*e,j=(Math.random()-.5)*4;
       torch.style.transform=light.style.transform=`translate(${x+j}px,${j}px)`;
+      needle(20*e+(Math.random()-.5)*.25);
       torch.style.setProperty("--f",.7+Math.random()*.3);
       burst(x,y,2+(Math.random()*3|0),1.9);
       if(p<1)requestAnimationFrame(step);else res();})(t0);});
@@ -108,16 +113,17 @@ function weld(intro){
     await wait(2900);if(!alive())return;
     /* השחזה: הטקסט נמחק עם התזת ניצוצות */
     const r2=txt.getBoundingClientRect();for(let k=0;k<6;k++)burst(r2.left-pr.left+Math.random()*r2.width,y,6,2.6);
+    release(1300);
     await txt.animate([{opacity:1,filter:"blur(0)"},{opacity:0,filter:"blur(6px)"}],{duration:600,easing:"ease-in",fill:"forwards"}).finished;
     await wait(300);
   }
-  (async()=>{await wait(2300);while(alive()){await pass("he");await pass("en");}})();
+  (async()=>{await wait(2400);while(alive()){await pass("he");await pass("en");}})();
 }
 
 /* פתיחה קולנועית — פעם אחת לכל פתיחה, לחיצה מדלגת */
 if(!reduce&&settings.page===0){
   const intro=document.createElement("div");intro.className="mx-intro";intro.setAttribute("aria-hidden","true");
-  intro.innerHTML='<span class="flare"></span><span class="bar"></span><div class="stack"><span class="lock"><img src="'+media.karnaf+'" alt=""><i></i><img src="'+media.lev+'" alt=""></span><div class="plate"><span class="rv a"></span><span class="rv b"></span><span class="rv c"></span><span class="rv d"></span><span class="light"></span><div class="txt"><span class="cold"></span><span class="hot"></span></div><span class="torch"></span><span class="serial" dir="ltr">EST. 1984 · ISRAEL</span><div class="sparks"></div></div></div>';
+  intro.innerHTML='<span class="flare"></span><span class="bar"></span><div class="stack"><div class="gaugebox"><img class="gimg" src="'+media.gauge+'" alt=""><svg class="gneedle" viewBox="0 0 712 915"><defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d41"/><stop offset=".5" stop-color="#0c0d0e"/><stop offset="1" stop-color="#000"/></linearGradient><filter id="ns" x="-20%" y="-50%" width="140%" height="200%"><feDropShadow dx="3" dy="6" stdDeviation="3.5" flood-opacity=".38"/></filter></defs><g class="nd" filter="url(#ns)"><path d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="url(#ng)"/></g></svg><img class="ghub" src="'+media.hub+'" alt=""></div><div class="plate"><span class="rv a"></span><span class="rv b"></span><span class="rv c"></span><span class="rv d"></span><span class="light"></span><div class="txt"><span class="cold"></span><span class="hot"></span></div><span class="torch"></span><span class="serial" dir="ltr">EST. 1984 · ISRAEL</span><div class="sparks"></div></div></div>';
   document.body.appendChild(intro);
   const close=()=>{if(intro.classList.contains("out"))return;intro.classList.add("out");last="";render();setTimeout(()=>intro.remove(),790);};
   weld(intro);

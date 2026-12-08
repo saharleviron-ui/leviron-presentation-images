@@ -186,3 +186,12 @@ button:active:not(:disabled){transform:scale(.97)}
 .mx-cert-hint{position:fixed;bottom:16px;left:0;right:0;margin-inline:auto;width:fit-content;color:#fff;background:#000a;padding:6px 16px;border-radius:20px;font-size:14px}
 @media (prefers-reduced-motion:reduce){.mx-cert img{animation:imFade .3s ease both}}
 @keyframes mxBallIn{to{opacity:1;transform:none}}
+
+/* מד לחץ מעל לוחית הריתוך */
+.mx-intro .stack{gap:0}
+.mx-intro .gaugebox{position:relative;height:min(56vh,104vw);aspect-ratio:712/915;margin-bottom:-4.5%;z-index:0;
+ opacity:0;transform:translateY(-26px) scale(.96);animation:mxBallIn 1s var(--ease-out) .5s forwards;filter:drop-shadow(0 24px 34px #000d) drop-shadow(0 0 40px #ff7a0026)}
+.mx-intro .gaugebox>*{position:absolute;inset:0;width:100%;height:100%}
+.mx-intro .ghub{width:9.7%;height:auto;inset:auto;left:45.1%;top:34.97%}
+.mx-intro .plate{z-index:1;animation-delay:1.2s}
+@media (max-width:700px){.mx-intro .gaugebox{height:min(44vh,100vw)}}
