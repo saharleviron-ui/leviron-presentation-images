@@ -70,54 +70,55 @@ addEventListener("resize",compactHeader);
 new MutationObserver(()=>{compactHeader();const key=settings.page+"|"+settings.lang;
   if(key!==last){last=key;animate();}}).observe(stage,{childList:true});
 
-/* לוחית פלדה: ניצוץ ריתוך כותב את הסלוגן בעברית ואז באנגלית, עד שלוחצים */
+/* מד לחץ + לוחית פלדה: הלחץ במחוג מניע ריתוך של המשפט, עברית ואז אנגלית, עד שלוחצים.
+   הכל רץ על ציר זמן אחד של הדפדפן (Web Animations) — המחוג, הניצוץ וחשיפת הטקסט זזים בכרטיס הגרפי ומסונכרנים בדיוק */
 function weld(intro){
-  const plate=intro.querySelector(".plate"),txt=plate.querySelector(".txt"),hot=plate.querySelector(".hot"),cold=plate.querySelector(".cold"),
-        torch=plate.querySelector(".torch"),light=plate.querySelector(".light"),sparkBox=plate.querySelector(".sparks");
+  const plate=intro.querySelector(".plate"),txt=plate.querySelector(".txt"),win=plate.querySelector(".win"),inner=plate.querySelector(".inner"),
+        hot=plate.querySelector(".hot"),cold=plate.querySelector(".cold"),torch=plate.querySelector(".torch"),light=plate.querySelector(".light"),
+        sparkBox=plate.querySelector(".sparks"),nd=intro.querySelector(".gneedle");
   const alive=()=>document.body.contains(intro)&&!intro.classList.contains("out");
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
-  const E="cubic-bezier(.45,.05,.55,.95)";
-  const nd=intro.querySelector(".gneedle"),A0=138.7,SW=264.7,MAX=25;let pv=0;
-  const needle=v=>{pv=v;nd.style.transform="rotate("+(A0+v/MAX*SW).toFixed(2)+"deg)";};needle(0);
-  function release(ms){const v0=pv,t0=performance.now();return new Promise(res=>{(function f(now){if(!alive())return res();const p=Math.min(1,(now-t0)/ms),
-    e=1-Math.pow(1-p,3),b=p>.55?Math.sin((p-.55)/.45*Math.PI*2)*(1-p)*1.6:0;needle(Math.max(0,v0*(1-e)+b));p<1?requestAnimationFrame(f):res();})(t0);});}
-  function burst(x,y,n,spread){
-    for(let i=0;i<n;i++){const s=document.createElement("i");sparkBox.appendChild(s);
-      const a=-Math.PI/2+(Math.random()-.5)*spread,v=40+Math.random()*90,vx=Math.cos(a)*v,vy=Math.sin(a)*v;
-      s.style.left=x+"px";s.style.top=y+"px";
-      s.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${vx}px,${vy}px) scale(.8)`,opacity:.95,offset:.35},{transform:`translate(${vx*1.5}px,${vy+95}px) scale(.4)`,opacity:0}],
-        {duration:520+Math.random()*520,easing:"cubic-bezier(.2,.6,.4,1)"}).onfinish=()=>s.remove();}
-  }
+  const EZ="cubic-bezier(.65,0,.35,1)",ez=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+  const A0=138.7,SW=264.7,MAX=25,TOP=20,deg=v=>"rotate("+(A0+v/MAX*SW).toFixed(2)+"deg)";
+  nd.style.transform=deg(0);
+  /* מאגר ניצוצות קבוע — בלי יצירה ומחיקה של אלמנטים בזמן אמת */
+  const pool=[];for(let i=0;i<90;i++){const s=document.createElement("i");sparkBox.appendChild(s);pool.push(s);}let pi=0;
+  function spark(x,y,spread,power){const s=pool[pi++%pool.length];
+    const a=-Math.PI/2+(Math.random()-.5)*spread,v=(40+Math.random()*90)*power,vx=Math.cos(a)*v,vy=Math.sin(a)*v;
+    s.style.left=x+"px";s.style.top=y+"px";
+    s.animate([{transform:"translate3d(0,0,0) scale(1)",opacity:1},{transform:`translate3d(${vx}px,${vy}px,0) scale(.8)`,opacity:.95,offset:.35},{transform:`translate3d(${vx*1.5}px,${vy+95}px,0) scale(.35)`,opacity:0}],
+      {duration:560+Math.random()*480,easing:"cubic-bezier(.2,.6,.4,1)"});}
+  let needleAnim=null;
+  function moveNeedle(frames,opts){needleAnim&&needleAnim.cancel();needleAnim=nd.animate(frames,Object.assign({fill:"forwards"},opts));return needleAnim;}
   async function pass(lang){
     if(!alive())return;
-    const he=lang==="he";txt.dir=he?"rtl":"ltr";txt.lang=lang;txt.className="txt "+lang;
-    txt.getAnimations().concat(hot.getAnimations()).forEach(x=>x.cancel());
+    const he=lang==="he";
+    [txt,win,inner,hot,torch,light].forEach(el=>el.getAnimations().forEach(x=>x.cancel()));
+    win.style.transform=`translate3d(${he?100:-100}%,0,0)`;inner.style.transform=`translate3d(${he?-100:100}%,0,0)`;
+    txt.dir=he?"rtl":"ltr";txt.lang=lang;txt.className="txt "+lang;
     hot.textContent=cold.textContent=tagline[lang];txt.style.fontSize="";
-    const pr=plate.getBoundingClientRect(),room=pr.width-70;
-    let tr=txt.getBoundingClientRect();
+    const pr=plate.getBoundingClientRect(),room=pr.width-70;let tr=txt.getBoundingClientRect();
     if(tr.width>room){txt.style.fontSize=(parseFloat(getComputedStyle(txt).fontSize)*room/tr.width)+"px";tr=txt.getBoundingClientRect();}
-    const x0=(he?tr.right:tr.left)-pr.left,x1=(he?tr.left:tr.right)-pr.left,y=tr.top-pr.top+tr.height*.55,dur=he?2300:2600;
-    const c0=he?100:0;txt.style.clipPath=he?"inset(-20% 0 -20% 100%)":"inset(-20% 100% -20% 0)";
-    torch.style.top=light.style.top=y+"px";torch.style.opacity=light.style.opacity=1;
-    const t0=performance.now();let fr=0;
-    await new Promise(res=>{(function step(now){
-      if(!alive())return res();
-      const p=Math.min(1,(now-t0)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,x=x0+(x1-x0)*e,cut=(100*(1-e)).toFixed(2);
-      txt.style.clipPath=he?`inset(-20% 0 -20% ${cut}%)`:`inset(-20% ${cut}% -20% 0)`;
-      torch.style.transform=light.style.transform=`translate3d(${x.toFixed(1)}px,0,0)`;
-      torch.style.opacity=.82+Math.sin(now/37)*.18;
-      needle(20*e);
-      if((fr++&1)===0)burst(x,y,2,1.9);
-      if(p<1)requestAnimationFrame(step);else res();})(t0);});
-    txt.style.clipPath="inset(-20% 0 -20% 0)";
-    torch.style.opacity=light.style.opacity=0;
-    hot.animate([{opacity:1},{opacity:0}],{duration:1500,easing:"ease-out",fill:"forwards"});
+    const x0=(he?tr.right:tr.left)-pr.left,x1=(he?tr.left:tr.right)-pr.left,y=tr.top-pr.top+tr.height*.55,dur=he?2600:2900;
+    torch.style.top=light.style.top=y+"px";
+    const o={duration:dur,easing:EZ,fill:"forwards"};
+    win.animate([{transform:`translate3d(${he?100:-100}%,0,0)`},{transform:"translate3d(0,0,0)"}],o);
+    inner.animate([{transform:`translate3d(${he?-100:100}%,0,0)`},{transform:"translate3d(0,0,0)"}],o);
+    for(const el of [torch,light])el.animate([{transform:`translate3d(${x0}px,0,0)`,opacity:0},{transform:`translate3d(${x0+(x1-x0)*.02}px,0,0)`,opacity:1,offset:.03},{transform:`translate3d(${x1}px,0,0)`,opacity:1}],o);
+    moveNeedle([{transform:deg(0)},{transform:deg(TOP)}],{duration:dur,easing:EZ});
+    const t0=performance.now();
+    await new Promise(res=>{const iv=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/dur);
+      if(!alive()||p>=1){clearInterval(iv);return res();}
+      const x=x0+(x1-x0)*ez(p);spark(x,y,1.9,1);spark(x,y,1.9,1);},45);});
+    if(!alive())return;
+    for(const el of [torch,light])el.animate([{opacity:1},{opacity:0}],{duration:300,fill:"forwards",composite:"replace"});
+    hot.animate([{opacity:1},{opacity:0}],{duration:1600,easing:"ease-out",fill:"forwards"});
     await wait(2900);if(!alive())return;
-    /* השחזה: הטקסט נמחק עם התזת ניצוצות */
-    const r2=txt.getBoundingClientRect();for(let k=0;k<6;k++)burst(r2.left-pr.left+Math.random()*r2.width,y,6,2.6);
-    release(1300);
-    await txt.animate([{opacity:1,filter:"blur(0)"},{opacity:0,filter:"blur(6px)"}],{duration:600,easing:"ease-in",fill:"forwards"}).finished;
-    await wait(300);
+    /* שחרור לחץ: המחוג חוזר לאפס עם קפיצה קטנה; הטקסט מושחז ונמחק */
+    const r2=txt.getBoundingClientRect();for(let k=0;k<28;k++)spark(r2.left-pr.left+Math.random()*r2.width,y,2.6,1.1);
+    moveNeedle([{transform:deg(TOP)},{transform:deg(-.6),offset:.72},{transform:deg(.9),offset:.86},{transform:deg(0)}],{duration:1400,easing:"cubic-bezier(.33,0,.2,1)"});
+    await txt.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.97)"}],{duration:650,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"}).finished;
+    await wait(500);
   }
   (async()=>{await wait(2400);while(alive()){await pass("he");await pass("en");}})();
 }
@@ -125,9 +126,11 @@ function weld(intro){
 /* פתיחה קולנועית — פעם אחת לכל פתיחה, לחיצה מדלגת */
 if(!reduce&&settings.page===0){
   const intro=document.createElement("div");intro.className="mx-intro";intro.setAttribute("aria-hidden","true");
-  intro.innerHTML='<span class="flare"></span><span class="bar"></span><div class="stack"><div class="gaugebox"><img class="gimg" src="'+media.gauge+'" alt=""><svg class="gneedle" viewBox="0 0 712 915"><defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d41"/><stop offset=".5" stop-color="#0c0d0e"/><stop offset="1" stop-color="#000"/></linearGradient></defs><g transform="translate(355 354)"><path transform="translate(3 6)" opacity=".22" d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="#000"/><path d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="url(#ng)"/></g></svg><img class="ghub" src="'+media.hub+'" alt=""></div><div class="plate"><span class="shade"></span><span class="rv a"></span><span class="rv b"></span><span class="rv c"></span><span class="rv d"></span><span class="light"></span><div class="txt"><span class="cold"></span><span class="hot"></span></div><span class="torch"></span><span class="serial" dir="ltr">EST. 1984 · ISRAEL</span><div class="sparks"></div></div></div>';
+  intro.innerHTML='<span class="flare"></span><span class="bar"></span><div class="stack"><div class="gaugebox"><img class="gimg" src="'+media.gauge+'" alt=""><svg class="gneedle" viewBox="0 0 712 915"><defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d41"/><stop offset=".5" stop-color="#0c0d0e"/><stop offset="1" stop-color="#000"/></linearGradient></defs><g transform="translate(355 354)"><path transform="translate(3 6)" opacity=".22" d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="#000"/><path d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="url(#ng)"/></g></svg><img class="ghub" src="'+media.hub+'" alt=""></div><div class="plate"><span class="shade"></span><span class="rv a"></span><span class="rv b"></span><span class="rv c"></span><span class="rv d"></span><span class="light"></span><div class="txt"><div class="win"><div class="inner"><span class="cold"></span><span class="hot"></span></div></div></div><span class="torch"></span><span class="serial" dir="ltr">EST. 1984 · ISRAEL</span><div class="sparks"></div></div></div>';
   document.body.appendChild(intro);
-  const close=()=>{if(intro.classList.contains("out"))return;intro.classList.add("out");last="";render();setTimeout(()=>intro.remove(),790);};
+  const close=()=>{if(intro.classList.contains("out"))return;
+    /* הלחיצה שנכנסת למצגת פותחת גם מסך מלא (כשהדפדפן תומך) */
+    if(document.fullscreenEnabled&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});intro.classList.add("out");last="";render();setTimeout(()=>intro.remove(),790);};
   weld(intro);
   intro.addEventListener("click",close);
   const onKey=e=>{if(intro.classList.contains("out"))return;e.preventDefault();e.stopImmediatePropagation();close();document.removeEventListener("keydown",onKey,true);};

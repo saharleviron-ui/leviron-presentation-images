@@ -65,19 +65,23 @@ button:active:not(:disabled){transform:scale(.97)}
 .mx-intro .rv{position:absolute;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eef1f3,#8a939a 45%,#2b2f33 100%);box-shadow:0 1px 2px #000c}
 .mx-intro .rv.a{top:16px;left:22px}.mx-intro .rv.b{top:16px;right:22px}.mx-intro .rv.c{bottom:16px;left:22px}.mx-intro .rv.d{bottom:16px;right:22px}
 .mx-intro .serial{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.2em;color:#22262a;text-shadow:0 1px 0 #ffffff30;font-weight:700}
-.mx-intro .txt{position:relative;z-index:2;display:grid;font-weight:900;line-height:1;white-space:nowrap;clip-path:inset(-20% 100% -20% 0)}
+.mx-intro .txt{position:relative;z-index:2;font-weight:900;line-height:1;white-space:nowrap;will-change:opacity,transform}
+.mx-intro .win{overflow:hidden;padding:.18em .1em;will-change:transform;transform:translate3d(100%,0,0)}
+.mx-intro .inner{display:grid;will-change:transform}
 .mx-intro .txt.he{font-size:clamp(30px,4.6vw,58px)}
 .mx-intro .txt.en{font-size:clamp(22px,3.3vw,42px);letter-spacing:.01em}
-.mx-intro .txt>span{grid-area:1/1}
+.mx-intro .inner>span{grid-area:1/1}
 .mx-intro .cold{color:#2a2e33;text-shadow:0 1px 0 #ffffff45,0 -1px 0 #000b}
 .mx-intro .hot{color:#fff4d6;text-shadow:0 0 4px #ffcf7a,0 0 12px #ff7a00;will-change:opacity}
 .mx-intro .torch{position:absolute;left:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;opacity:0;
  background:radial-gradient(circle,#fff 0 30%,#ffe2a8 45%,transparent 70%);box-shadow:0 0 18px 8px #ffb04acc,0 0 46px 18px #ff7a0066;
  z-index:3;will-change:transform,opacity}
+.mx-intro .torch::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,#ffffffcc,transparent 65%);animation:mxFlicker .11s steps(2) infinite}
+@keyframes mxFlicker{50%{opacity:.35}}
 .mx-intro .light{position:absolute;left:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;opacity:0;pointer-events:none;
  background:radial-gradient(circle,#ffb04a40,transparent 62%);z-index:1;will-change:transform,opacity;transition:opacity .3s}
 .mx-intro .sparks{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}
-.mx-intro .sparks i{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:radial-gradient(circle,#fff3c4 0 22%,#ffb347 34%,#ff7a0000 70%);will-change:transform,opacity}
+.mx-intro .sparks i{position:absolute;opacity:0;width:8px;height:8px;margin:-4px;border-radius:50%;background:radial-gradient(circle,#fff3c4 0 22%,#ffb347 34%,#ff7a0000 70%);will-change:transform,opacity}
 .mx-intro .skip{position:absolute;bottom:clamp(22px,7vh,64px);left:0;right:0;margin-inline:auto;width:fit-content;color:#000;background:linear-gradient(180deg,#ffb24a,#ff7a00 45%,#e85d00);font-weight:900;font-size:clamp(16px,1.5vw,20px);padding:10px 26px;border-radius:6px;box-shadow:0 0 0 1px #ffd08a inset,0 5px 0 #8a3700,0 0 24px #ff7a0066;white-space:nowrap;opacity:0;animation:mxBallIn 0.86s var(--ease-out) 3.43s forwards}
 .mx-intro.out{animation:mxOut 0.71s var(--ease-out) forwards}
 @keyframes mxOut{to{opacity:0;visibility:hidden}}
