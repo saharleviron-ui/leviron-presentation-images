@@ -54,7 +54,8 @@ button:active:not(:disabled){transform:scale(.97)}
 @keyframes mxLogo{to{opacity:1;transform:none}}
 /* לוחית פלדה מרותכת: עברית ואז אנגלית */
 .mx-intro .plate{position:relative;width:min(640px,90vw);height:clamp(124px,21vh,176px);display:grid;place-items:center;
- opacity:0;transform:translateY(18px) scale(.95);animation:mxBallIn .86s var(--ease-out) 1.5s forwards;filter:drop-shadow(0 18px 30px #000c)}
+ opacity:0;transform:translateY(18px) scale(.95);animation:mxBallIn .86s var(--ease-out) 1.5s forwards}
+.mx-intro .shade{position:absolute;inset:14px 10px -10px;background:#000;filter:blur(18px);opacity:.75;z-index:-1!important}
 .mx-intro .plate::before,.mx-intro .plate::after{content:"";position:absolute;inset:0;pointer-events:none;
  clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
 .mx-intro .plate::before{background:repeating-linear-gradient(90deg,#ffffff09 0 1px,transparent 1px 3px),linear-gradient(180deg,#6b737b 0%,#454b52 46%,#2e3237 100%);
@@ -69,14 +70,14 @@ button:active:not(:disabled){transform:scale(.97)}
 .mx-intro .txt.en{font-size:clamp(22px,3.3vw,42px);letter-spacing:.01em}
 .mx-intro .txt>span{grid-area:1/1}
 .mx-intro .cold{color:#2a2e33;text-shadow:0 1px 0 #ffffff45,0 -1px 0 #000b}
-.mx-intro .hot{color:#fff4d6;text-shadow:0 0 6px #ffcf7a,0 0 16px #ff8a1c,0 0 32px #ff5a00}
+.mx-intro .hot{color:#fff4d6;text-shadow:0 0 4px #ffcf7a,0 0 12px #ff7a00;will-change:opacity}
 .mx-intro .torch{position:absolute;left:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;opacity:0;
  background:radial-gradient(circle,#fff 0 30%,#ffe2a8 45%,transparent 70%);box-shadow:0 0 18px 8px #ffb04acc,0 0 46px 18px #ff7a0066;
- filter:brightness(var(--f,1));z-index:3;transition:opacity .2s}
+ z-index:3;will-change:transform,opacity}
 .mx-intro .light{position:absolute;left:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;opacity:0;pointer-events:none;
- background:radial-gradient(circle,#ffb04a44,transparent 62%);mix-blend-mode:screen;z-index:1;transition:opacity .3s}
+ background:radial-gradient(circle,#ffb04a40,transparent 62%);z-index:1;will-change:transform,opacity;transition:opacity .3s}
 .mx-intro .sparks{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}
-.mx-intro .sparks i{position:absolute;width:3px;height:3px;margin:-1.5px;border-radius:50%;background:#ffe08a;box-shadow:0 0 6px 2px #ff9a2a}
+.mx-intro .sparks i{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:radial-gradient(circle,#fff3c4 0 22%,#ffb347 34%,#ff7a0000 70%);will-change:transform,opacity}
 .mx-intro .skip{position:absolute;bottom:clamp(22px,7vh,64px);left:0;right:0;margin-inline:auto;width:fit-content;color:#000;background:linear-gradient(180deg,#ffb24a,#ff7a00 45%,#e85d00);font-weight:900;font-size:clamp(16px,1.5vw,20px);padding:10px 26px;border-radius:6px;box-shadow:0 0 0 1px #ffd08a inset,0 5px 0 #8a3700,0 0 24px #ff7a0066;white-space:nowrap;opacity:0;animation:mxBallIn 0.86s var(--ease-out) 3.43s forwards}
 .mx-intro.out{animation:mxOut 0.71s var(--ease-out) forwards}
 @keyframes mxOut{to{opacity:0;visibility:hidden}}
@@ -190,8 +191,10 @@ button:active:not(:disabled){transform:scale(.97)}
 /* מד לחץ מעל לוחית הריתוך */
 .mx-intro .stack{gap:0}
 .mx-intro .gaugebox{position:relative;height:min(56vh,104vw);aspect-ratio:712/915;margin-bottom:-4.5%;z-index:0;
- opacity:0;transform:translateY(-26px) scale(.96);animation:mxBallIn 1s var(--ease-out) .5s forwards;filter:drop-shadow(0 24px 34px #000d) drop-shadow(0 0 40px #ff7a0026)}
+ opacity:0;transform:translateY(-26px) scale(.96);animation:mxBallIn 1s var(--ease-out) .5s forwards;}
+.mx-intro .gimg{filter:drop-shadow(0 24px 34px #000d)}
 .mx-intro .gaugebox>*{position:absolute;inset:0;width:100%;height:100%}
+.mx-intro .gneedle{transform-origin:49.86% 38.69%;will-change:transform;backface-visibility:hidden}
 .mx-intro .ghub{width:9.7%;height:auto;inset:auto;left:45.1%;top:34.97%}
 .mx-intro .plate{z-index:1;animation-delay:1.2s}
 @media (max-width:700px){.mx-intro .gaugebox{height:min(44vh,100vw)}}
