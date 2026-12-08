@@ -14,7 +14,7 @@ go=function(i){
   if(!sequence.includes(i)||i===settings.page)return;
   if(reduce){baseGo(i);return;}
   wipe.classList.remove("run");void wipe.offsetWidth;wipe.classList.add("run");
-  setTimeout(()=>baseGo(i),170);
+  setTimeout(()=>baseGo(i),243);
 };
 
 /* כניסה מדורגת של אלמנטים */
@@ -24,7 +24,7 @@ function countUp(el){
   const target=parseInt(m[0].replace(/,/g,""),10);if(!target)return;
   const from=target>1900&&target<2100?target-25:0;
   const pre=el.textContent.slice(0,m.index),post=el.textContent.slice(m.index+m[0].length);
-  el.classList.add("mx-count");const t0=performance.now(),dur=1000;
+  el.classList.add("mx-count");const t0=performance.now(),dur=1430;
   (function step(now){const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
     el.textContent=pre+Math.round(from+(target-from)*e).toLocaleString("en-US").replace(/,/g,target>1900&&target<2100?"":",")+post;
     if(p<1)requestAnimationFrame(step);})(t0);
@@ -37,7 +37,7 @@ function animate(){
   stage.getAnimations().forEach(a=>a.cancel());
   stage.querySelectorAll(pick.join(",")).forEach(el=>{el.classList.add("mx");el.style.setProperty("--i",Math.min(i++,10));});
   stage.querySelectorAll(".heroImage,.story-card,.portfolio-art,.brand-figure,.category-brand-feature,.product-panel:not(:has(.product-card))").forEach(el=>{el.classList.add("mx-side");});
-  setTimeout(()=>stage.querySelectorAll(".metric b bdi,.metric b:not(:has(bdi)),.story-card strong").forEach(countUp),350);
+  setTimeout(()=>stage.querySelectorAll(".metric b bdi,.metric b:not(:has(bdi)),.story-card strong").forEach(countUp),500);
   /* פס התקדמות בפרקי הסיפור */
   const route=stage.querySelector(".steps-route");
   if(route){const bar=document.createElement("span");bar.className="mx-progress";route.appendChild(bar);
@@ -64,9 +64,9 @@ new MutationObserver(()=>{const key=settings.page+"|"+settings.lang;
 /* פתיחה קולנועית — פעם אחת לכל פתיחה, לחיצה מדלגת */
 if(!reduce&&settings.page===0){
   const intro=document.createElement("div");intro.className="mx-intro";intro.setAttribute("aria-hidden","true");
-  intro.innerHTML='<span class="flare"></span><span class="bar"></span><div class="stack"><span class="lock"><img src="'+media.karnaf+'" alt=""><i></i><img src="'+media.lev+'" alt=""></span><div class="ball-wrap"><div class="ball"><div class="face he" lang="he" dir="rtl">'+tagline.he+'</div><div class="face en" lang="en">'+tagline.en+'</div></div></div></div><span class="skip">'+(settings.lang==="he"?"לחיצה לכניסה למצגת · Click to enter":"Click to enter · לחיצה לכניסה")+'</span>';
+  intro.innerHTML='<span class="flare"></span><span class="bar"></span><div class="stack"><span class="lock"><img src="'+media.karnaf+'" alt=""><i></i><img src="'+media.lev+'" alt=""></span><div class="ball-wrap"><div class="ball"><div class="face he" lang="he" dir="rtl">'+tagline.he+'</div><div class="face en" lang="en">'+tagline.en+'</div></div></div></div>';
   document.body.appendChild(intro);
-  const close=()=>{if(intro.classList.contains("out"))return;intro.classList.add("out");last="";render();setTimeout(()=>intro.remove(),550);};
+  const close=()=>{if(intro.classList.contains("out"))return;intro.classList.add("out");last="";render();setTimeout(()=>intro.remove(),790);};
   intro.addEventListener("click",close);
   const onKey=e=>{if(intro.classList.contains("out"))return;e.preventDefault();e.stopImmediatePropagation();close();document.removeEventListener("keydown",onKey,true);};
   document.addEventListener("keydown",onKey,true);
