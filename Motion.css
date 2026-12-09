@@ -53,7 +53,7 @@ button:active:not(:disabled){transform:scale(.97)}
 .mx-intro .lock i{width:3px;height:min(80px,12vw);background:#ffffff66}
 @keyframes mxLogo{to{opacity:1;transform:none}}
 /* לוחית פלדה מרותכת: עברית ואז אנגלית */
-.mx-intro .plate{position:relative;width:min(1000px,96vw);height:clamp(140px,23vh,196px);display:grid;place-items:center;
+.mx-intro .plate{position:relative;width:min(860px,94vw);height:clamp(200px,32vh,290px);display:grid;place-items:center;
  opacity:0;transform:translateY(18px) scale(.95);animation:mxBallIn .86s var(--ease-out) 1.5s forwards}
 .mx-intro .shade{position:absolute;inset:14px 10px -10px;background:#000;filter:blur(18px);opacity:.75;z-index:-1!important}
 .mx-intro .plate::before,.mx-intro .plate::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -65,20 +65,22 @@ button:active:not(:disabled){transform:scale(.97)}
 .mx-intro .rv{position:absolute;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eef1f3,#8a939a 45%,#2b2f33 100%);box-shadow:0 1px 2px #000c}
 .mx-intro .rv.a{top:16px;left:22px}.mx-intro .rv.b{top:16px;right:22px}.mx-intro .rv.c{bottom:16px;left:22px}.mx-intro .rv.d{bottom:16px;right:22px}
 .mx-intro .serial{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.2em;color:#22262a;text-shadow:0 1px 0 #ffffff30;font-weight:700}
-.mx-intro .txt{position:relative;z-index:2;font-weight:900;line-height:1;white-space:nowrap;will-change:opacity,transform}
-.mx-intro .win{overflow:hidden;padding:.18em .1em;will-change:transform;transform:translate3d(100%,0,0)}
-.mx-intro .inner{display:grid;will-change:transform}
-.mx-intro .txt.he{font-size:clamp(37.5px,5.75vw,72.5px)}
-.mx-intro .txt.en{font-size:clamp(27.5px,4.13vw,52.5px);letter-spacing:.01em}
+.mx-intro .txt{position:relative;z-index:2;font-weight:900;line-height:1;white-space:nowrap;will-change:opacity,transform;display:flex;flex-direction:column;align-items:flex-start;gap:.08em;margin-top:-.15em}
+.mx-intro .line{display:flex}
+.mx-intro .line.l1{margin-inline-start:1.7em}
+.mx-intro .win{overflow:hidden;padding:0;will-change:transform;transform:translate3d(100%,0,0)}
+.mx-intro .inner{display:grid;will-change:transform;padding:.1em .12em}
+.mx-intro .txt.he{font-size:clamp(40px,6.4vw,92px)}
+.mx-intro .txt.en{font-size:clamp(32px,4.9vw,70px);letter-spacing:.01em}
 .mx-intro .inner>span{grid-area:1/1}
 .mx-intro .cold{color:#2a2e33;text-shadow:0 1px 0 #ffffff45,0 -1px 0 #000b}
 .mx-intro .hot{color:#fff4d6;text-shadow:0 0 4px #ffcf7a,0 0 12px #ff7a00;will-change:opacity}
-.mx-intro .torch{position:absolute;left:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;opacity:0;
+.mx-intro .torch{position:absolute;left:0;top:0!important;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;opacity:0;
  background:radial-gradient(circle,#fff 0 30%,#ffe2a8 45%,transparent 70%);box-shadow:0 0 18px 8px #ffb04acc,0 0 46px 18px #ff7a0066;
  z-index:3;will-change:transform,opacity}
 .mx-intro .torch::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,#ffffffcc,transparent 65%);animation:mxFlicker .11s steps(2) infinite}
 @keyframes mxFlicker{50%{opacity:.35}}
-.mx-intro .light{position:absolute;left:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;opacity:0;pointer-events:none;
+.mx-intro .light{position:absolute;left:0;top:0!important;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;opacity:0;pointer-events:none;
  background:radial-gradient(circle,#ffb04a40,transparent 62%);z-index:1;will-change:transform,opacity;transition:opacity .3s}
 .mx-intro .sparks{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}
 .mx-intro .sparks i{position:absolute;opacity:0;width:8px;height:8px;margin:-4px;border-radius:50%;background:radial-gradient(circle,#fff3c4 0 22%,#ffb347 34%,#ff7a0000 70%)}
@@ -201,4 +203,4 @@ button:active:not(:disabled){transform:scale(.97)}
 .mx-intro .gneedle{transform-origin:49.86% 38.69%;will-change:transform;backface-visibility:hidden}
 .mx-intro .ghub{width:9.7%;height:auto;inset:auto;left:45.1%;top:34.97%}
 .mx-intro .plate{z-index:1;animation-delay:.9s}
-@media (max-width:700px){.mx-intro .gaugebox{height:min(44vh,100vw)}.mx-intro .plate{height:124px}}
+@media (max-width:700px){.mx-intro .gaugebox{height:min(44vh,100vw)}.mx-intro .plate{height:auto;min-height:150px;padding:26px 0 30px}}

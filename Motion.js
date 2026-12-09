@@ -73,8 +73,7 @@ new MutationObserver(()=>{compactHeader();const key=settings.page+"|"+settings.l
 /* מד לחץ + לוחית פלדה: הלחץ במחוג מניע ריתוך של המשפט, עברית ואז אנגלית, עד שלוחצים.
    הכל רץ על ציר זמן אחד של הדפדפן (Web Animations) — המחוג, הניצוץ וחשיפת הטקסט זזים בכרטיס הגרפי ומסונכרנים בדיוק */
 function weld(intro,once){
-  const plate=intro.querySelector(".plate"),txt=plate.querySelector(".txt"),win=plate.querySelector(".win"),inner=plate.querySelector(".inner"),
-        hot=plate.querySelector(".hot"),cold=plate.querySelector(".cold"),torch=plate.querySelector(".torch"),light=plate.querySelector(".light"),
+  const plate=intro.querySelector(".plate"),txt=plate.querySelector(".txt"),torch=plate.querySelector(".torch"),light=plate.querySelector(".light"),
         sparkBox=plate.querySelector(".sparks"),nd=intro.querySelector(".gneedle");
   const alive=()=>document.body.contains(intro)&&!intro.classList.contains("out");
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -92,31 +91,38 @@ function weld(intro,once){
   function moveNeedle(frames,opts){needleAnim&&needleAnim.cancel();needleAnim=nd.animate(frames,Object.assign({fill:"forwards"},opts));return needleAnim;}
   async function pass(lang){
     if(!alive())return;
-    const he=lang==="he";
-    [txt,win,inner,hot,torch,light].forEach(el=>el.getAnimations().forEach(x=>x.cancel()));
-    win.style.transform=`translate3d(${he?100:-100}%,0,0)`;inner.style.transform=`translate3d(${he?-100:100}%,0,0)`;
-    txt.dir=he?"rtl":"ltr";txt.lang=lang;txt.className="txt "+lang;
-    hot.textContent=cold.textContent=tagline[lang];txt.style.fontSize="";
-    const pr=plate.getBoundingClientRect(),room=pr.width-(pr.width<520?34:80);let tr=txt.getBoundingClientRect();
-    if(tr.width>room){txt.style.fontSize=(parseFloat(getComputedStyle(txt).fontSize)*room/tr.width)+"px";tr=txt.getBoundingClientRect();}
-    const x0=(he?tr.right:tr.left)-pr.left,x1=(he?tr.left:tr.right)-pr.left,y=tr.top-pr.top+tr.height*.55,dur=he?2400:2600;
-    torch.style.top=light.style.top=y+"px";
-    const o={duration:dur,easing:EZ,fill:"forwards"};
-    win.animate([{transform:`translate3d(${he?100:-100}%,0,0)`},{transform:"translate3d(0,0,0)"}],o);
-    inner.animate([{transform:`translate3d(${he?-100:100}%,0,0)`},{transform:"translate3d(0,0,0)"}],o);
-    for(const el of [torch,light])el.animate([{transform:`translate3d(${x0}px,0,0)`,opacity:0},{transform:`translate3d(${x0+(x1-x0)*.03}px,0,0)`,opacity:1,offset:.03},{transform:`translate3d(${x1}px,0,0)`,opacity:1}],o);
-    moveNeedle([{transform:deg(0)},{transform:deg(TOP)}],{duration:dur,easing:"cubic-bezier(.3,.6,.4,1)"});
-    const t0=performance.now();
-    await new Promise(res=>{const iv=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/dur);
-      if(!alive()||p>=1){clearInterval(iv);return res();}
-      const x=x0+(x1-x0)*ez(p);spark(x,y,1.9,1);spark(x,y,1.9,1);},45);});
+    const he=lang==="he",lines=taglineLines[lang],S=he?1:-1;
+    [txt,torch,light].forEach(el=>el.getAnimations().forEach(x=>x.cancel()));
+    txt.dir=he?"rtl":"ltr";txt.lang=lang;txt.className="txt "+lang;txt.style.fontSize="";
+    txt.innerHTML=lines.map((l,i)=>'<div class="line l'+i+'"><div class="win"><div class="inner"><span class="cold"></span><span class="hot"></span></div></div></div>').join("");
+    const rows=[...txt.querySelectorAll(".line")].map((el,i)=>{const w=el.querySelector(".win"),n=el.querySelector(".inner");
+      el.querySelectorAll("span").forEach(sp=>sp.textContent=lines[i]);
+      w.style.transform=`translate3d(${S*100}%,0,0)`;n.style.transform=`translate3d(${-S*100}%,0,0)`;return {el,w,n,hot:el.querySelector(".hot")};});
+    /* מתאימים את הגודל ללוחית: רוחב וגובה */
+    const pr=plate.getBoundingClientRect(),roomW=pr.width-(pr.width<520?40:110),roomH=pr.height-(pr.width<520?34:56);
+    let tr=txt.getBoundingClientRect();const k=Math.min(1,roomW/tr.width,roomH/tr.height);
+    if(k<1){txt.style.fontSize=(parseFloat(getComputedStyle(txt).fontSize)*k)+"px";tr=txt.getBoundingClientRect();}
+    const total=he?2600:2800,chars=lines.reduce((a,l)=>a+l.length,0);
+    moveNeedle([{transform:deg(0)},{transform:deg(TOP)}],{duration:total,easing:"cubic-bezier(.3,.6,.4,1)"});
+    for(const r of rows){
+      if(!alive())return;
+      const rr=r.el.getBoundingClientRect(),x0=(he?rr.right:rr.left)-pr.left,x1=(he?rr.left:rr.right)-pr.left,y=rr.top-pr.top+rr.height*.55;
+      const dur=total*lines[rows.indexOf(r)].length/chars,o={duration:dur,easing:EZ,fill:"forwards"};
+      r.w.animate([{transform:`translate3d(${S*100}%,0,0)`},{transform:"translate3d(0,0,0)"}],o);
+      r.n.animate([{transform:`translate3d(${-S*100}%,0,0)`},{transform:"translate3d(0,0,0)"}],o);
+      for(const el of [torch,light])el.animate([{transform:`translate3d(${x0}px,${y}px,0)`,opacity:0},{transform:`translate3d(${x0+(x1-x0)*.04}px,${y}px,0)`,opacity:1,offset:.04},{transform:`translate3d(${x1}px,${y}px,0)`,opacity:1}],o);
+      const t0=performance.now();
+      await new Promise(res=>{const iv=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/dur);
+        if(!alive()||p>=1){clearInterval(iv);return res();}
+        const x=x0+(x1-x0)*ez(p);spark(x,y,1.9,1);spark(x,y,1.9,1);},45);});
+    }
     if(!alive())return;
-    for(const el of [torch,light])el.animate([{opacity:1},{opacity:0}],{duration:300,fill:"forwards",composite:"replace"});
-    hot.animate([{opacity:1},{opacity:0}],{duration:1600,easing:"ease-out",fill:"forwards"});
+    for(const el of [torch,light])el.animate([{opacity:1},{opacity:0}],{duration:300,fill:"forwards"});
+    rows.forEach(r=>r.hot.animate([{opacity:1},{opacity:0}],{duration:1600,easing:"ease-out",fill:"forwards"}));
     if(once)return;
     await wait(1900);if(!alive())return;
     /* שחרור לחץ: המחוג חוזר לאפס עם קפיצה קטנה; הטקסט מושחז ונמחק */
-    const r2=txt.getBoundingClientRect();for(let k=0;k<28;k++)spark(r2.left-pr.left+Math.random()*r2.width,y,2.6,1.1);
+    for(const r of rows){const q=r.el.getBoundingClientRect(),yy=q.top-pr.top+q.height*.55;for(let k=0;k<14;k++)spark(q.left-pr.left+Math.random()*q.width,yy,2.6,1.1);}
     moveNeedle([{transform:deg(TOP)},{transform:deg(-.6),offset:.72},{transform:deg(.9),offset:.86},{transform:deg(0)}],{duration:1100,easing:"cubic-bezier(.33,0,.2,1)"});
     await txt.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.97)"}],{duration:550,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"}).finished;
     await wait(150);
@@ -130,7 +136,7 @@ function weld(intro,once){
 if(!reduce&&settings.page===0){
   function makeIntro(once){
     const intro=document.createElement("div");intro.className="mx-intro";intro.setAttribute("aria-hidden","true");
-    intro.innerHTML='<span class="flare"></span><span class="bar"></span><div class="stack"><div class="gaugebox"><img class="gimg" src="'+media.gauge+'" alt=""><svg class="gneedle" viewBox="0 0 712 915"><defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d41"/><stop offset=".5" stop-color="#0c0d0e"/><stop offset="1" stop-color="#000"/></linearGradient></defs><g transform="translate(355 354)"><path transform="translate(3 6)" opacity=".22" d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="#000"/><path d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="url(#ng)"/></g></svg><img class="ghub" src="'+media.hub+'" alt=""></div><div class="plate"><span class="shade"></span><span class="rv a"></span><span class="rv b"></span><span class="rv c"></span><span class="rv d"></span><span class="light"></span><div class="txt"><div class="win"><div class="inner"><span class="cold"></span><span class="hot"></span></div></div></div><span class="torch"></span><span class="serial" dir="ltr">EST. 1984 · ISRAEL</span><div class="sparks"></div></div></div>';
+    intro.innerHTML='<span class="flare"></span><span class="bar"></span><div class="stack"><div class="gaugebox"><img class="gimg" src="'+media.gauge+'" alt=""><svg class="gneedle" viewBox="0 0 712 915"><defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d41"/><stop offset=".5" stop-color="#0c0d0e"/><stop offset="1" stop-color="#000"/></linearGradient></defs><g transform="translate(355 354)"><path transform="translate(3 6)" opacity=".22" d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="#000"/><path d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="url(#ng)"/></g></svg><img class="ghub" src="'+media.hub+'" alt=""></div><div class="plate"><span class="shade"></span><span class="rv a"></span><span class="rv b"></span><span class="rv c"></span><span class="rv d"></span><span class="light"></span><div class="txt"></div><span class="torch"></span><span class="serial" dir="ltr">EST. 1984 · ISRAEL</span><div class="sparks"></div></div></div>';
     document.body.appendChild(intro);
     weld(intro,once);
     return intro;

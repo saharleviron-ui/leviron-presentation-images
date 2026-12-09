@@ -226,6 +226,8 @@ he:[["1984","שנת ההקמה"],["42","עובדים"],["600+","לקוחות פ�
 en:[["1984","founded"],["42","employees"],["600+","active customers"],["1,150","catalog SKUs"],["25","brands represented"],["10","service technicians"],["5","service vans nationwide"],["150","rotary screw compressors installed"],["30","large industrial generators a year"]]
 };
 const tagline={he:"לוירון מרגישים שזו משפחה",en:"At Leviron, it feels like family"};
+/* הסלוגן על לוחית הפתיחה — שתי שורות מדורגות */
+const taglineLines={he:["לוירון מרגישים","שזו משפחה"],en:["At Leviron,","it feels like family"]};
 
 const categoryData = [
   [
