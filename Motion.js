@@ -435,16 +435,16 @@ const karnafCopy={
   cats:["Generators","Compressors","Airless sprayers","Welding","Material handling","Washing","Workshop equipment"],cta:"KARNAF products"}
 };
 const VID=/02-Editable-Source/.test(decodeURI(location.pathname))?"../03-Videos/Presentation/":"vid/";
+const karnafWords={he:["אמינות","מקצועיות","חזקים בפתרונות","תעשייה חזקה","מותג מוביל","הכי חזק בשטח"],
+  en:["Reliability","Professionalism","Strong in solutions","Strong industry","Leading brand","Strongest in the field"]};
 function karnafShow(t){
-  const k=karnafCopy[settings.lang==="he"?"he":"en"];
-  return '<section class="kpage">'+
-    '<div class="ktext"><span class="ktag">'+k.tag+'</span>'+
-      '<h1 id="heading" tabindex="-1" class="ktitle" dir="ltr">'+k.title+'</h1><p class="ksub">'+k.sub+'</p>'+
-      '<p class="klead">'+k.lead+'</p>'+
-      '<div class="kpillars">'+k.pillars.map(p=>'<div class="kpillar"><h2>'+p[0]+'</h2><p>'+p[1]+'</p></div>').join("")+'</div>'+
-      '<div class="kcats">'+k.cats.map(c=>'<span>'+c+'</span>').join("")+'</div>'+
-    '</div>'+
-    '<div class="klogo"><div class="kplate kvid"><video src="'+VID+'karnaf-loop.mp4" poster="'+VID+'karnaf-loop.jpg" autoplay muted loop playsinline preload="auto" aria-label="KARNAF – הכי חזק בשטח"></video></div></div>'+
-  '</section>';
+  const he=settings.lang==="he",w=karnafWords[he?"he":"en"];
+  return '<section class="kstage"><h1 id="heading" class="sr-only" tabindex="-1">KARNAF – '+(he?"הכי חזק בשטח":"Strongest in the field")+'</h1>'+
+    '<div class="kframe"><div class="kplate kvid"><video src="'+VID+'karnaf-loop.mp4" poster="'+VID+'karnaf-loop.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div>'+
+    w.map((x,i)=>'<span class="kword kw'+i+'" aria-hidden="true">'+x+'</span>').join("")+'</div></section>';
 }
+/* באנרים שקופצים ונעלמים סביב הסרטון, אחד אחרי השני */
+let kwI=0;
+setInterval(()=>{const ws=stage.querySelectorAll(".kword");if(!ws.length){kwI=0;return;}
+  const el=ws[kwI%ws.length];el.classList.remove("show");void el.offsetWidth;el.classList.add("show");kwI++;},1300);
 window.karnafShow=karnafShow;

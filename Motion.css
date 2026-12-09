@@ -495,3 +495,18 @@ body.in-final .mx-auto{display:none}
 .kpage{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
 @media (max-width:900px){.klogo{order:-1;justify-content:center}.kplate.kvid{width:100%;max-width:420px;padding:8px 0}}
 @media (max-width:900px){.kpage{grid-template-columns:1fr}}
+
+/* ===== עמוד KARNAF: סרטון בלבד + באנרים קופצים ===== */
+.kstage{display:grid;place-items:center;width:100%;margin-top:clamp(4px,1vh,12px)}
+.kframe{position:relative;width:min(100%,calc((100dvh - 330px) * 16 / 9),1180px);min-width:min(100%,520px)}
+.kstage .kplate.kvid{width:100%;max-width:none;aspect-ratio:16/9;padding:16px 0}
+.kword{position:absolute;z-index:3;white-space:nowrap;font-weight:900;font-size:clamp(16px,1.7vw,30px);color:#111;
+  background:linear-gradient(180deg,#ffa53a,#ff7a00);padding:.35em 1em;transform:skewX(-12deg) scale(.9);opacity:0;pointer-events:none;
+  box-shadow:0 0 0 2px #111,0 0 0 4px #ff7a00,0 0 28px #ff7a00aa,0 12px 22px #000c}
+.kword.show{animation:kwPop 2.9s cubic-bezier(.23,1,.32,1) both}
+.kw0{top:7%;inset-inline-start:-3%}.kw1{top:40%;inset-inline-end:-4%}.kw2{bottom:9%;inset-inline-start:-2%}
+.kw3{top:5%;inset-inline-end:6%}.kw4{top:46%;inset-inline-start:-5%}.kw5{bottom:6%;inset-inline-end:-3%;font-size:clamp(18px,2vw,36px);background:#111;color:#ff8a1f}
+@keyframes kwPop{0%{opacity:0;transform:skewX(-12deg) translateY(14px) scale(.9)}12%{opacity:1;transform:skewX(-12deg) translateY(0) scale(1.04)}20%{transform:skewX(-12deg) scale(1)}
+  82%{opacity:1;transform:skewX(-12deg) scale(1)}100%{opacity:0;transform:skewX(-12deg) translateY(-10px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){@keyframes kwPop{0%,100%{opacity:0}15%,85%{opacity:1}}}
+@media (max-width:900px){.kframe{width:100%;min-width:0;margin-top:30%}.kword{font-size:14px}.kw0,.kw2,.kw4{inset-inline-start:0}.kw1,.kw3,.kw5{inset-inline-end:0}.kw0,.kw3{top:-18%}.kw2,.kw5{bottom:-18%}}
