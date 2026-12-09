@@ -474,3 +474,18 @@ new MutationObserver(()=>{
   b.innerHTML=(he?"הבא: ":"Next: ")+nm+' <span aria-hidden="true">'+(he?"←":"→")+'</span>';
   stage.appendChild(b);
 }).observe(stage,{childList:true});
+
+/* ===== שקף "לוירון במבט אחד": כל הטקסט גדול ב־20% ===== */
+(function(){
+  const SCALE={1:1.2};
+  function apply(){
+    const k=SCALE[settings.page];if(!k)return;
+    const els=[...stage.querySelectorAll("*")].filter(e=>!e.closest(".mx-next")&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()));
+    els.forEach(e=>e.style.fontSize="");
+    const base=els.map(e=>parseFloat(getComputedStyle(e).fontSize));
+    els.forEach((e,i)=>e.style.fontSize=(base[i]*k).toFixed(1)+"px");
+    window.refit&&refit();
+  }
+  new MutationObserver(()=>requestAnimationFrame(apply)).observe(stage,{childList:true});
+  let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(apply,120);});
+})();
