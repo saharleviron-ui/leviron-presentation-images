@@ -448,3 +448,15 @@ let kwI=0;
 setInterval(()=>{const ws=stage.querySelectorAll(".kword");if(!ws.length){kwI=0;return;}
   const el=ws[kwI%ws.length];el.classList.remove("show");void el.offsetWidth;el.classList.add("show");kwI++;},1300);
 window.karnafShow=karnafShow;
+
+/* ===== סרגל הניווט התחתון: נעלם בכל כניסה לשקף, חוזר כשמזיזים את העכבר או נוגעים במסך ===== */
+(function(){
+  const foot=document.querySelector("body>footer");if(!foot)return;
+  let timer=0,lastPage=null;
+  const hide=()=>{if(foot.matches(":hover")||foot.contains(document.activeElement))return;document.body.classList.add("navhide");};
+  const show=()=>{document.body.classList.remove("navhide");clearTimeout(timer);timer=setTimeout(hide,3000);};
+  new MutationObserver(()=>{if(settings.page!==lastPage){lastPage=settings.page;clearTimeout(timer);hide();}}).observe(stage,{childList:true});
+  addEventListener("mousemove",e=>{if(e.movementX||e.movementY)show();},{passive:true});
+  addEventListener("touchstart",show,{passive:true});
+  foot.addEventListener("focusin",show);
+})();

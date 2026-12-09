@@ -510,3 +510,7 @@ body.in-final .mx-auto{display:none}
   82%{opacity:1;transform:skewX(-12deg) scale(1)}100%{opacity:0;transform:skewX(-12deg) translateY(-10px) scale(.96)}}
 @media (prefers-reduced-motion:reduce){@keyframes kwPop{0%,100%{opacity:0}15%,85%{opacity:1}}}
 @media (max-width:900px){.kframe{width:100%;min-width:0;margin-top:30%}.kword{font-size:14px}.kw0,.kw2,.kw4{inset-inline-start:0}.kw1,.kw3,.kw5{inset-inline-end:0}.kw0,.kw3{top:-18%}.kw2,.kw5{bottom:-18%}}
+/* סרגל ניווט נסתר */
+body>footer{transition:transform .35s cubic-bezier(.23,1,.32,1),opacity .35s cubic-bezier(.23,1,.32,1)}
+body.navhide>footer{transform:translateY(100%);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){body>footer{transition:opacity .2s}body.navhide>footer{transform:none}}
