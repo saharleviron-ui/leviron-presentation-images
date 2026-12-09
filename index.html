@@ -269,8 +269,8 @@ button:focus-visible,.route a:focus-visible,select:focus-visible{outline:2px sol
 .category-brand-products .product-image img{height:clamp(124px,27vh,265px)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
-<link rel="stylesheet" href="./Motion.css?v=1796802352">
-<link rel="stylesheet" href="./Theme.css?v=1796802352">
+<link rel="stylesheet" href="./Motion.css?v=1796802885">
+<link rel="stylesheet" href="./Theme.css?v=1796802885">
 </head>
 <body>
 <header>
@@ -288,7 +288,7 @@ button:focus-visible,.route a:focus-visible,select:focus-visible{outline:2px sol
 </footer>
 <dialog id="film" aria-labelledby="filmTitle"><header><h3 id="filmTitle"></h3><button type="button" class="ghost" id="closeFilm"></button></header><video id="video" controls playsinline preload="none" poster="assets/Scene-Asset-2.jpg"></video></dialog>
 <template id="media" data-photo="vid/Field-Poster.jpg" data-video="vid/Field-Film.mp4" data-rhino="vid/KARNAF-Mascot.webp" data-lev="logos/LEVIRON.jpg" data-karnaf="logos/KARNAF.png" data-finale="vid/Closing-Film.mp4" data-poster="vid/Closing-Poster.jpg" data-cert="assets/ISO-Certificate.webp" data-gauge="assets/Gauge.webp" data-hub="assets/Gauge-Hub.webp" data-levhq="assets/Leviron-Logo-HQ.webp"></template>
-<script src="./Text-and-Products.js?v=1796802352"></script>
+<script src="./Text-and-Products.js?v=1796802885"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -392,7 +392,8 @@ case 5: {
   '<section id="partner-panel" class="enter portfolio-panel" role="tabpanel" aria-labelledby="partner'+settings.partner+'"><div class="portfolio-text"><h2>'+b[1]+'</h2><p>'+b[2]+'</p><button class="primary" type="button" data-brand-portfolio="'+(home?"house":"imports")+'">'+b[3]+'</button></div><div class="portfolio-art">'+picture+'</div></section>';
 }
 case 6: {const a=t.contact;return chapter(...a.slice(0,3))+'<div class="pair"><div class="slab"><h2>'+t.brand+'</h2><p class="hint">'+a[5]+'</p><div class="cta"><a class="lightButton" href="mailto:sales@leviron.co.il" dir="ltr">sales@leviron.co.il</a><a class="lightButton" href="tel:+972774447215" dir="ltr">+972 77 444 7215</a></div></div><div class="cta"><a class="primary" href="mailto:sales@leviron.co.il">'+a[3]+'</a><a class="ghost" href="https://leviron.co.il/" target="_blank" rel="noopener noreferrer">'+a[4]+'</a>'+action(t.names[7],7)+'</div></div>';}
-case 7: {const a=t.finale;return '<div class="finale"><div><img class="karnafLockup" src="'+media.karnaf+'" alt="KARNAF">'+chapter(a[0],a[1])+'<div class="cta"><button class="primary" data-film="final" type="button">'+a[3]+'</button></div></div><button class="heroImage filmFrame" type="button" data-film="final" aria-label="'+a[3]+'"><img src="'+media.poster+'" alt=""><span class="play" aria-hidden="true">▶</span></button></div>';}
+case 7: return finaleShow(t);
+case 107: {const a=t.finale;return '<div class="finale"><div><img class="karnafLockup" src="'+media.karnaf+'" alt="KARNAF">'+chapter(a[0],a[1])+'<div class="cta"><button class="primary" data-film="final" type="button">'+a[3]+'</button></div></div><button class="heroImage filmFrame" type="button" data-film="final" aria-label="'+a[3]+'"><img src="'+media.poster+'" alt=""><span class="play" aria-hidden="true">▶</span></button></div>';}
 }
 };
 function fullLabel(){const t=textCopy();$("fullscreen").textContent=document.fullscreenElement?t.exit:t.full;}
@@ -489,6 +490,6 @@ document.addEventListener("keydown",event=>{
 });
 render();
 </script>
-<script src="./Motion.js?v=1796802352"></script>
+<script src="./Motion.js?v=1796802885"></script>
 <dialog id="brand-preview" aria-label=""><button id="brand-preview-close" class="lightButton" type="button"></button><img id="brand-preview-image" alt=""></dialog>
 </body></html>

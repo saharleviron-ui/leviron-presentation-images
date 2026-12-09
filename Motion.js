@@ -328,6 +328,31 @@ new MutationObserver(()=>{if(stage.querySelector(".cflow"))requestAnimationFrame
 addEventListener("resize",()=>{flowX=null;placeFlow();});
 window.domainShow=domainShow;
 
+/* ===== שקף הסיום: הסרטון מתנגן אוטומטית על כל המסך; בסופו — סיום המצגת ===== */
+function finaleShow(t){return '<h1 id="heading" tabindex="-1" class="sr-only">'+t.names[7]+'</h1>';}
+window.finaleShow=finaleShow;
+let finalBox=null;
+function openFinal(){
+  if(finalBox)return;
+  const he=settings.lang==="he";
+  finalBox=document.createElement("div");finalBox.className="mx-final";
+  finalBox.innerHTML='<video playsinline preload="auto" poster="'+media.poster+'" src="'+media.finale+'"></video>'+
+    '<button type="button" class="fn-back">'+(he?"› חזרה":"‹ Back")+'</button>'+
+    '<div class="fn-end" hidden><div class="fn-btns"><button type="button" class="primary fn-exit">'+(he?"סיום המצגת":"End presentation")+'</button><button type="button" class="ghost fn-again">'+(he?"צפייה חוזרת":"Watch again")+'</button></div></div>';
+  document.body.appendChild(finalBox);document.body.classList.add("in-final");
+  const v=finalBox.querySelector("video"),end=finalBox.querySelector(".fn-end");
+  v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});
+  v.addEventListener("ended",()=>{end.hidden=false;});
+  v.addEventListener("click",()=>{v.paused?v.play():v.pause();});
+  finalBox.querySelector(".fn-again").addEventListener("click",()=>{end.hidden=true;v.currentTime=0;v.play();});
+  finalBox.querySelector(".fn-back").addEventListener("click",()=>advance(-1));
+  finalBox.querySelector(".fn-exit").addEventListener("click",async()=>{
+    try{if(document.fullscreenElement)await document.exitFullscreen();}catch(e){}
+    closeFinal();go(0);});
+}
+function closeFinal(){if(!finalBox)return;const v=finalBox.querySelector("video");v.pause();finalBox.remove();finalBox=null;document.body.classList.remove("in-final");}
+new MutationObserver(()=>{if(settings.page===7)openFinal();else closeFinal();}).observe(stage,{childList:true});
+
 /* ===== הצגה אוטומטית: מסך תחומי הפעילות ומסך המותגים מתקדמים לבד ===== */
 const AUTO={2:3000,12:3000};
 const pill=document.createElement("button");pill.type="button";pill.className="mx-auto";pill.innerHTML='<span class="ic"></span><span class="lb"></span><span class="pg"><i></i></span>';
