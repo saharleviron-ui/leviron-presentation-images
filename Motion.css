@@ -457,3 +457,7 @@ body.in-final .mx-auto{display:none}
 .gring .ring.hex{top:calc(min(56vw,1000px) * .565 * .07 + 6px)}
 @media (max-width:700px){.gring{height:calc(80vw * .565 * 1.14 + 16px)}.gring .ring.hex{top:calc(80vw * .565 * .07 + 4px)}}
 .gticker.rtl .gtrack{animation-name:gRunL}
+.gtrack{animation-name:gRunR}
+.gticker.rtl .gtrack{animation-name:gRunL}
+.gline{font-size:clamp(24px,2.57vw,43px)}
+@media (max-width:700px){.gline{font-size:22px}}
