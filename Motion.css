@@ -380,3 +380,28 @@ body.in-final .mx-auto{display:none}
 .rc.on figcaption b{color:#ffa53a}
 .lede .dname{color:#fff}
 .conveyor .bticker.belt{height:clamp(52px,7vh,66px)}
+
+/* ===== עמוד 7: קרוסלה של שלטי התחומים (במקום תמונות) ===== */
+.dring{height:clamp(300px,50vh,470px);margin-top:clamp(10px,3vh,34px)}
+.dring .ring{top:14%}
+.rc.dcard{width:clamp(210px,21vw,300px);left:calc(clamp(210px,21vw,300px) / -2);transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.dplate{position:relative;min-height:clamp(170px,24vh,230px);padding:clamp(16px,1.6vw,24px) clamp(16px,1.5vw,22px) 18px;border-radius:10px;
+  background:linear-gradient(160deg,#3a3d42 0%,#202226 45%,#141518 100%);border:2px solid #ff7a00;
+  box-shadow:inset 0 1px 0 #ffffff30,inset 0 -3px 0 #00000080,0 0 22px #ff7a0035,0 18px 28px #000b;
+  display:flex;flex-direction:column;gap:10px;text-align:start;overflow:hidden}
+.dplate::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;background:repeating-linear-gradient(-45deg,#ff7a00 0 10px,#111 10px 20px)}
+.dbolt{position:absolute;top:16px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eee,#777 60%,#333);inset-inline-start:10px}
+.dbolt+.dbolt{inset-inline-start:auto;inset-inline-end:10px}
+.dplate h2{margin:8px 0 0;font-size:clamp(20px,1.9vw,30px);line-height:1.1;color:#fff;font-weight:900;letter-spacing:-.01em}
+.dplate p{margin:0;font-size:clamp(12px,.95vw,15px);line-height:1.45;color:#c9ccd1}
+.dtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.dtags span{font-size:clamp(11px,.8vw,13px);font-weight:700;padding:3px 9px;border-radius:3px;background:#ff7a0022;border:1px solid #ff7a0088;color:#ffb066}
+.rc.dcard.on{transform:rotateY(var(--a)) translateZ(var(--r)) scale(1.1)}
+.rc.dcard.on .dplate{border-color:#ffa53a;box-shadow:inset 0 1px 0 #ffffff40,0 0 0 2px #ff7a0055,0 0 40px #ff7a00aa,0 18px 28px #000b}
+@media (max-width:700px){.dring{height:340px}.rc.dcard{width:200px;left:-100px}.dplate p{display:none}}
+@media (prefers-reduced-motion:reduce){.rc.dcard{transition:none}}
+.dring{perspective:2000px;perspective-origin:50% 20%}
+.dring .ring{top:20%}
+.rc.dcard{width:clamp(220px,20vw,300px);left:calc(clamp(220px,20vw,300px) / -2)}
+.dplate{min-height:clamp(190px,27vh,250px)}
+@media (max-width:700px){.dring .ring{top:12%}.rc.dcard{width:220px;left:-110px}}

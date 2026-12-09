@@ -225,7 +225,7 @@ window.catalogShow=catalogShow;
 function layoutRing(){
   const ring=stage.querySelector(".ring");if(!ring)return;
   const c=ring.querySelector(".rc");if(!c)return;
-  const N=ring.children.length,w=c.offsetWidth,r=Math.round(w/(2*Math.tan(Math.PI/N))*1.08);
+  const N=ring.children.length,w=c.offsetWidth,r=Math.round(w/(2*Math.tan(Math.PI/N))*(ring.closest('.dring')?(innerWidth>700?1.55:1.15):1.08));
   ring.style.setProperty("--r",r+"px");
 }
 addEventListener("resize",layoutRing);
@@ -284,16 +284,12 @@ addEventListener("resize",()=>{bannerX=null;placeBanner();});
 let flowX=null,flowPrev=-1;const SPIN=46000;
 const flowList=()=>{const L=[];domainProducts.forEach((d,di)=>d.forEach((o,oi)=>{const p=o.find(x=>domainPhotos[x[0]]);if(p)L.push({d:di,o:oi,p});}));return L;};
 function domainShow(t){
-  const he=settings.lang==="he",D=t.domains[3],d=settings.domain,b=D[d],opt=settings.productOptions[d]||0;
-  const L=flowList(),N=L.length;let cur=L.findIndex(x=>x.d===d&&x.o===opt);if(cur<0)cur=L.findIndex(x=>x.d===d);
-  const cards=L.map((x,i)=>{const nm=he?x.p[1]:x.p[2];return '<figure class="rc" style="--a:'+(i*360/N)+'deg" data-d="'+x.d+'" data-o="'+x.o+'"><span class="rc-img"><img src="'+domainPhotos[x.p[0]]+'" alt="'+nm+'"></span><figcaption>'+(x.p[3]?'<span class="equipment-brand"><bdi>'+x.p[3]+'</bdi></span>':'')+'<b>'+nm+'</b></figcaption></figure>';}).join("");
-  const chip=(i,copy)=>'<button type="button" class="bt dt'+(i===d&&copy===1?" on":"")+'" data-kind="domain" data-index="'+i+'" data-copy="'+copy+'" tabindex="'+(copy===1?0:-1)+'"><b>'+D[i][0]+'</b></button>';
-  const strip=[0,1,2].map(c=>D.map((_,i)=>chip(i,c)).join("")).join("");
+  const he=settings.lang==="he",D=t.domains[3],N=D.length;
+  const cards=D.map((x,i)=>'<figure class="rc dcard" style="--a:'+(i*360/N)+'deg"><div class="dplate"><span class="dbolt"></span><span class="dbolt"></span><h2>'+x[0]+'</h2><p>'+x[2]+'</p><div class="dtags">'+x[3].map(o=>'<span>'+o+'</span>').join("")+'</div></div></figure>').join("");
   return '<p class="chapter">'+(he?"תחומי הפעילות":"Capabilities")+'</p><h1 id="heading" tabindex="-1">'+(he?"תחומי הפעילות של לוירון":"Leviron’s capabilities")+'</h1>'+
-    '<p class="lede"><b class="dname">'+b[0]+'</b> · '+b[3][opt]+'</p>'+
-    '<div class="ring-stage dring"><div class="ring" style="--n:'+N+';animation-delay:'+(-(he?cur/N:(N-cur)%N/N)*SPIN).toFixed(0)+'ms">'+cards+'</div></div>'+
-    '<div class="conveyor"><div class="bticker belt" dir="ltr"><div class="bstrip">'+strip+'</div></div></div>';
+    '<div class="ring-stage dring"><div class="ring" style="--n:'+N+'">'+cards+'</div></div>';
 }
+
 /* עמוד 7: הקרוסלה רצה ברציפות כמו בעמוד 8; הכותרת והרצועה מתעדכנות לפי המוצר שמקדימה */
 let dringFront=-1;
 setInterval(()=>{
@@ -301,16 +297,9 @@ setInterval(()=>{
   const an=ring.getAnimations()[0];if(!an||an.currentTime==null)return;
   const N=ring.children.length,p=(an.currentTime%SPIN)/SPIN,he=settings.lang==="he";
   const i=((Math.round((he?p:1-p)*N))%N+N)%N;if(i===dringFront)return;dringFront=i;
-  const c=ring.children[i],d=+c.dataset.d,o=+c.dataset.o,D=textCopy().domains[3];
-  settings.domain=d;settings.productOptions[d]=o;
-  const lede=stage.querySelector(".lede");if(lede)lede.innerHTML='<b class="dname">'+D[d][0]+'</b> · '+D[d][3][o];
-  const strip=stage.querySelector(".belt .bstrip");if(strip){const cur=strip.querySelector(".bt.on");
-    if(!cur||+cur.dataset.index!==d){strip.querySelectorAll(".bt.on").forEach(x=>x.classList.remove("on"));
-      const nx=strip.querySelector('.bt[data-copy="1"][data-index="'+d+'"]');nx&&nx.classList.add("on");placeBanner();}}
-},200);
+  ring.querySelectorAll(".dcard.on").forEach(x=>x.classList.remove("on"));ring.children[i].classList.add("on");
+},150);
 new MutationObserver(()=>{dringFront=-1;}).observe(stage,{childList:true});
-document.addEventListener("click",e=>{const c=e.target.closest(".dring .rc");if(!c)return;e.stopPropagation();
-  settings.productOptions[+c.dataset.d]=+c.dataset.o;setTab("domain",+c.dataset.d);},true);
 function placeFlow(){
   const box=stage.querySelector(".cflow");if(!box)return;
   const strip=box.querySelector(".cstrip"),on=strip.querySelector(".cf-card.on");if(!on)return;
