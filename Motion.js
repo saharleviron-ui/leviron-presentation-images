@@ -434,6 +434,7 @@ const karnafCopy={
            ["Service and parts nationwide","10 service technicians and 5 service vans support KARNAF products throughout their life."]],
   cats:["Generators","Compressors","Airless sprayers","Welding","Material handling","Washing","Workshop equipment"],cta:"KARNAF products"}
 };
+const VID=/02-Editable-Source/.test(decodeURI(location.pathname))?"../03-Videos/Presentation/":"vid/";
 function karnafShow(t){
   const k=karnafCopy[settings.lang==="he"?"he":"en"];
   return '<section class="kpage">'+
@@ -443,7 +444,7 @@ function karnafShow(t){
       '<div class="kpillars">'+k.pillars.map(p=>'<div class="kpillar"><h2>'+p[0]+'</h2><p>'+p[1]+'</p></div>').join("")+'</div>'+
       '<div class="kcats">'+k.cats.map(c=>'<span>'+c+'</span>').join("")+'</div>'+
     '</div>'+
-    '<div class="klogo"><div class="kplate kvid"><video src="../03-Videos/Presentation/karnaf-loop.mp4" poster="../03-Videos/Presentation/karnaf-loop.jpg" autoplay muted loop playsinline preload="auto" aria-label="KARNAF – הכי חזק בשטח"></video></div></div>'+
+    '<div class="klogo"><div class="kplate kvid"><video src="'+VID+'karnaf-loop.mp4" poster="'+VID+'karnaf-loop.jpg" autoplay muted loop playsinline preload="auto" aria-label="KARNAF – הכי חזק בשטח"></video></div></div>'+
   '</section>';
 }
 window.karnafShow=karnafShow;
