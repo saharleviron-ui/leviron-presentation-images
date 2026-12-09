@@ -127,7 +127,7 @@ function weld(intro,once){
     await txt.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.97)"}],{duration:550,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"}).finished;
     await wait(150);
   }
-  (async()=>{await wait(1700);if(once){await pass("he");return;}while(alive()){await pass("he");await pass("en");}})();
+  (async()=>{await wait(4700);if(once){await pass("he");return;}while(alive()){await pass("he");await pass("en");}})();
 }
 
 /* פתיחה קולנועית.
@@ -136,7 +136,7 @@ function weld(intro,once){
 if(!reduce&&settings.page===0){
   function makeIntro(once){
     const intro=document.createElement("div");intro.className="mx-intro";intro.setAttribute("aria-hidden","true");
-    intro.innerHTML='<span class="flare"></span><span class="bar"></span><div class="stack"><div class="gaugebox"><img class="gimg" src="'+media.gauge+'" alt=""><svg class="gneedle" viewBox="0 0 712 915"><defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d41"/><stop offset=".5" stop-color="#0c0d0e"/><stop offset="1" stop-color="#000"/></linearGradient></defs><g transform="translate(355 354)"><path transform="translate(3 6)" opacity=".22" d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="#000"/><path d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="url(#ng)"/></g></svg><img class="ghub" src="'+media.hub+'" alt=""></div><div class="plate"><span class="shade"></span><span class="rv a"></span><span class="rv b"></span><span class="rv c"></span><span class="rv d"></span><span class="light"></span><div class="txt"></div><span class="torch"></span><span class="serial" dir="ltr">EST. 1984 · ISRAEL</span><div class="sparks"></div></div></div>';
+    intro.innerHTML='<span class="flare"></span><span class="bar"></span><div class="lpwrap"><span class="lpshadow"></span><div class="lp"><div class="f"><img src="'+media.levhq+'" alt=""><i class="sc l"></i><i class="sc r"></i></div><div class="b"><i class="sc l"></i><i class="sc r"></i></div></div></div><div class="stack"><div class="gaugebox"><img class="gimg" src="'+media.gauge+'" alt=""><svg class="gneedle" viewBox="0 0 712 915"><defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d41"/><stop offset=".5" stop-color="#0c0d0e"/><stop offset="1" stop-color="#000"/></linearGradient></defs><g transform="translate(355 354)"><path transform="translate(3 6)" opacity=".22" d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="#000"/><path d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="url(#ng)"/></g></svg><img class="ghub" src="'+media.hub+'" alt=""></div><div class="plate"><span class="shade"></span><span class="rv a"></span><span class="rv b"></span><span class="rv c"></span><span class="rv d"></span><span class="light"></span><div class="txt"></div><span class="torch"></span><span class="serial" dir="ltr">EST. 1984 · ISRAEL</span><div class="sparks"></div></div></div>';
     document.body.appendChild(intro);
     weld(intro,once);
     return intro;
@@ -154,7 +154,7 @@ if(!reduce&&settings.page===0){
     replayed=true;
     if(document.fullscreenEnabled&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
     const old=intro;intro=makeIntro(true);old.remove();
-    auto=setTimeout(enterDeck,8000);
+    auto=setTimeout(enterDeck,10500);
   }
   function onTap(e){if(!e.target.closest(".mx-intro"))return;e.preventDefault();e.stopImmediatePropagation();act();}
   function onKey(e){if(intro.classList.contains("out"))return;e.preventDefault();e.stopImmediatePropagation();act();}
