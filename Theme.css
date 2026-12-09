@@ -107,3 +107,9 @@ body .primary:active{transform:scale(.97) translateY(2px);box-shadow:0 0 0 1px #
  .brand-picker{max-height:none}
 }
 @media (min-width:701px){.mx-now{display:none}}
+
+/* ===== פריסה מלאה: כל מסך נכנס בגובה החלון, בלי גלילה ===== */
+html,body{height:100%;overflow:hidden}
+body{height:100dvh;min-height:0!important}
+main{min-height:0;overflow:hidden;justify-content:center}
+#stage.fit{flex:none!important;min-height:0!important;overflow:hidden}

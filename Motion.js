@@ -257,5 +257,23 @@ pill.addEventListener("click",e=>{e.stopPropagation();autoOn=!autoOn;holdUntil=0
 stage.addEventListener("pointerdown",()=>{if(AUTO[settings.page]){holdUntil=performance.now()+12000;autoSchedule();}},true);
 new MutationObserver(()=>{autoSchedule();layoutRing();}).observe(stage,{childList:true});
 
-render();updateNow();prepImages();autoSchedule();
+/* ===== התאמה אוטומטית לגובה המסך: אם התוכן גבוה מהחלון, הוא מוקטן כך שהכל נכנס בלי גלילה ===== */
+function fitStage(){
+  const main=stage.parentElement;if(!main)return;
+  stage.classList.add("fit");stage.style.zoom=1;stage.style.height="auto";
+  const availH=main.clientHeight,availW=main.clientWidth;
+  const h=stage.scrollHeight,w=stage.scrollWidth;
+  let k=Math.min(1,availH/h,availW/w);
+  const apply=()=>{stage.style.zoom=k<0.999?k.toFixed(4):"";stage.style.height=(availH/(k<0.999?k:1))+"px";};
+  apply();
+  /* תוכן שתלוי ברוחב המסך משתנה אחרי ההקטנה — מודדים שוב ומתקנים עד שהכל נכנס */
+  for(let n=0;n<4&&stage.scrollHeight>stage.clientHeight+1;n++){k=k*stage.clientHeight/stage.scrollHeight*0.995;apply();}
+}
+let fitQ=0;const refit=()=>{cancelAnimationFrame(fitQ);fitQ=requestAnimationFrame(fitStage);};
+new MutationObserver(refit).observe(stage,{childList:true});
+addEventListener("resize",refit);document.addEventListener("fullscreenchange",refit);
+stage.addEventListener("load",refit,true);
+document.fonts&&document.fonts.ready.then(refit);
+
+render();updateNow();prepImages();autoSchedule();fitStage();
 })();
