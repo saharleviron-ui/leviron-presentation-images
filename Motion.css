@@ -521,3 +521,48 @@ body.navhide>footer{transform:translateY(100%);opacity:0;pointer-events:none}
 .kword{font-size:clamp(18px,2vw,36px)}
 .kw5{font-size:clamp(20px,2.3vw,42px)}
 @media (max-width:900px){.kframe{width:96vw;margin-top:22%}}
+
+/* ===================== טיפוגרפיה חדשה =====================
+   כותרות: Karantina — צרה, גבוהה ותעשייתית, מאפשרת כותרות ענקיות
+   טקסט: IBM Plex Sans Hebrew — טכני, נקי וקריא */
+@font-face{font-family:"Karantina";font-weight:700;font-display:swap;src:url(fonts/karantina-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Karantina";font-weight:700;font-display:swap;src:url(fonts/karantina-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Karantina";font-weight:400;font-display:swap;src:url(fonts/karantina-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Karantina";font-weight:400;font-display:swap;src:url(fonts/karantina-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Plex Hebrew";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Plex Hebrew";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Plex Hebrew";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-hebrew-500-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Plex Hebrew";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Plex Hebrew";font-weight:700 900;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Plex Hebrew";font-weight:700 900;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+
+:root{--disp:"Karantina","Heebo",Arial,sans-serif;--text:"Plex Hebrew","Heebo",Arial,sans-serif;
+  --chrome2:linear-gradient(180deg,#ffffff 0%,#f1f3f5 30%,#a9b0b8 50%,#e6e9ec 68%,#ffffff 100%);
+  --fire:linear-gradient(180deg,#ffd08a 0%,#ffa53a 40%,#ff7a00 75%,#e25d00 100%)}
+body,button,input,select,textarea{font-family:var(--text)}
+/* כותרות ראשיות: ענקיות, כרום מדורג עם זוהר כתום מלמטה */
+h1,body h1 .mx-mask,.ktitle{font-family:var(--disp)!important;font-weight:700!important;letter-spacing:.005em!important;line-height:.92!important;
+  background:var(--chrome2);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 #2c2f33) drop-shadow(0 0 18px #ff7a0040) drop-shadow(0 10px 16px #000b)}
+h1{font-size:clamp(60px,7.6vw,132px)!important}
+/* כותרות משנה: אש כתומה מדורגת */
+h2,h3,.dplate h2,.kpillar h2,.equipment-copy h2,.contact-card h2{font-family:var(--disp)!important;font-weight:700;letter-spacing:.01em;line-height:1;
+  background:var(--fire);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+h2{font-size:clamp(30px,2.9vw,52px)}
+.dplate h2{font-size:clamp(30px,2.6vw,44px)}
+/* שמות מותגים ומספרים גדולים בכרום */
+.gcap b,.rc .gcap b,.stat b,.stat strong,.num,.mx-count{font-family:var(--disp)!important;font-weight:700}
+.rc .gcap b{font-size:clamp(34px,3.8vw,68px)}
+/* תגיות פרק ובאנרים */
+.chapter,.kword,.ktag,.equipment-brand{font-family:var(--disp);font-weight:700;letter-spacing:.02em}
+.chapter{font-size:clamp(20px,1.6vw,28px)}
+.kword{font-size:clamp(24px,2.6vw,46px)}
+.kw5{font-size:clamp(28px,3vw,54px)}
+.gline{font-family:var(--disp);font-weight:700;font-size:clamp(32px,3.3vw,56px);letter-spacing:.02em}
+.lede{font-family:var(--text);font-weight:500;font-size:clamp(17px,1.3vw,23px);line-height:1.55}
+@media (max-width:700px){h1{font-size:clamp(44px,13vw,64px)!important}h2{font-size:28px}.gline{font-size:28px}.kword{font-size:18px}.lede{font-size:16px}}
+/* תיקונים: תגיות קטנות בגופן קריא, כותרות בכרטיסי הסיפור בגופן התצוגה */
+.chapter,.equipment-brand,.ktag{font-family:var(--text);font-weight:700;letter-spacing:0}
+.story-card strong{font-family:var(--disp);font-weight:700;font-size:clamp(44px,4.4vw,76px);line-height:.95;
+  background:var(--fire);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+@media (max-width:700px){.story-card strong{font-size:36px}}
