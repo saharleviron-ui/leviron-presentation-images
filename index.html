@@ -269,8 +269,8 @@ button:focus-visible,.route a:focus-visible,select:focus-visible{outline:2px sol
 .category-brand-products .product-image img{height:clamp(124px,27vh,265px)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
-<link rel="stylesheet" href="./Motion.css?v=1796808363">
-<link rel="stylesheet" href="./Theme.css?v=1796808363">
+<link rel="stylesheet" href="./Motion.css?v=1796808923">
+<link rel="stylesheet" href="./Theme.css?v=1796808923">
 </head>
 <body>
 <header>
@@ -288,14 +288,14 @@ button:focus-visible,.route a:focus-visible,select:focus-visible{outline:2px sol
 </footer>
 <dialog id="film" aria-labelledby="filmTitle"><header><h3 id="filmTitle"></h3><button type="button" class="ghost" id="closeFilm"></button></header><video id="video" controls playsinline preload="none" poster="assets/Scene-Asset-2.jpg"></video></dialog>
 <template id="media" data-photo="vid/Field-Poster.jpg" data-video="vid/Field-Film.mp4" data-rhino="vid/KARNAF-Mascot.webp" data-lev="logos/LEVIRON.jpg" data-karnaf="logos/KARNAF.png" data-finale="vid/Closing-Film.mp4" data-poster="vid/Closing-Poster.jpg" data-cert="assets/ISO-Certificate.webp" data-gauge="assets/Gauge.webp" data-hub="assets/Gauge-Hub.webp" data-levhq="assets/Leviron-Logo-HQ.webp"></template>
-<script src="./Text-and-Products.js?v=1796808363"></script>
+<script src="./Text-and-Products.js?v=1796808923"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const media=$("media").dataset;
 const fieldClips=[{"key":"power","labels":["גנרטור 1,100 kVA","הובלת גנרטור במכולה","1,100 kVA generator","Containerized generator transport"],"poster":"vid/power-poster.jpg","source":"vid/power.mp4"},{"key":"lighting","labels":["מגדל תאורה נייד","המחשת תאורה באתר לילה","Mobile lighting tower","Night-site lighting demonstration"],"poster":"vid/lighting-poster.jpg","source":"vid/lighting.mp4"},{"key":"air","labels":["מערכת אוויר דחוס","הצגת המארז ורכיבי המערכת","Compressed air system","Enclosure and system components"],"poster":"vid/air-poster.jpg","source":"vid/air.mp4"},{"key":"portable","labels":["גנרטור קומפקטי","המחשת מבנה המוצר","Compact generator","Product design demonstration"],"poster":"vid/portable-poster.jpg","source":"vid/portable.mp4"},{"key":"clean","labels":["מכונת שטיפת רצפות","קטע מתוך סרטון הדרכה","Floor scrubber","Excerpt from a training video"],"poster":"vid/clean-poster.jpg","source":"vid/clean.mp4"},{"key":"lines","labels":["איירלס DPX35L","קטע מתוך הדרכה לסימון כבישים","DPX35L airless line striper","Excerpt from a road-marking tutorial"],"poster":"vid/lines-poster.jpg","source":"vid/lines.mp4"}];
 
-const catalogLogos={"IMER":"logos/IMER.webp","RAASM":"logos/RAASM.webp","MAZZOLA":"logos/MAZZOLA.webp","TEA":"logos/TEA.webp","FINI":"logos/FINI.webp","BALMA":"logos/BALMA.webp","GYS":"logos/GYS.webp","AWELCO":"logos/AWELCO.webp","THOMAS":"logos/THOMAS.webp","OPTIMUM":"logos/OPTIMUM.webp","ANNOVI REVERBERI":"logos/ANNOVI-REVERBERI.webp","MAER":"logos/MAER.webp","WIRBEL":"logos/WIRBEL.webp","MEGA":"logos/MEGA.webp","VOLTGENT":"logos/VOLTGENT.webp","GUTE":"logos/GUTE.webp","ACHILLI":"logos/ACHILLI.webp"};
+const catalogLogos={"NEWCO":"logos/NEWCO.webp","IMER":"logos/IMER.webp","RAASM":"logos/RAASM.webp","MAZZOLA":"logos/MAZZOLA.webp","TEA":"logos/TEA.webp","FINI":"logos/FINI.webp","BALMA":"logos/BALMA.webp","GYS":"logos/GYS.webp","AWELCO":"logos/AWELCO.webp","THOMAS":"logos/THOMAS.webp","OPTIMUM":"logos/OPTIMUM.webp","ANNOVI REVERBERI":"logos/ANNOVI-REVERBERI.webp","MAER":"logos/MAER.webp","WIRBEL":"logos/WIRBEL.webp","MEGA":"logos/MEGA.webp","VOLTGENT":"logos/VOLTGENT.webp","GUTE":"logos/GUTE.webp","ACHILLI":"logos/ACHILLI.webp"};
 const brandScenes={"KARNAF":"boards/KARNAF.webp","WIN":"boards/WIN.webp","VOLTGENT":"boards/VOLTGENT.webp","LUTIAN":"boards/LUTIAN.webp","GUTE":"boards/GUTE.webp","FINI":"boards/FINI.webp","BALMA":"boards/BALMA.webp","GYS":"boards/GYS.webp","AWELCO":"boards/AWELCO.webp","THOMAS":"boards/THOMAS.webp","OPTIMUM":"boards/OPTIMUM.webp","ANNOVI REVERBERI":"boards/ANNOVI-REVERBERI.webp","MAER":"boards/MAER.webp","WIRBEL":"boards/WIRBEL.webp","MEGA":"boards/MEGA.webp","TEA":"boards/TEA.webp","VITALI":"boards/VITALI.webp","GUY NOËL":"boards/GUY-NOEL.webp","IMER":"boards/IMER.webp","ACHILLI":"boards/ACHILLI.webp","AIR-COM":"boards/AIR-COM.webp","NEWCO":"boards/NEWCO.webp","RAASM":"boards/RAASM.webp","WERTHER":"boards/WERTHER.webp","MAZZOLA":"boards/MAZZOLA.webp"};
 
 const iso="https://leviron.co.il/wp-content/uploads/2026/10/LEVIRON-hebrew-certificate.pdf";
@@ -490,6 +490,6 @@ document.addEventListener("keydown",event=>{
 });
 render();
 </script>
-<script src="./Motion.js?v=1796808363"></script>
+<script src="./Motion.js?v=1796808923"></script>
 <dialog id="brand-preview" aria-label=""><button id="brand-preview-close" class="lightButton" type="button"></button><img id="brand-preview-image" alt=""></dialog>
 </body></html>
