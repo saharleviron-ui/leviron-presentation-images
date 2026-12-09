@@ -443,7 +443,7 @@ function karnafShow(t){
       '<div class="kpillars">'+k.pillars.map(p=>'<div class="kpillar"><h2>'+p[0]+'</h2><p>'+p[1]+'</p></div>').join("")+'</div>'+
       '<div class="kcats">'+k.cats.map(c=>'<span>'+c+'</span>').join("")+'</div>'+
     '</div>'+
-    '<div class="klogo"><div class="kplate"><img src="'+media.karnaf+'" alt="KARNAF"></div>'+'</div>'+
+    '<div class="klogo"><div class="kplate kvid"><video src="../03-Videos/Presentation/karnaf-loop.mp4" poster="../03-Videos/Presentation/karnaf-loop.jpg" autoplay muted loop playsinline preload="auto" aria-label="KARNAF – הכי חזק בשטח"></video></div></div>'+
   '</section>';
 }
 window.karnafShow=karnafShow;
