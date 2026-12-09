@@ -199,5 +199,63 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-cert]");if
   cert.querySelector(".mx-cert-hint").textContent=he?"לחיצה לסגירה":"Click to close";cert.showModal();});
 document.addEventListener("keydown",e=>{if(cert.open&&e.key!=="Escape"){e.stopImmediatePropagation();if(e.key==="Enter"||e.key===" "){e.preventDefault();cert.close();}}},true);
 
-render();updateNow();prepImages();
+/* ===== מסך "מהקטלוג": קרוסלת מוצרים תלת־ממדית + מסוע לוגואים של מותגים ===== */
+copy.he.names.push("מהקטלוג");copy.en.names.push("Catalog");
+copy.he.notesText.push("המסך מסתובב לבד: אפשר לדבר על רוחב הקטלוג והמותגים בלי ללחוץ. מעבר עכבר עוצר את הקרוסלה, ולחיצה על מוצר מגדילה אותו.");
+copy.en.notesText.push("This screen runs by itself: talk about the breadth of the catalog while it turns. Hovering pauses the carousel; clicking a product enlarges it.");
+if(!sequence.includes(13))sequence.splice(sequence.indexOf(2)+1,0,13);
+const catalogItems=(()=>{const seen=new Set(),out=[];
+  domainProducts.forEach(d=>d.forEach(opt=>opt.forEach(p=>{if(!seen.has(p[0])&&domainPhotos[p[0]]){seen.add(p[0]);out.push(p);}})));
+  return out.filter((_,i)=>i%2===0).slice(0,16);})();
+function catalogShow(t){
+  const he=settings.lang==="he",N=catalogItems.length;
+  const cards=catalogItems.map((p,i)=>'<figure class="rc" style="--a:'+(i*360/N)+'deg"><span class="rc-img"><img src="'+domainPhotos[p[0]]+'" alt="'+(he?p[1]:p[2])+'"></span><figcaption>'+(p[3]?'<span class="equipment-brand"><bdi>'+p[3]+'</bdi></span>':'')+'<b>'+(he?p[1]:p[2])+'</b></figcaption></figure>').join("");
+  const logos=Object.entries({"KARNAF":media.karnaf,...catalogLogos});
+  const belt=list=>'<div class="belt"><div class="track">'+list.concat(list).map(([n,src])=>'<span class="chip"><img src="'+src+'" alt="'+n+'"></span>').join("")+'</div></div>';
+  const half=Math.ceil(logos.length/2);
+  return '<p class="chapter">'+(he?"מהקטלוג":"From the catalog")+'</p><h1 id="heading" tabindex="-1">'+(he?"מבחר מהציוד שלנו":"A selection of our equipment")+'</h1>'+
+    '<p class="lede">'+(he?"מוצרים מכל תחומי הפעילות, מ־25 מותגים מובילים.":"Products from every category, from 25 leading brands.")+'</p>'+
+    '<div class="ring-stage"><div class="ring" style="--n:'+N+'">'+cards+'</div></div>'+
+    '<div class="conveyor">'+belt(logos.slice(0,half))+belt(logos.slice(half)).replace('class="belt"','class="belt rev"')+'</div>';
+}
+window.catalogShow=catalogShow;
+function layoutRing(){
+  const ring=stage.querySelector(".ring");if(!ring)return;
+  const c=ring.querySelector(".rc");if(!c)return;
+  const N=ring.children.length,w=c.offsetWidth,r=Math.round(w/(2*Math.tan(Math.PI/N))*1.08);
+  ring.style.setProperty("--r",r+"px");
+}
+addEventListener("resize",layoutRing);
+document.addEventListener("click",e=>{const img=e.target.closest(".rc-img");if(!img)return;
+  const pic=img.querySelector("img");cert.querySelector("img").src=pic.src;cert.querySelector("img").alt=pic.alt;
+  cert.querySelector(".mx-cert-hint").textContent=settings.lang==="he"?"לחיצה לסגירה":"Click to close";cert.showModal();
+  cert.addEventListener("close",()=>{cert.querySelector("img").src=media.cert;},{once:true});});
+
+/* ===== הצגה אוטומטית: מסך תחומי הפעילות ומסך המותגים מתקדמים לבד ===== */
+const AUTO={2:5200,12:4200};
+const pill=document.createElement("button");pill.type="button";pill.className="mx-auto";pill.innerHTML='<span class="ic"></span><span class="lb"></span><span class="pg"><i></i></span>';
+document.body.appendChild(pill);
+let autoOn=true,autoTimer=0,holdUntil=0,progAnim=null;
+function autoLabel(){const he=settings.lang==="he";pill.querySelector(".lb").textContent=autoOn?(he?"הצגה אוטומטית":"Auto play"):(he?"הפעלת הצגה אוטומטית":"Start auto play");
+  pill.querySelector(".ic").textContent=autoOn?"❚❚":"▶";pill.setAttribute("aria-pressed",autoOn);}
+function autoStep(){
+  if(settings.page===12){const v=visibleMakers(),i=v.indexOf(settings.maker);setTab("maker",v[(i+1)%v.length]);}
+  else if(settings.page===2){const d=settings.domain,n=textCopy().domains[3][d][3].length,i=settings.productOptions[d];
+    if(i+1<n)setTab("product",i+1);else{const nd=(d+1)%textCopy().domains[3].length;settings.productOptions[nd]=0;setTab("domain",nd);}}
+  document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
+}
+function autoSchedule(){
+  clearTimeout(autoTimer);progAnim&&progAnim.cancel();
+  const d=AUTO[settings.page];pill.hidden=!d;autoLabel();
+  if(!d||!autoOn||document.querySelector(".mx-intro"))return;
+  const wait=Math.max(d,holdUntil-performance.now());
+  progAnim=pill.querySelector(".pg i").animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:wait,easing:"linear",fill:"forwards"});
+  autoTimer=setTimeout(()=>{if(AUTO[settings.page]&&autoOn){autoStep();}},wait);
+}
+pill.addEventListener("click",e=>{e.stopPropagation();autoOn=!autoOn;holdUntil=0;autoSchedule();});
+/* לחיצה של המציג על המסך עוצרת לרגע את ההצגה האוטומטית (12 שניות) */
+stage.addEventListener("pointerdown",()=>{if(AUTO[settings.page]){holdUntil=performance.now()+12000;autoSchedule();}},true);
+new MutationObserver(()=>{autoSchedule();layoutRing();}).observe(stage,{childList:true});
+
+render();updateNow();prepImages();autoSchedule();
 })();

@@ -229,3 +229,41 @@ button:active:not(:disabled){transform:scale(.97)}
  93%{transform:rotateY(-2.5deg);animation-timing-function:cubic-bezier(.4,0,.6,1)}
  100%{transform:rotateY(0deg)}}
 @keyframes lpOut{from{transform:rotateY(0)}to{transform:translate3d(0,-10vh,0) rotateY(0) scale(.86)}}
+
+/* ===== קרוסלת מוצרים תלת־ממדית ===== */
+.ring-stage{position:relative;height:clamp(230px,35vh,350px);perspective:1500px;perspective-origin:50% 30%;margin-top:6px;overflow:hidden;
+ -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.ring{position:absolute;left:50%;top:8%;width:0;height:0;transform-style:preserve-3d;animation:ringSpin 46s linear infinite;--r:600px}
+.ring-stage:hover .ring{animation-play-state:paused}
+@keyframes ringSpin{from{transform:translateZ(calc(var(--r) * -1)) rotateY(0)}to{transform:translateZ(calc(var(--r) * -1)) rotateY(-360deg)}}
+[dir=ltr] .ring{animation-direction:reverse}
+.rc{position:absolute;margin:0;left:calc(clamp(150px,15vw,220px) / -2);width:clamp(150px,15vw,220px);transform:rotateY(var(--a)) translateZ(var(--r));backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rc-img{display:grid;place-items:center;aspect-ratio:1;background:#fff;border-radius:12px;border:2px solid #ff7a00;box-shadow:0 0 22px #ff7a0040,0 16px 26px #000a;cursor:zoom-in;overflow:hidden}
+.rc-img img{width:88%;height:88%;object-fit:contain}
+.rc figcaption{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:8px;text-align:center}
+.rc figcaption b{font-size:clamp(13px,1.05vw,16px);color:#fff;line-height:1.25}
+.rc .equipment-brand{font-size:11px;padding:2px 8px;border-radius:3px}
+/* ===== מסוע לוגואים ===== */
+.conveyor{display:grid;gap:10px;margin-top:clamp(8px,2vh,22px)}
+.belt{position:relative;overflow:hidden;padding:10px 0;background:linear-gradient(180deg,#1b1e21,#0f1113);border-block:3px solid #2c3035;
+ -webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.belt::before,.belt::after{content:"";position:absolute;inset-inline:0;height:3px;background:repeating-linear-gradient(90deg,#555b62 0 10px,#2a2e33 10px 20px);z-index:1}
+.belt::before{top:0}.belt::after{bottom:0}
+.track{display:flex;gap:16px;width:max-content;animation:beltMove 38s linear infinite;will-change:transform}
+.belt.rev .track{animation-direction:reverse;animation-duration:44s}
+.belt:hover .track{animation-play-state:paused}
+@keyframes beltMove{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+[dir=rtl] .track{animation-name:beltMoveR}
+@keyframes beltMoveR{from{transform:translate3d(0,0,0)}to{transform:translate3d(50%,0,0)}}
+.chip{flex:none;display:flex;align-items:center;justify-content:center;width:clamp(104px,10vw,140px);height:clamp(42px,5.4vh,52px);background:#fff;border-radius:8px;padding:5px 10px;box-shadow:0 3px 0 #000;overflow:hidden}
+.chip img{display:block;max-width:100%;max-height:clamp(30px,4vh,40px);width:auto;height:auto;object-fit:contain}
+/* ===== כפתור הצגה אוטומטית ===== */
+.mx-auto{position:fixed;z-index:30;bottom:calc(var(--foot,78px) + 14px);inset-inline-start:22px;display:flex;align-items:center;gap:9px;padding:8px 14px 12px;border-radius:24px;
+ background:#000c;border:1px solid #ff7a0088;color:#fff;font:700 14px Heebo,Arial,sans-serif;cursor:pointer;overflow:hidden;backdrop-filter:blur(6px)}
+.mx-auto .ic{color:#ff7a00;font-size:12px;width:14px;text-align:center}
+.mx-auto .pg{position:absolute;inset:auto 12px 5px;height:3px;background:#ffffff22;border-radius:2px;overflow:hidden}
+.mx-auto .pg i{position:absolute;inset:0;background:#ff7a00;transform:scaleX(0);transform-origin:right}
+[dir=ltr] .mx-auto .pg i{transform-origin:left}
+.mx-auto[aria-pressed=false] .pg{display:none}
+@media (max-width:700px){.mx-auto{bottom:84px;inset-inline-start:12px;font-size:13px}.ring-stage{height:300px}.rc figcaption b{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.ring,.track{animation:none!important}}
