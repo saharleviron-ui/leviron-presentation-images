@@ -460,3 +460,7 @@ window.karnafShow=karnafShow;
   addEventListener("touchstart",show,{passive:true});
   foot.addEventListener("focusin",show);
 })();
+
+/* ===== כפתור מסך מלא / יציאה ממסך מלא עובר לסרגל הניווט התחתון ===== */
+(function(){const fs=document.getElementById("fullscreen"),ar=document.querySelector("footer .arrows");
+  if(fs&&ar){fs.classList.add("fs-foot");ar.prepend(fs);}})();

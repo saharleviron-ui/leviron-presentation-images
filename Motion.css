@@ -566,3 +566,8 @@ h2{font-size:clamp(30px,2.9vw,52px)}
 .story-card strong{font-family:var(--disp);font-weight:700;font-size:clamp(44px,4.4vw,76px);line-height:.95;
   background:var(--fire);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 @media (max-width:700px){.story-card strong{font-size:36px}}
+/* כפתור מסך מלא בסרגל התחתון */
+footer .arrows{display:flex;align-items:center;gap:10px}
+footer .arrows .fs-foot{min-height:44px;padding:0 16px;font-size:15px;font-weight:700;white-space:nowrap;border:1px solid #ffffff33;background:#ffffff0d;color:#fff;margin-inline-end:6px}
+@media (hover:hover) and (pointer:fine){footer .arrows .fs-foot:hover{border-color:#ff7a00;color:#ffa53a}}
+@media (max-width:700px){footer .arrows .fs-foot{min-height:40px;padding:0 10px;font-size:13px}}
