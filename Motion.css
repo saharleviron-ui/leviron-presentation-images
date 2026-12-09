@@ -372,3 +372,12 @@ button:active:not(:disabled){transform:scale(.97)}
 .fn-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .fn-btns button{min-height:48px;padding:10px 28px;font-size:18px}
 body.in-final .mx-auto{display:none}
+
+/* ===== עמוד 7: אותו בסיס כמו עמוד 8 — קרוסלה מסתובבת בצעדים של 2 שניות ===== */
+.ring.step{animation:none;transform:translateZ(calc(var(--r) * -1))}
+.dring:hover .ring{animation-play-state:running}
+.rc.on{transform:rotateY(var(--a)) translateZ(var(--r)) scale(1.22);z-index:2}
+.rc.on .rc-img{box-shadow:0 0 0 3px #ff7a00,0 0 34px #ff7a00aa,0 16px 26px #000a}
+.rc.on figcaption b{color:#ffa53a}
+.lede .dname{color:#fff}
+.conveyor .bticker.belt{height:clamp(52px,7vh,66px)}

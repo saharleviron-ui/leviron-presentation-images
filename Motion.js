@@ -2,6 +2,8 @@
 (function(){
 "use strict";
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* הערות למציג הוסרו — הכפתור מוסתר והמצב תמיד כבוי */
+settings.notes=false;{const nb=document.getElementById("notes");if(nb){nb.hidden=true;nb.setAttribute("aria-hidden","true");nb.tabIndex=-1;}}
 const stage=document.getElementById("stage");
 
 /* מחזיר את מסך "לוירון במבט אחד" לרצף, אחרי פרקי הסיפור */
@@ -215,7 +217,7 @@ function catalogShow(t){
   const logos=Object.entries({"KARNAF":media.karnaf,...catalogLogos});
   const belt=list=>'<div class="belt"><div class="track">'+list.concat(list).map(([n,src])=>'<span class="chip"><img src="'+src+'" alt="'+n+'"></span>').join("")+'</div></div>';
   const half=Math.ceil(logos.length/2);
-  return '<p class="chapter">'+(he?"מהקטלוג":"From the catalog")+'</p><h1 id="heading" tabindex="-1">'+(he?"מבחר מהציוד שלנו":"A selection of our equipment")+'</h1>'+
+  return '<p class="chapter">'+(he?"מהקטלוג":"From the catalog")+'</p><h1 id="heading" tabindex="-1">'+(he?"מבחר הציוד שלנו":"A selection of our equipment")+'</h1>'+
     '<p class="lede">'+(he?"מוצרים מכל תחומי הפעילות, מ־25 מותגים מובילים.":"Products from every category, from 25 leading brands.")+'</p>'+
     '<div class="ring-stage"><div class="ring" style="--n:'+N+'">'+cards+'</div></div>'+
     '<div class="conveyor">'+belt(logos.slice(0,half))+belt(logos.slice(half)).replace('class="belt"','class="belt rev"')+'</div>';
@@ -284,25 +286,30 @@ let flowX=null,flowPrev=-1;
 const flowList=()=>{const L=[];domainProducts.forEach((d,di)=>d.forEach((o,oi)=>{const p=o.find(x=>domainPhotos[x[0]]);if(p)L.push({d:di,o:oi,p});}));return L;};
 function domainShow(t){
   const he=settings.lang==="he",D=t.domains[3],d=settings.domain,b=D[d],opt=settings.productOptions[d]||0;
-  const L=flowList();let cur=L.findIndex(x=>x.d===d&&x.o===opt);if(cur<0)cur=L.findIndex(x=>x.d===d);
-  const main=L[cur].p;
+  const L=flowList(),N=L.length;let cur=L.findIndex(x=>x.d===d&&x.o===opt);if(cur<0)cur=L.findIndex(x=>x.d===d);
+  const cards=L.map((x,i)=>{const nm=he?x.p[1]:x.p[2];return '<figure class="rc'+(i===cur?' on':'')+'" style="--a:'+(i*360/N)+'deg" data-d="'+x.d+'" data-o="'+x.o+'"><span class="rc-img"><img src="'+domainPhotos[x.p[0]]+'" alt="'+nm+'"></span><figcaption>'+(x.p[3]?'<span class="equipment-brand"><bdi>'+x.p[3]+'</bdi></span>':'')+'<b>'+nm+'</b></figcaption></figure>';}).join("");
   const chip=(i,copy)=>'<button type="button" class="bt dt'+(i===d&&copy===1?" on":"")+'" data-kind="domain" data-index="'+i+'" data-copy="'+copy+'" tabindex="'+(copy===1?0:-1)+'"><b>'+D[i][0]+'</b></button>';
   const strip=[0,1,2].map(c=>D.map((_,i)=>chip(i,c)).join("")).join("");
-  const types=b[3].map((label,i)=>'<button type="button" class="choice'+(i===opt?' on':'')+'" data-kind="product" data-index="'+i+'" aria-selected="'+(i===opt)+'">'+label+'</button>').join("");
-  /* קרוסלת מוצרים רציפה: התמונה שבמרכז גדלה, וכשהיא ממשיכה הלאה היא קטנה */
-  const card=(x,i,copy)=>{const nm=he?x.p[1]:x.p[2],on=i===cur&&copy===1;
-    return '<figure class="cf-card'+(on?' on':'')+'" data-i="'+i+'" data-copy="'+copy+'" data-d="'+x.d+'" data-o="'+x.o+'"><span class="cf-img"><img src="'+domainPhotos[x.p[0]]+'" alt="'+nm+'"></span><figcaption>'+(x.p[3]?'<span class="equipment-brand"><bdi>'+x.p[3]+'</bdi></span>':'')+'<b>'+nm+'</b></figcaption></figure>';};
-  const flow=[0,1,2].map(c=>L.map((x,i)=>card(x,i,c)).join("")).join("");
-  const detail=productDetails[main[0]];
-  const link=detail?'<a class="equipment-link" href="'+detail.url+'" target="_blank" rel="noopener noreferrer"><bdi>'+detail.sku+'</bdi> · '+(he?"מפרט מוצר":"Specifications")+' ↗</a>':"";
-  return '<div class="bshow dshow">'+
-   '<div class="bhead"><p class="chapter">'+(he?"תחומי הפעילות של לוירון":"Leviron’s capabilities")+'</p><span class="bcount"><bdi>'+(d+1)+' / '+D.length+'</bdi></span></div>'+
-   '<div class="bticker" dir="ltr"><div class="bstrip">'+strip+'</div></div>'+
-   '<div class="bstage">'+
-     '<div class="cflow" dir="ltr"><div class="cstrip">'+flow+'</div></div>'+
-     '<div class="binfo"><span class="equipment-brand">'+b[3][opt]+'</span><h1 id="heading" tabindex="-1">'+b[0]+'</h1><p class="hint">'+b[2]+'</p><div class="dtypes">'+types+'</div>'+link+'</div>'+
-   '</div></div>';
+  return '<p class="chapter">'+(he?"תחומי הפעילות":"Capabilities")+'</p><h1 id="heading" tabindex="-1">'+(he?"תחומי הפעילות של לוירון":"Leviron’s capabilities")+'</h1>'+
+    '<p class="lede"><b class="dname">'+b[0]+'</b> · '+b[3][opt]+'</p>'+
+    '<div class="ring-stage dring"><div class="ring step" data-cur="'+cur+'" style="--n:'+N+'">'+cards+'</div></div>'+
+    '<div class="conveyor"><div class="bticker belt" dir="ltr"><div class="bstrip">'+strip+'</div></div></div>';
 }
+let ringA=null;
+function placeRing(){
+  const ring=stage.querySelector(".ring.step");if(!ring)return;
+  const N=ring.children.length,cur=+ring.dataset.cur,step=360/N;
+  let target=-cur*step;
+  if(ringA===null||reduce){ring.style.transform=`translateZ(calc(var(--r) * -1)) rotateY(${target}deg)`;ringA=target;return;}
+  /* תמיד מסתובבים קדימה בדרך הקצרה */
+  let delta=((target-ringA)%360+540)%360-180;target=ringA+delta;
+  ring.animate([{transform:`translateZ(calc(var(--r) * -1)) rotateY(${ringA}deg)`},{transform:`translateZ(calc(var(--r) * -1)) rotateY(${target}deg)`}],{duration:900,easing:"cubic-bezier(.65,0,.35,1)"});
+  ring.style.transform=`translateZ(calc(var(--r) * -1)) rotateY(${target}deg)`;ringA=target;
+  const on=ring.querySelector(".rc.on");on&&on.animate([{transform:`rotateY(var(--a)) translateZ(var(--r)) scale(1)`},{transform:`rotateY(var(--a)) translateZ(var(--r)) scale(1.22)`}],{duration:900,easing:"cubic-bezier(.65,0,.35,1)"});
+}
+new MutationObserver(()=>{if(stage.querySelector(".ring.step"))requestAnimationFrame(()=>{layoutRing();placeRing();});else ringA=null;}).observe(stage,{childList:true});
+document.addEventListener("click",e=>{const c=e.target.closest(".ring.step .rc:not(.on)");if(!c)return;e.stopPropagation();
+  settings.productOptions[+c.dataset.d]=+c.dataset.o;setTab("domain",+c.dataset.d);},true);
 function placeFlow(){
   const box=stage.querySelector(".cflow");if(!box)return;
   const strip=box.querySelector(".cstrip"),on=strip.querySelector(".cf-card.on");if(!on)return;
@@ -354,7 +361,7 @@ function closeFinal(){if(!finalBox)return;const v=finalBox.querySelector("video"
 new MutationObserver(()=>{if(settings.page===7)openFinal();else closeFinal();}).observe(stage,{childList:true});
 
 /* ===== הצגה אוטומטית: מסך תחומי הפעילות ומסך המותגים מתקדמים לבד ===== */
-const AUTO={2:3000,12:3000};
+const AUTO={2:2000,12:3000};
 const pill=document.createElement("button");pill.type="button";pill.className="mx-auto";pill.innerHTML='<span class="ic"></span><span class="lb"></span><span class="pg"><i></i></span>';
 document.body.appendChild(pill);
 let autoOn=true,autoTimer=0,holdUntil=0,progAnim=null;

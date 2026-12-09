@@ -113,3 +113,6 @@ html,body{height:100%;overflow:hidden}
 body{height:100dvh;min-height:0!important}
 main{min-height:0;overflow:hidden;justify-content:center}
 #stage.fit{flex:none!important;min-height:0!important;overflow:hidden}
+
+/* הערות למציג הוסרו מהמצגת */
+#notes,.notes{display:none!important}
