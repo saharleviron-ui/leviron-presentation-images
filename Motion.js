@@ -225,7 +225,7 @@ window.catalogShow=catalogShow;
 function layoutRing(){
   const ring=stage.querySelector(".ring");if(!ring)return;
   const c=ring.querySelector(".rc");if(!c)return;
-  const N=ring.children.length,w=c.offsetWidth,r=Math.round(w/(2*Math.tan(Math.PI/N))*(ring.closest('.dring')?(innerWidth>700?1.55:1.15):1.08));
+  const N=ring.children.length,w=c.offsetWidth,r=Math.round(w/(2*Math.tan(Math.PI/N))*(ring.closest('.dring')?(innerWidth>700?1.55:1.15):ring.closest('.gring')?1.02:1.08));
   ring.style.setProperty("--r",r+"px");
 }
 addEventListener("resize",layoutRing);
@@ -242,26 +242,14 @@ function brandProducts(name){const out=[],seen=new Set();
   return out.slice(0,3);}
 function brandShow(t){
   settings.brandGroup="all";
-  const he=settings.lang==="he",s=story[settings.lang],visible=visibleMakers();
-  if(!visible.includes(settings.maker))settings.maker=visible[0];
-  const [name,,description,group,note,models]=s.brands[settings.maker];
-  const logos={"KARNAF":media.karnaf,...catalogLogos};
-  const designation=name==="KARNAF"?(he?"מותג הבית של לוירון":"Leviron’s house brand"):brandGroups[group][he?0:1];
-  const pos=visible.indexOf(settings.maker),fx=brandFx[pos%brandFx.length];
-  const chip=(i,copy)=>{const [b]=s.brands[i],lg=logos[b];return '<button type="button" class="bt'+(i===settings.maker&&copy===1?" on":"")+'" data-kind="maker" data-index="'+i+'" data-copy="'+copy+'" tabindex="'+(copy===1?0:-1)+'" aria-label="'+b+'">'+(lg?'<img src="'+lg+'" alt="">':'<b dir="ltr">'+b+'</b>')+'</button>';};
-  const strip=[0,1,2].map(c=>visible.map(i=>chip(i,c)).join("")).join("");
-  const prods=brandProducts(name);
-  const thumbs=prods.map((p,k)=>'<figure class="bthumb" style="--k:'+k+'"><img src="'+domainPhotos[p[0]]+'" alt="'+(he?p[1]:p[2])+'"><figcaption>'+(he?p[1]:p[2])+'</figcaption></figure>').join("");
-  const tags=models&&models.length?'<div class="brand-tags">'+models.slice(0,4).map(m=>'<span><bdi>'+m+'</bdi></span>').join("")+'</div>':"";
-  const ghost=lastBrandImg&&lastBrandImg!==brandScenes[name]?'<img class="bghost" src="'+lastBrandImg+'" alt="">':"";
-  lastBrandImg=brandScenes[name];
-  return '<div class="bshow">'+
-   '<div class="bhead"><p class="chapter">'+(he?"המותגים שלנו":"Our brands")+'</p><span class="bcount"><bdi>'+(pos+1)+' / '+visible.length+'</bdi></span></div>'+
-   '<div class="bticker" dir="ltr"><div class="bstrip">'+strip+'</div></div>'+
-   '<div class="bstage">'+
-     '<button class="bmain brand-image-button '+fx+'" type="button" data-enlarge-brand aria-label="'+name+'">'+ghost+'<img class="bimg" src="'+brandScenes[name]+'" alt="'+name+'"><span class="bshine"></span></button>'+
-     '<div class="binfo"><span class="equipment-brand">'+designation+'</span><h1 id="heading" tabindex="-1"><bdi>'+name+'</bdi></h1><p class="hint">'+description+'</p>'+tags+(thumbs?'<div class="bthumbs">'+thumbs+'</div>':'')+'</div>'+
-   '</div></div>';
+  const he=settings.lang==="he",st=story[settings.lang],visible=visibleMakers(),N=visible.length;
+  const cards=visible.map((i,k)=>{const [name,,description,group]=st.brands[i];
+    const designation=name==="KARNAF"?(he?"מותג הבית של לוירון":"Leviron’s house brand"):brandGroups[group][he?0:1];
+    return '<figure class="rc gcard" style="--a:'+(k*360/N)+'deg"><button class="gimg" type="button" data-enlarge-brand aria-label="'+name+'"><img src="'+brandScenes[name]+'" alt="'+name+'"></button>'+
+      '<figcaption class="gcap"><span class="equipment-brand">'+designation+'</span><b><bdi>'+name+'</bdi></b><p>'+description+'</p></figcaption></figure>';}).join("");
+  return '<p class="chapter">'+(he?"המותגים שלנו":"Our brands")+'</p>'+
+    '<h1 id="heading" class="sr-only" tabindex="-1">'+(he?"גלריית ציוד":"Equipment gallery")+'</h1>'+
+    '<div class="ring-stage gring"><div class="ring" style="--n:'+N+'">'+cards+'</div></div>';
 }
 window.brandShow=brandShow;
 /* ממרכזים את המותג הפעיל בבאנר ומזיזים בתנועה חלקה ממיקומו הקודם */
@@ -351,7 +339,7 @@ function closeFinal(){if(!finalBox)return;const v=finalBox.querySelector("video"
 new MutationObserver(()=>{if(settings.page===7)openFinal();else closeFinal();}).observe(stage,{childList:true});
 
 /* ===== הצגה אוטומטית: מסך תחומי הפעילות ומסך המותגים מתקדמים לבד ===== */
-const AUTO={12:3000};
+const AUTO={};
 const pill=document.createElement("button");pill.type="button";pill.className="mx-auto";pill.innerHTML='<span class="ic"></span><span class="lb"></span><span class="pg"><i></i></span>';
 document.body.appendChild(pill);
 let autoOn=true,autoTimer=0,holdUntil=0,progAnim=null;
