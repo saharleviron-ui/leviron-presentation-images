@@ -456,3 +456,4 @@ body.in-final .mx-auto{display:none}
 .gring{height:calc(min(56vw,1000px) * .565 * 1.14 + 20px)}
 .gring .ring.hex{top:calc(min(56vw,1000px) * .565 * .07 + 6px)}
 @media (max-width:700px){.gring{height:calc(80vw * .565 * 1.14 + 16px)}.gring .ring.hex{top:calc(80vw * .565 * .07 + 4px)}}
+.gticker.rtl .gtrack{animation-name:gRunL}
