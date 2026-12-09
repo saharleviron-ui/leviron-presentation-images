@@ -279,7 +279,8 @@ button:active:not(:disabled){transform:scale(.97)}
 .bstrip{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;gap:14px;padding:0 14px;will-change:transform}
 .bt{flex:none;display:grid;place-items:center;width:clamp(92px,8.5vw,124px);height:62%;background:#fff;border:0;border-radius:7px;padding:4px 10px;cursor:pointer;opacity:.55;
  transition:transform .45s cubic-bezier(.23,1,.32,1),opacity .45s,box-shadow .45s}
-.bt img{width:100%;height:100%;object-fit:contain;display:block}
+.bt{position:relative}
+.bt img{position:absolute;inset:4px 8px;width:calc(100% - 16px);height:calc(100% - 8px);object-fit:contain;display:block}
 .bt b{color:#000;font-size:13px;font-weight:900}
 .bt.on{opacity:1;transform:scale(1.32);box-shadow:0 0 0 2px #ff7a00,0 0 22px #ff7a00aa;z-index:2}
 /* במה גדולה */
