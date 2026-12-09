@@ -405,3 +405,16 @@ document.fonts&&document.fonts.ready.then(refit);
 
 render();updateNow();prepImages();autoSchedule();fitStage();
 })();
+
+/* ===== רענון אוטומטי: אם עלתה גרסה חדשה לאתר, הדף נטען מחדש לבד ===== */
+(function(){
+  if(!/github\.io$/.test(location.hostname))return;
+  const mine=(document.querySelector('script[src*="Motion.js"]')||{}).src||"";
+  const cur=(mine.match(/v=(\d+)/)||[])[1];if(!cur)return;
+  async function check(){
+    try{const h=await (await fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"})).text();
+      const v=(h.match(/Motion\.js\?v=(\d+)/)||[])[1];
+      if(v&&v!==cur&&!document.querySelector(".mx-intro")&&!document.fullscreenElement)location.reload();}catch(e){}
+  }
+  check();setInterval(check,60000);
+})();
