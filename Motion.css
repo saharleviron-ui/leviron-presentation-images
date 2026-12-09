@@ -205,25 +205,27 @@ button:active:not(:disabled){transform:scale(.97)}
 .mx-intro .plate{z-index:1;animation-delay:3.9s}
 @media (max-width:700px){.mx-intro .gaugebox{height:min(44vh,100vw)}.mx-intro .plate{height:auto;min-height:150px;padding:26px 0 30px}}
 
-/* לוגו לוירון על לוחית רישוי: מסתובבת סביב הבורג שבפינה, הסיבוב מאט, ונעצרת ישרה בלי תנועה */
-.mx-intro .lpwrap{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2;opacity:0;
+/* לוגו לוירון על לוחית רישוי: מסתובבת על ציר אנכי לאורכה (מלמטה למעלה), הסיבוב מאט ונעצר מול המסך בלי תנועה */
+.mx-intro .lpwrap{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2;opacity:0;perspective:1100px;
  animation:lpFade .35s linear .2s forwards,lpGone .5s ease-in 3s forwards}
 @keyframes lpFade{to{opacity:1}}
 @keyframes lpGone{to{opacity:0}}
-.mx-intro .lp{position:relative;width:min(574px,62vw);aspect-ratio:1400/625;transform-origin:0% 2%;will-change:transform;
- transform:rotate(1080deg) scale(.94);
+.mx-intro .lp{position:relative;width:min(574px,62vw);aspect-ratio:1400/625;transform-style:preserve-3d;transform-origin:50% 50%;will-change:transform;
+ transform:rotateY(1440deg);
  animation:lpSpin 2.5s linear .2s forwards,lpOut .5s cubic-bezier(.55,0,.8,.3) 3s forwards}
-.mx-intro .lp>div{position:absolute;inset:-6% -5%;border-radius:clamp(8px,1.2vw,14px)}
-.mx-intro .lp .f{background:linear-gradient(180deg,#fff 0%,#f1f1ee 100%);box-shadow:inset 0 0 0 clamp(3px,.5vw,6px) #141517,inset 0 0 0 clamp(5px,.8vw,9px) #ff7a00,0 0 0 2px #2a2d31,0 18px 34px #000b;display:grid;place-items:center}
+.mx-intro .lp>div{position:absolute;inset:-6% -5%;border-radius:clamp(8px,1.2vw,14px);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mx-intro .lp .f{background:linear-gradient(180deg,#fff 0%,#f1f1ee 100%);box-shadow:inset 0 0 0 clamp(3px,.5vw,6px) #141517,inset 0 0 0 clamp(5px,.8vw,9px) #ff7a00,0 0 0 2px #2a2d31;display:grid;place-items:center}
 .mx-intro .lp .f img{width:86%;height:auto}
-.mx-intro .lp .b,.mx-intro .lpshadow{display:none}
+.mx-intro .lp .b{transform:rotateY(180deg);background:repeating-linear-gradient(90deg,#ffffff0a 0 1px,transparent 1px 3px),linear-gradient(180deg,#6b737b,#2e3237);box-shadow:inset 0 0 0 clamp(3px,.5vw,6px) #141517}
 .mx-intro .lp .sc{position:absolute;top:7%;width:clamp(8px,1.1vw,13px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4f6f7,#8a939a 45%,#2b2f33);box-shadow:0 1px 2px #0008}
 .mx-intro .lp .sc.l{left:4%}.mx-intro .lp .sc.r{right:4%}
-/* שלושה סיבובים מלאים סביב הבורג השמאלי, מאטים בהדרגה, ואז נדנוד קטן שדועך עד עצירה */
+/* צל מתחת ללוחית שמתכווץ כשהיא בצד ומתרחב כשהיא מול המסך */
+.mx-intro .lpshadow{display:block;position:absolute;top:calc(50% + min(574px,62vw)*.3);width:min(520px,56vw);height:26px;border-radius:50%;background:radial-gradient(ellipse,#000c,transparent 70%);opacity:.8}
+/* ארבעה סיבובים מלאים על הציר האנכי, מאטים בהדרגה, ואז נדנוד קטן שדועך עד עצירה */
 @keyframes lpSpin{
- 0%{transform:rotate(1080deg) scale(.94);animation-timing-function:cubic-bezier(.18,.62,.3,1)}
- 70%{transform:rotate(-7deg) scale(1);animation-timing-function:cubic-bezier(.4,0,.6,1)}
- 82%{transform:rotate(3.5deg) scale(1);animation-timing-function:cubic-bezier(.4,0,.6,1)}
- 92%{transform:rotate(-1.2deg) scale(1);animation-timing-function:cubic-bezier(.4,0,.6,1)}
- 100%{transform:rotate(0deg) scale(1)}}
-@keyframes lpOut{from{transform:rotate(0) scale(1)}to{transform:translate3d(0,-10vh,0) scale(.86)}}
+ 0%{transform:rotateY(1440deg);animation-timing-function:cubic-bezier(.2,.6,.3,1)}
+ 72%{transform:rotateY(-14deg);animation-timing-function:cubic-bezier(.4,0,.6,1)}
+ 84%{transform:rotateY(7deg);animation-timing-function:cubic-bezier(.4,0,.6,1)}
+ 93%{transform:rotateY(-2.5deg);animation-timing-function:cubic-bezier(.4,0,.6,1)}
+ 100%{transform:rotateY(0deg)}}
+@keyframes lpOut{from{transform:rotateY(0)}to{transform:translate3d(0,-10vh,0) rotateY(0) scale(.86)}}
