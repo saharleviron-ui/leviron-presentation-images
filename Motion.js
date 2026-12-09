@@ -240,17 +240,36 @@ let lastBrandImg="",bannerX=null;
 function brandProducts(name){const out=[],seen=new Set();
   domainProducts.forEach(d=>d.forEach(o=>o.forEach(p=>{if(p[3]&&p[3].split(/\s*\/\s*/).includes(name)&&!seen.has(p[0])&&domainPhotos[p[0]]){seen.add(p[0]);out.push(p);}})));
   return out.slice(0,3);}
+let galData=[];
+const galFace=(k)=>{const g=galData[k];return '<button class="gimg" type="button" data-enlarge-brand aria-label="'+g.name+'"><img src="'+g.img+'" alt="'+g.name+'"></button>'+
+  '<figcaption class="gcap"><span class="equipment-brand">'+g.des+'</span><b><bdi>'+g.name+'</bdi></b><p>'+g.desc+'</p></figcaption>';};
 function brandShow(t){
   settings.brandGroup="all";
-  const he=settings.lang==="he",st=story[settings.lang],visible=visibleMakers(),N=visible.length;
-  const cards=visible.map((i,k)=>{const [name,,description,group]=st.brands[i];
-    const designation=name==="KARNAF"?(he?"מותג הבית של לוירון":"Leviron’s house brand"):brandGroups[group][he?0:1];
-    return '<figure class="rc gcard" style="--a:'+(k*360/N)+'deg"><button class="gimg" type="button" data-enlarge-brand aria-label="'+name+'"><img src="'+brandScenes[name]+'" alt="'+name+'"></button>'+
-      '<figcaption class="gcap"><span class="equipment-brand">'+designation+'</span><b><bdi>'+name+'</bdi></b><p>'+description+'</p></figcaption></figure>';}).join("");
+  const he=settings.lang==="he",st=story[settings.lang],visible=visibleMakers();
+  galData=visible.map(i=>{const [name,,description,group]=st.brands[i];
+    return {name,desc:description,img:brandScenes[name],des:name==="KARNAF"?(he?"מותג הבית של לוירון":"Leviron’s house brand"):brandGroups[group][he?0:1]};});
+  const M=galData.length,slot=f=>f<=3?f:f-6;
+  const faces=[0,1,2,3,4,5].map(f=>{const k=((he?slot(f):-slot(f))%M+M)%M;return '<figure class="rc gcard" data-f="'+f+'" data-k="'+k+'" style="--a:'+(f*60)+'deg">'+galFace(k)+'</figure>';}).join("");
   return '<p class="chapter">'+(he?"המותגים שלנו":"Our brands")+'</p>'+
     '<h1 id="heading" class="sr-only" tabindex="-1">'+(he?"גלריית ציוד":"Equipment gallery")+'</h1>'+
-    '<div class="ring-stage gring"><div class="ring" style="--n:'+N+'">'+cards+'</div></div>';
+    '<div class="ring-stage gring"><div class="ring hex" style="--n:6">'+faces+'</div></div>';
 }
+/* מנסרה משושה: ששת הצדדים מסתובבים, וכל צד שעובר מאחור מקבל את התמונה הבאה */
+let galT=0,galLast=0,galHover=false;const GAL_STEP=4200;
+function galTick(now){
+  const ring=stage.querySelector(".gring .ring");
+  if(ring){
+    const dt=galLast?Math.min(now-galLast,100):0;if(!galHover&&!reduce)galT+=dt;
+    const he=settings.lang==="he",th=galT/GAL_STEP*60,R=he?-th:th,M=galData.length;
+    ring.style.transform=`translateZ(calc(var(--r) * -1)) rotateY(${R}deg)`;
+    for(const c of ring.children){const f=+c.dataset.f,base=he?th/60:-th/60,sl=f+6*Math.round((base-f)/6);
+      const k=((he?sl:-sl)%M+M)%M;if(+c.dataset.k!==k){c.dataset.k=k;c.innerHTML=galFace(k);}}
+  }
+  galLast=now;requestAnimationFrame(galTick);
+}
+requestAnimationFrame(galTick);
+stage.addEventListener("pointerover",e=>{galHover=!!e.target.closest(".gring");});
+stage.addEventListener("pointerleave",()=>{galHover=false;});
 window.brandShow=brandShow;
 /* ממרכזים את המותג הפעיל בבאנר ומזיזים בתנועה חלקה ממיקומו הקודם */
 function placeBanner(){

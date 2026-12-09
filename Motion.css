@@ -430,3 +430,13 @@ body.in-final .mx-auto{display:none}
 .rc .gcap b{font-size:clamp(24px,3vw,52px);color:#fff}
 @media (max-width:700px){.rc .gcap b{font-size:22px}}
 .rc .gcap{text-align:start;align-items:stretch;margin:0}
+
+/* ===== גלריית ציוד: מנסרה משושה עם עומק ===== */
+.gring{perspective:1150px;perspective-origin:50% 45%;height:calc(min(50vw,900px) * .565 + 30px);overflow:hidden}
+.gring .ring.hex{animation:none;top:14px;will-change:transform}
+.gring .rc.gcard{width:min(50vw,900px);left:calc(min(50vw,900px) / -2)}
+.gring .rc.gcard .gimg{border-radius:6px}
+@media (max-width:700px){.gring{perspective:700px;height:calc(76vw * .565 + 24px)}.gring .rc.gcard{width:76vw;left:-38vw}}
+.gring{height:calc(min(56vw,1000px) * .565 + 30px)}
+.gring .rc.gcard{width:min(56vw,1000px);left:calc(min(56vw,1000px) / -2)}
+@media (max-width:700px){.gring{height:calc(80vw * .565 + 24px)}.gring .rc.gcard{width:80vw;left:-40vw}}
