@@ -514,3 +514,10 @@ body.in-final .mx-auto{display:none}
 body>footer{transition:transform .35s cubic-bezier(.23,1,.32,1),opacity .35s cubic-bezier(.23,1,.32,1)}
 body.navhide>footer{transform:translateY(100%);opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){body>footer{transition:opacity .2s}body.navhide>footer{transform:none}}
+/* סרטון קרנף גדול יותר */
+.kstage{width:100vw;margin-inline:calc(50% - 50vw)}
+.kframe{width:min(94vw,calc((100dvh - 215px) * 16 / 9));max-width:none}
+.kstage .kplate.kvid{padding:12px 0}
+.kword{font-size:clamp(18px,2vw,36px)}
+.kw5{font-size:clamp(20px,2.3vw,42px)}
+@media (max-width:900px){.kframe{width:96vw;margin-top:22%}}
