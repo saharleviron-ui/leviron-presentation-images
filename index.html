@@ -269,8 +269,8 @@ button:focus-visible,.route a:focus-visible,select:focus-visible{outline:2px sol
 .category-brand-products .product-image img{height:clamp(124px,27vh,265px)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
-<link rel="stylesheet" href="./Motion.css?v=1796825487">
-<link rel="stylesheet" href="./Theme.css?v=1796825487">
+<link rel="stylesheet" href="./Motion.css?v=1796825588">
+<link rel="stylesheet" href="./Theme.css?v=1796825588">
 </head>
 <body>
 <header>
@@ -288,7 +288,7 @@ button:focus-visible,.route a:focus-visible,select:focus-visible{outline:2px sol
 </footer>
 <dialog id="film" aria-labelledby="filmTitle"><header><h3 id="filmTitle"></h3><button type="button" class="ghost" id="closeFilm"></button></header><video id="video" controls playsinline preload="none" poster="assets/Scene-Asset-2.jpg"></video></dialog>
 <template id="media" data-photo="vid/Field-Poster.jpg" data-video="vid/Field-Film.mp4" data-rhino="vid/KARNAF-Mascot.webp" data-lev="logos/LEVIRON.jpg" data-karnaf="logos/KARNAF.png" data-finale="vid/Closing-Film.mp4" data-poster="vid/Closing-Poster.jpg" data-cert="assets/ISO-Certificate.webp" data-gauge="assets/Gauge.webp" data-hub="assets/Gauge-Hub.webp" data-levhq="assets/Leviron-Logo-HQ.webp"></template>
-<script src="./Text-and-Products.js?v=1796825487"></script>
+<script src="./Text-and-Products.js?v=1796825588"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -296,7 +296,7 @@ const media=$("media").dataset;
 const fieldClips=[{"key":"power","labels":["גנרטור 1,100 kVA","הובלת גנרטור במכולה","1,100 kVA generator","Containerized generator transport"],"poster":"vid/power-poster.jpg","source":"vid/power.mp4"},{"key":"lighting","labels":["מגדל תאורה נייד","המחשת תאורה באתר לילה","Mobile lighting tower","Night-site lighting demonstration"],"poster":"vid/lighting-poster.jpg","source":"vid/lighting.mp4"},{"key":"air","labels":["מערכת אוויר דחוס","הצגת המארז ורכיבי המערכת","Compressed air system","Enclosure and system components"],"poster":"vid/air-poster.jpg","source":"vid/air.mp4"},{"key":"portable","labels":["גנרטור קומפקטי","המחשת מבנה המוצר","Compact generator","Product design demonstration"],"poster":"vid/portable-poster.jpg","source":"vid/portable.mp4"},{"key":"clean","labels":["מכונת שטיפת רצפות","קטע מתוך סרטון הדרכה","Floor scrubber","Excerpt from a training video"],"poster":"vid/clean-poster.jpg","source":"vid/clean.mp4"},{"key":"lines","labels":["איירלס DPX35L","קטע מתוך הדרכה לסימון כבישים","DPX35L airless line striper","Excerpt from a road-marking tutorial"],"poster":"vid/lines-poster.jpg","source":"vid/lines.mp4"}];
 
 const catalogLogos={"WERTHER":"logos/WERTHER.webp","VITALI":"logos/VITALI.webp","LUTIAN":"logos/LUTIAN.webp","WIN":"logos/WIN.webp","AIR-COM":"logos/AIR-COM.webp","GUY NOËL":"logos/GUY-NOEL.webp","NEWCO":"logos/NEWCO.webp","IMER":"logos/IMER.webp","RAASM":"logos/RAASM.webp","MAZZOLA":"logos/MAZZOLA.webp","TEA":"logos/TEA.webp","FINI":"logos/FINI.webp","BALMA":"logos/BALMA.webp","GYS":"logos/GYS.webp","AWELCO":"logos/AWELCO.webp","THOMAS":"logos/THOMAS.webp","OPTIMUM":"logos/OPTIMUM.webp","ANNOVI REVERBERI":"logos/ANNOVI-REVERBERI.webp","MAER":"logos/MAER.webp","WIRBEL":"logos/WIRBEL.webp","MEGA":"logos/MEGA.webp","VOLTGENT":"logos/VOLTGENT.webp","GUTE":"logos/GUTE.webp","ACHILLI":"logos/ACHILLI.webp"};
-const brandScenes={"KARNAF":"boards/KARNAF.webp?v=1796825487","WIN":"boards/WIN.webp?v=1796825487","VOLTGENT":"boards/VOLTGENT.webp?v=1796825487","LUTIAN":"boards/LUTIAN.webp?v=1796825487","GUTE":"boards/GUTE.webp?v=1796825487","FINI":"boards/FINI.webp?v=1796825487","BALMA":"boards/BALMA.webp?v=1796825487","GYS":"boards/GYS.webp?v=1796825487","AWELCO":"boards/AWELCO.webp?v=1796825487","THOMAS":"boards/THOMAS.webp?v=1796825487","OPTIMUM":"boards/OPTIMUM.webp?v=1796825487","ANNOVI REVERBERI":"boards/ANNOVI-REVERBERI.webp?v=1796825487","MAER":"boards/MAER.webp?v=1796825487","WIRBEL":"boards/WIRBEL.webp?v=1796825487","MEGA":"boards/MEGA.webp?v=1796825487","TEA":"boards/TEA.webp?v=1796825487","VITALI":"boards/VITALI.webp?v=1796825487","GUY NOËL":"boards/GUY-NOEL.webp?v=1796825487","IMER":"boards/IMER.webp?v=1796825487","ACHILLI":"boards/ACHILLI.webp?v=1796825487","AIR-COM":"boards/AIR-COM.webp?v=1796825487","NEWCO":"boards/NEWCO.webp?v=1796825487","RAASM":"boards/RAASM.webp?v=1796825487","WERTHER":"boards/WERTHER.webp?v=1796825487","MAZZOLA":"boards/MAZZOLA.webp?v=1796825487"};
+const brandScenes={"KARNAF":"boards/KARNAF.webp?v=1796825588","WIN":"boards/WIN.webp?v=1796825588","VOLTGENT":"boards/VOLTGENT.webp?v=1796825588","LUTIAN":"boards/LUTIAN.webp?v=1796825588","GUTE":"boards/GUTE.webp?v=1796825588","FINI":"boards/FINI.webp?v=1796825588","BALMA":"boards/BALMA.webp?v=1796825588","GYS":"boards/GYS.webp?v=1796825588","AWELCO":"boards/AWELCO.webp?v=1796825588","THOMAS":"boards/THOMAS.webp?v=1796825588","OPTIMUM":"boards/OPTIMUM.webp?v=1796825588","ANNOVI REVERBERI":"boards/ANNOVI-REVERBERI.webp?v=1796825588","MAER":"boards/MAER.webp?v=1796825588","WIRBEL":"boards/WIRBEL.webp?v=1796825588","MEGA":"boards/MEGA.webp?v=1796825588","TEA":"boards/TEA.webp?v=1796825588","VITALI":"boards/VITALI.webp?v=1796825588","GUY NOËL":"boards/GUY-NOEL.webp?v=1796825588","IMER":"boards/IMER.webp?v=1796825588","ACHILLI":"boards/ACHILLI.webp?v=1796825588","AIR-COM":"boards/AIR-COM.webp?v=1796825588","NEWCO":"boards/NEWCO.webp?v=1796825588","RAASM":"boards/RAASM.webp?v=1796825588","WERTHER":"boards/WERTHER.webp?v=1796825588","MAZZOLA":"boards/MAZZOLA.webp?v=1796825588"};
 
 const iso="https://leviron.co.il/wp-content/uploads/2026/10/LEVIRON-hebrew-certificate.pdf";
 const settings={page:0,lang:"he",domain:0,productOptions:Array(8).fill(0),partner:0,maker:0,brandGroup:"all",notes:false};
@@ -331,7 +331,7 @@ const choose=(items,kind,active)=>items.map(([label],i)=>'<button id="'+kind+i+'
 const portal=(t)=>{
 switch(settings.page){
 case 13: return catalogShow(t);
-case 0: {const a=t.hero;return '<div class="hero"><div>'+chapter(a[0],a[1],a[2])+'<div class="cta">'+action(a[3],8)+action(a[4],5,"ghost")+'</div></div><figure class="heroImage"><img src="'+media.rhino+'" alt="'+t.finale[4]+'"><figcaption><strong dir="ltr">KARNAF</strong></figcaption></figure></div>';}
+case 0: {const a=t.hero;return '<div class="hero"><div>'+chapter(a[0],a[1],a[2])+'<div class="cta">'+action(a[3],8)+'</div></div><figure class="heroImage"><img src="'+media.rhino+'" alt="'+t.finale[4]+'"><figcaption><strong dir="ltr">KARNAF</strong></figcaption></figure></div>';}
 case 8: case 9: case 10: case 11: {
  const s=story[settings.lang],i=settings.page-8,a=s.steps[i],nextPage=i<3?storyPages[i+1]:2;
  return '<div class="story-layout"><div>'+chapter(...a.slice(0,3))+'<div class="cta">'+action(a[6],nextPage)+'</div></div><div class="story-card"><p class="chapter">'+a[3]+'</p><strong>'+a[4]+'</strong><p class="hint">'+a[5]+'</p>'+(a[7]?'<p class="chapter">'+a[7]+'</p>':'')+'</div></div><nav class="steps-route" aria-label="'+t.nav+'">'+storyPages.map((page,j)=>'<button type="button" data-page="'+page+'"'+(i===j?' aria-current="step"':'')+'>'+s.nav[j]+'</button>').join('')+'</nav>';
@@ -491,6 +491,6 @@ document.addEventListener("keydown",event=>{
 });
 render();
 </script>
-<script src="./Motion.js?v=1796825487"></script>
+<script src="./Motion.js?v=1796825588"></script>
 <dialog id="brand-preview" aria-label=""><button id="brand-preview-close" class="lightButton" type="button"></button><img id="brand-preview-image" alt=""></dialog>
 </body></html>
