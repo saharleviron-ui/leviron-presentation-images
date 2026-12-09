@@ -91,7 +91,7 @@ function weld(intro,once){
       {duration:560+Math.random()*480,easing:"cubic-bezier(.2,.6,.4,1)"});}
   let needleAnim=null;
   function moveNeedle(frames,opts){needleAnim&&needleAnim.cancel();needleAnim=nd.animate(frames,Object.assign({fill:"forwards"},opts));return needleAnim;}
-  async function pass(lang){
+  async function pass(lang,keep,hold){
     if(!alive())return;
     const he=lang==="he",lines=taglineLines[lang],S=he?1:-1;
     [txt,torch,light].forEach(el=>el.getAnimations().forEach(x=>x.cancel()));
@@ -121,15 +121,15 @@ function weld(intro,once){
     if(!alive())return;
     for(const el of [torch,light])el.animate([{opacity:1},{opacity:0}],{duration:300,fill:"forwards"});
     rows.forEach(r=>r.hot.animate([{opacity:1},{opacity:0}],{duration:1600,easing:"ease-out",fill:"forwards"}));
-    if(once)return;
-    await wait(1900);if(!alive())return;
+    if(keep)return;
+    await wait(hold||1900);if(!alive())return;
     /* שחרור לחץ: המחוג חוזר לאפס עם קפיצה קטנה; הטקסט מושחז ונמחק */
     for(const r of rows){const q=r.el.getBoundingClientRect(),yy=q.top-pr.top+q.height*.55;for(let k=0;k<14;k++)spark(q.left-pr.left+Math.random()*q.width,yy,2.6,1.1);}
     moveNeedle([{transform:deg(TOP)},{transform:deg(-.6),offset:.72},{transform:deg(.9),offset:.86},{transform:deg(0)}],{duration:1100,easing:"cubic-bezier(.33,0,.2,1)"});
     await txt.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.97)"}],{duration:550,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"}).finished;
     await wait(150);
   }
-  (async()=>{await wait(4700);if(once){await pass("he");return;}while(alive()){await pass("he");await pass("en");}})();
+  (async()=>{await wait(4700);if(once){await pass("he",false,1100);await pass("en",true);return;}while(alive()){await pass("he");await pass("en");}})();
 }
 
 /* פתיחה קולנועית.
@@ -151,14 +151,14 @@ if(!reduce&&settings.page===0){
   }
   /* נגיעה ראשונה: מסך מלא + הפתיחה רצה מההתחלה כ־8 שניות, ואז כניסה אוטומטית למצגת.
      נגיעה נוספת בזמן ההרצה החוזרת נכנסת מיד. */
-  let replayAt=0;
+  let replayAt=0;const REPLAY=13400;
   function act(){
     /* בהרצה החוזרת: אי אפשר לדלג לפני שעברו 8 שניות מלאות */
-    if(replayed){if(performance.now()-replayAt>=8000)enterDeck();return;}
+    if(replayed){if(performance.now()-replayAt>=REPLAY-200)enterDeck();return;}
     replayed=true;
     if(document.fullscreenEnabled&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
     const old=intro;intro=makeIntro(true);old.remove();replayAt=performance.now();
-    auto=setTimeout(enterDeck,8200);
+    auto=setTimeout(enterDeck,REPLAY);
   }
   function onTap(e){if(!e.target.closest(".mx-intro"))return;e.preventDefault();e.stopImmediatePropagation();act();}
   function onKey(e){if(intro.classList.contains("out"))return;e.preventDefault();e.stopImmediatePropagation();act();}
