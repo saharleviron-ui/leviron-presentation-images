@@ -107,7 +107,7 @@ const story = {
         "מועד מעבר מתוכנן",
         "ינואר 2027",
         "המשכן החדש ייתן ביטוי פיזי לחזון שהתחיל אצל צבי הופמן.",
-        "לתחומי הפעילות",
+        "ללוירון במבט אחד",
         "7,000 מ״ר · פי שלושה וחצי מהיום"
       ]
     ],
@@ -189,7 +189,7 @@ const story = {
         "Planned move",
         "January 2027",
         "The new premises give physical form to the vision that began with Zvi Hoffman.",
-        "Explore our capabilities",
+        "Leviron at a glance",
         "7,000 m² · three and a half times today’s space"
       ]
     ],

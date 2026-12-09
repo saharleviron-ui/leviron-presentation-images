@@ -464,3 +464,13 @@ window.karnafShow=karnafShow;
 /* ===== כפתור מסך מלא / יציאה ממסך מלא עובר לסרגל הניווט התחתון ===== */
 (function(){const fs=document.getElementById("fullscreen"),ar=document.querySelector("footer .arrows");
   if(fs&&ar){fs.classList.add("fs-foot");ar.prepend(fs);}})();
+
+/* ===== כפתור "הבא" בכל שקף שאין בו כפתור המשך — תמיד לשקף הבא בסדר, בלי דילוגים ===== */
+new MutationObserver(()=>{
+  if(stage.querySelector(".mx-next")||stage.querySelector("[data-page].primary"))return;
+  const i=sequence.indexOf(settings.page);if(i<0||i>=sequence.length-1)return;
+  const nxt=sequence[i+1],he=settings.lang==="he",nm=(document.getElementById("route"+nxt)||{}).textContent||"";
+  const b=document.createElement("button");b.type="button";b.className="primary mx-next";b.dataset.page=nxt;
+  b.innerHTML=(he?"הבא: ":"Next: ")+nm+' <span aria-hidden="true">'+(he?"←":"→")+'</span>';
+  stage.appendChild(b);
+}).observe(stage,{childList:true});
