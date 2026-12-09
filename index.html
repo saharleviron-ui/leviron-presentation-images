@@ -269,8 +269,8 @@ button:focus-visible,.route a:focus-visible,select:focus-visible{outline:2px sol
 .category-brand-products .product-image img{height:clamp(124px,27vh,265px)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
-<link rel="stylesheet" href="./Motion.css?v=1796798521">
-<link rel="stylesheet" href="./Theme.css?v=1796798521">
+<link rel="stylesheet" href="./Motion.css?v=1796798820">
+<link rel="stylesheet" href="./Theme.css?v=1796798820">
 </head>
 <body>
 <header>
@@ -288,7 +288,7 @@ button:focus-visible,.route a:focus-visible,select:focus-visible{outline:2px sol
 </footer>
 <dialog id="film" aria-labelledby="filmTitle"><header><h3 id="filmTitle"></h3><button type="button" class="ghost" id="closeFilm"></button></header><video id="video" controls playsinline preload="none" poster="assets/Scene-Asset-2.jpg"></video></dialog>
 <template id="media" data-photo="vid/Field-Poster.jpg" data-video="vid/Field-Film.mp4" data-rhino="vid/KARNAF-Mascot.webp" data-lev="logos/LEVIRON.jpg" data-karnaf="logos/KARNAF.png" data-finale="vid/Closing-Film.mp4" data-poster="vid/Closing-Poster.jpg" data-cert="assets/ISO-Certificate.webp" data-gauge="assets/Gauge.webp" data-hub="assets/Gauge-Hub.webp" data-levhq="assets/Leviron-Logo-HQ.webp"></template>
-<script src="./Text-and-Products.js?v=1796798521"></script>
+<script src="./Text-and-Products.js?v=1796798820"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -336,7 +336,8 @@ case 8: case 9: case 10: case 11: {
  const s=story[settings.lang],i=settings.page-8,a=s.steps[i],nextPage=i<3?storyPages[i+1]:2;
  return '<div class="story-layout"><div>'+chapter(...a.slice(0,3))+'<div class="cta">'+action(a[6],nextPage)+'</div></div><div class="story-card"><p class="chapter">'+a[3]+'</p><strong>'+a[4]+'</strong><p class="hint">'+a[5]+'</p>'+(a[7]?'<p class="chapter">'+a[7]+'</p>':'')+'</div></div><nav class="steps-route" aria-label="'+t.nav+'">'+storyPages.map((page,j)=>'<button type="button" data-page="'+page+'"'+(i===j?' aria-current="step"':'')+'>'+s.nav[j]+'</button>').join('')+'</nav>';
 }
-case 12: {
+case 12: return brandShow(t);
+case 112: {
  const he=settings.lang==="he",s=story[settings.lang];
  const visible=visibleMakers(),[name,,description,group,note,models]=s.brands[settings.maker];
  const label=key=>brandGroups[key][he?0:1];
@@ -487,6 +488,6 @@ document.addEventListener("keydown",event=>{
 });
 render();
 </script>
-<script src="./Motion.js?v=1796798521"></script>
+<script src="./Motion.js?v=1796798820"></script>
 <dialog id="brand-preview" aria-label=""><button id="brand-preview-close" class="lightButton" type="button"></button><img id="brand-preview-image" alt=""></dialog>
 </body></html>
