@@ -269,8 +269,8 @@ button:focus-visible,.route a:focus-visible,select:focus-visible{outline:2px sol
 .category-brand-products .product-image img{height:clamp(124px,27vh,265px)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
-<link rel="stylesheet" href="./Motion.css?v=1796798820">
-<link rel="stylesheet" href="./Theme.css?v=1796798820">
+<link rel="stylesheet" href="./Motion.css?v=1796802352">
+<link rel="stylesheet" href="./Theme.css?v=1796802352">
 </head>
 <body>
 <header>
@@ -288,7 +288,7 @@ button:focus-visible,.route a:focus-visible,select:focus-visible{outline:2px sol
 </footer>
 <dialog id="film" aria-labelledby="filmTitle"><header><h3 id="filmTitle"></h3><button type="button" class="ghost" id="closeFilm"></button></header><video id="video" controls playsinline preload="none" poster="assets/Scene-Asset-2.jpg"></video></dialog>
 <template id="media" data-photo="vid/Field-Poster.jpg" data-video="vid/Field-Film.mp4" data-rhino="vid/KARNAF-Mascot.webp" data-lev="logos/LEVIRON.jpg" data-karnaf="logos/KARNAF.png" data-finale="vid/Closing-Film.mp4" data-poster="vid/Closing-Poster.jpg" data-cert="assets/ISO-Certificate.webp" data-gauge="assets/Gauge.webp" data-hub="assets/Gauge-Hub.webp" data-levhq="assets/Leviron-Logo-HQ.webp"></template>
-<script src="./Text-and-Products.js?v=1796798820"></script>
+<script src="./Text-and-Products.js?v=1796802352"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -361,7 +361,8 @@ case 112: {
   '<div class="brand-detail enter" id="maker-panel" role="tabpanel" aria-labelledby="maker'+settings.maker+'">'+feature+'</div></div>';
 }
 case 1: {const a=t.about;return chapter(...a.slice(0,3))+'<div class="pair"><div><div class="metrics stats-grid">'+companyStats[settings.lang].map(([n,l])=>'<div class="metric"><b><bdi>'+n+'</bdi></b><span>'+l+'</span></div>').join('')+'</div></div><div class="slab"><h2>'+a[7]+'</h2>'+rows(a.slice(8))+'</div></div>';}
-case 2: {
+case 2: return domainShow(t);
+case 102: {
  const he=settings.lang==="he",a=t.domains,domain=settings.domain,b=a[3][domain];
  const index=settings.productOptions[domain],photos=domainProducts[domain][index];
  const choices=choose(b[3].map(label=>[label]),"product",index);
@@ -488,6 +489,6 @@ document.addEventListener("keydown",event=>{
 });
 render();
 </script>
-<script src="./Motion.js?v=1796798820"></script>
+<script src="./Motion.js?v=1796802352"></script>
 <dialog id="brand-preview" aria-label=""><button id="brand-preview-close" class="lightButton" type="button"></button><img id="brand-preview-image" alt=""></dialog>
 </body></html>

@@ -228,7 +228,7 @@ function layoutRing(){
   ring.style.setProperty("--r",r+"px");
 }
 addEventListener("resize",layoutRing);
-document.addEventListener("click",e=>{const img=e.target.closest(".rc-img");if(!img)return;
+document.addEventListener("click",e=>{const img=e.target.closest(".rc-img,.dmain");if(!img)return;
   const pic=img.querySelector("img");cert.querySelector("img").src=pic.src;cert.querySelector("img").alt=pic.alt;
   cert.querySelector(".mx-cert-hint").textContent=settings.lang==="he"?"לחיצה לסגירה":"Click to close";cert.showModal();
   cert.addEventListener("close",()=>{cert.querySelector("img").src=media.cert;},{once:true});});
@@ -275,11 +275,61 @@ function placeBanner(){
   strip.animate([{transform:`translate3d(${-bannerX}px,0,0)`},{transform:`translate3d(${-to}px,0,0)`}],{duration:650,easing:"cubic-bezier(.65,0,.35,1)"});
   strip.style.transform=`translate3d(${-target}px,0,0)`;bannerX=target;
 }
-new MutationObserver(()=>{if(settings.page===12)requestAnimationFrame(placeBanner);else bannerX=null;}).observe(stage,{childList:true});
+let bannerPage=null;
+new MutationObserver(()=>{if(stage.querySelector('.bticker')){if(bannerPage!==settings.page){bannerX=null;bannerPage=settings.page;}requestAnimationFrame(placeBanner);}else{bannerX=null;bannerPage=null;}}).observe(stage,{childList:true});
 addEventListener("resize",()=>{bannerX=null;placeBanner();});
 
+/* ===== מסך תחומי הפעילות: אותו בסיס כמו מסך המותגים — באנר תחומים רץ + תמונות מוצר גדולות עם מעברים ===== */
+let flowX=null,flowPrev=-1;
+const flowList=()=>{const L=[];domainProducts.forEach((d,di)=>d.forEach((o,oi)=>{const p=o.find(x=>domainPhotos[x[0]]);if(p)L.push({d:di,o:oi,p});}));return L;};
+function domainShow(t){
+  const he=settings.lang==="he",D=t.domains[3],d=settings.domain,b=D[d],opt=settings.productOptions[d]||0;
+  const L=flowList();let cur=L.findIndex(x=>x.d===d&&x.o===opt);if(cur<0)cur=L.findIndex(x=>x.d===d);
+  const main=L[cur].p;
+  const chip=(i,copy)=>'<button type="button" class="bt dt'+(i===d&&copy===1?" on":"")+'" data-kind="domain" data-index="'+i+'" data-copy="'+copy+'" tabindex="'+(copy===1?0:-1)+'"><b>'+D[i][0]+'</b></button>';
+  const strip=[0,1,2].map(c=>D.map((_,i)=>chip(i,c)).join("")).join("");
+  const types=b[3].map((label,i)=>'<button type="button" class="choice'+(i===opt?' on':'')+'" data-kind="product" data-index="'+i+'" aria-selected="'+(i===opt)+'">'+label+'</button>').join("");
+  /* קרוסלת מוצרים רציפה: התמונה שבמרכז גדלה, וכשהיא ממשיכה הלאה היא קטנה */
+  const card=(x,i,copy)=>{const nm=he?x.p[1]:x.p[2],on=i===cur&&copy===1;
+    return '<figure class="cf-card'+(on?' on':'')+'" data-i="'+i+'" data-copy="'+copy+'" data-d="'+x.d+'" data-o="'+x.o+'"><span class="cf-img"><img src="'+domainPhotos[x.p[0]]+'" alt="'+nm+'"></span><figcaption>'+(x.p[3]?'<span class="equipment-brand"><bdi>'+x.p[3]+'</bdi></span>':'')+'<b>'+nm+'</b></figcaption></figure>';};
+  const flow=[0,1,2].map(c=>L.map((x,i)=>card(x,i,c)).join("")).join("");
+  const detail=productDetails[main[0]];
+  const link=detail?'<a class="equipment-link" href="'+detail.url+'" target="_blank" rel="noopener noreferrer"><bdi>'+detail.sku+'</bdi> · '+(he?"מפרט מוצר":"Specifications")+' ↗</a>':"";
+  return '<div class="bshow dshow">'+
+   '<div class="bhead"><p class="chapter">'+(he?"תחומי הפעילות של לוירון":"Leviron’s capabilities")+'</p><span class="bcount"><bdi>'+(d+1)+' / '+D.length+'</bdi></span></div>'+
+   '<div class="bticker" dir="ltr"><div class="bstrip">'+strip+'</div></div>'+
+   '<div class="bstage">'+
+     '<div class="cflow" dir="ltr"><div class="cstrip">'+flow+'</div></div>'+
+     '<div class="binfo"><span class="equipment-brand">'+b[3][opt]+'</span><h1 id="heading" tabindex="-1">'+b[0]+'</h1><p class="hint">'+b[2]+'</p><div class="dtypes">'+types+'</div>'+link+'</div>'+
+   '</div></div>';
+}
+function placeFlow(){
+  const box=stage.querySelector(".cflow");if(!box)return;
+  const strip=box.querySelector(".cstrip"),on=strip.querySelector(".cf-card.on");if(!on)return;
+  const cur=+on.dataset.i,target=on.offsetLeft+on.offsetWidth/2-box.clientWidth/2;
+  const D=650,E="cubic-bezier(.65,0,.35,1)";
+  if(flowX===null||reduce){strip.style.transform=`translate3d(${-target}px,0,0)`;flowX=target;flowPrev=cur;return;}
+  const n=strip.children.length/3,unit=strip.children[n].offsetLeft-strip.children[0].offsetLeft;
+  let to=target;if(to<flowX-unit/2)to+=unit;
+  strip.animate([{transform:`translate3d(${-flowX}px,0,0)`},{transform:`translate3d(${-to}px,0,0)`}],{duration:D,easing:E});
+  strip.style.transform=`translate3d(${-target}px,0,0)`;
+  /* התמונה הקודמת מתכווצת, החדשה גדלה */
+  const was=strip.querySelector('.cf-card[data-copy="1"][data-i="'+flowPrev+'"]');
+  if(was&&was!==on)was.animate([{transform:"scale(1.5)",opacity:1},{transform:"scale(.78)",opacity:.6}],{duration:D,easing:E});
+  if(flowPrev!==cur)on.animate([{transform:"scale(.78)",opacity:.6},{transform:"scale(1.5)",opacity:1}],{duration:D,easing:E});
+  flowX=target;flowPrev=cur;
+}
+document.addEventListener("click",e=>{const c=e.target.closest(".cf-card");if(!c)return;
+  if(c.classList.contains("on")){const pic=c.querySelector("img");cert.querySelector("img").src=pic.src;cert.querySelector("img").alt=pic.alt;
+    cert.querySelector(".mx-cert-hint").textContent=settings.lang==="he"?"לחיצה לסגירה":"Click to close";cert.showModal();
+    cert.addEventListener("close",()=>{cert.querySelector("img").src=media.cert;},{once:true});return;}
+  settings.productOptions[+c.dataset.d]=+c.dataset.o;setTab("domain",+c.dataset.d);});
+new MutationObserver(()=>{if(stage.querySelector(".cflow"))requestAnimationFrame(placeFlow);else{flowX=null;flowPrev=-1;}}).observe(stage,{childList:true});
+addEventListener("resize",()=>{flowX=null;placeFlow();});
+window.domainShow=domainShow;
+
 /* ===== הצגה אוטומטית: מסך תחומי הפעילות ומסך המותגים מתקדמים לבד ===== */
-const AUTO={2:5200,12:3000};
+const AUTO={2:3000,12:3000};
 const pill=document.createElement("button");pill.type="button";pill.className="mx-auto";pill.innerHTML='<span class="ic"></span><span class="lb"></span><span class="pg"><i></i></span>';
 document.body.appendChild(pill);
 let autoOn=true,autoTimer=0,holdUntil=0,progAnim=null;
