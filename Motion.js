@@ -418,3 +418,32 @@ render();updateNow();prepImages();autoSchedule();fitStage();
   }
   check();setInterval(check,60000);
 })();
+
+/* ===== עמוד KARNAF: מותג הבית, טקסטואלי, בלי תמונות מלבד הלוגו ===== */
+const karnafCopy={
+ he:{tag:"מותג הבית של לוירון",title:"KARNAF",sub:"הכי חזק בשטח",
+  lead:"KARNAF נולד מתוך הניסיון של לוירון בשטח מאז 1984. כל מוצר שנושא את הלוגו של קרנף נבחר על ידינו לעבודה יומיומית קשה – באתרי בנייה, במסגריות, במוסכים ובמפעלים. מאחורי כל גנרטור, מדחס, מכונת ריתוך או עגלת שינוע של קרנף עומד בית לוירון: צוות טכני, מלאי חלפים ושירות בכל הארץ. כך הפך קרנף לשם שלקוחות סומכים עליו.",
+  pillars:[["אמינות מבית לוירון","מאחורי קרנף עומדת חברה שפועלת מאז 1984 ומלווה יותר מ־600 לקוחות פעילים."],
+           ["איכות שנבחנת בשטח","המוצרים נבחרים לתנאי העבודה בישראל ונבחנים מול הדרישות של הלקוחות שלנו."],
+           ["שירות וחלפים בכל הארץ","10 טכנאי שירות ו־5 ניידות שירות מלווים את מוצרי קרנף לאורך כל חייהם."]],
+  cats:["גנרטורים","מדחסים","איירלסים","ריתוך","שינוע והרמה","שטיפה","ציוד למוסכים"],cta:"למוצרי KARNAF"},
+ en:{tag:"Leviron’s house brand",title:"KARNAF",sub:"Strongest in the field",
+  lead:"KARNAF was born from Leviron’s experience in the field since 1984. Every product that carries the KARNAF logo is chosen by us for hard daily work – on construction sites, in metal shops, garages and factories. Behind every KARNAF generator, compressor, welder or pallet truck stands Leviron: a technical team, spare parts in stock and service nationwide. That is how KARNAF became a name customers trust.",
+  pillars:[["Reliability from Leviron","KARNAF is backed by a company operating since 1984 and serving more than 600 active customers."],
+           ["Quality proven in the field","Products are chosen for Israeli working conditions and measured against our customers’ demands."],
+           ["Service and parts nationwide","10 service technicians and 5 service vans support KARNAF products throughout their life."]],
+  cats:["Generators","Compressors","Airless sprayers","Welding","Material handling","Washing","Workshop equipment"],cta:"KARNAF products"}
+};
+function karnafShow(t){
+  const k=karnafCopy[settings.lang==="he"?"he":"en"];
+  return '<section class="kpage">'+
+    '<div class="ktext"><span class="ktag">'+k.tag+'</span>'+
+      '<h1 id="heading" tabindex="-1" class="ktitle" dir="ltr">'+k.title+'</h1><p class="ksub">'+k.sub+'</p>'+
+      '<p class="klead">'+k.lead+'</p>'+
+      '<div class="kpillars">'+k.pillars.map(p=>'<div class="kpillar"><h2>'+p[0]+'</h2><p>'+p[1]+'</p></div>').join("")+'</div>'+
+      '<div class="kcats">'+k.cats.map(c=>'<span>'+c+'</span>').join("")+'</div>'+
+    '</div>'+
+    '<div class="klogo"><div class="kplate"><img src="'+media.karnaf+'" alt="KARNAF"></div>'+'</div>'+
+  '</section>';
+}
+window.karnafShow=karnafShow;

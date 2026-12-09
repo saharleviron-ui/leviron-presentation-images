@@ -461,3 +461,30 @@ body.in-final .mx-auto{display:none}
 .gticker.rtl .gtrack{animation-name:gRunL}
 .gline{font-size:clamp(24px,2.57vw,43px)}
 @media (max-width:700px){.gline{font-size:22px}}
+
+/* ===== עמוד KARNAF ===== */
+.kpage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,56px);align-items:center;width:100%;margin-top:clamp(4px,1.5vh,18px)}
+.ktext{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,1.2vh,14px)}
+.ktag{display:inline-block;background:#ff7a00;color:#111;font-weight:900;font-size:clamp(13px,1vw,17px);padding:6px 18px;transform:skewX(-12deg);box-shadow:0 0 18px #ff7a0066}
+.ktitle{margin:0;font-size:clamp(56px,7.2vw,124px);line-height:.92;font-weight:900;letter-spacing:.02em;
+  background:linear-gradient(180deg,#ffffff 0%,#e3e6ea 38%,#8c939b 52%,#d7dbe0 70%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 #3a3d42) drop-shadow(0 8px 14px #000c)}
+.ksub{margin:0;font-size:clamp(18px,1.7vw,30px);font-weight:800;color:#ff8a1f}
+.klead{margin:0;max-width:68ch;font-size:clamp(15px,1.12vw,20px);line-height:1.6;color:#e7e8ea}
+.kpillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);width:100%}
+.kpillar{position:relative;padding:clamp(14px,1.3vw,20px) clamp(12px,1.1vw,18px) clamp(12px,1.1vw,16px);background:linear-gradient(160deg,#26282c,#141518);border:1px solid #ffffff1a;border-radius:6px;overflow:hidden}
+.kpillar::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:repeating-linear-gradient(-45deg,#ff7a00 0 9px,#111 9px 18px)}
+.kpillar h2{margin:2px 0 6px;font-size:clamp(15px,1.15vw,20px);font-weight:900;color:#fff}
+.kpillar p{margin:0;font-size:clamp(12px,.9vw,15px);line-height:1.5;color:#c9ccd1}
+.kcats{display:flex;flex-wrap:wrap;gap:8px}
+.kcats span{font-size:clamp(12px,.9vw,15px);font-weight:700;padding:4px 12px;border:1px solid #ff7a0088;background:#ff7a001a;color:#ffb066;border-radius:3px}
+.klogo{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2vh,24px)}
+.kplate{position:relative;width:100%;aspect-ratio:1/1;max-width:440px;display:grid;place-items:center;border-radius:12px;overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,#ff7a0038,transparent 60%),linear-gradient(160deg,#2b2d31,#0f1012);border:2px solid #ff7a00;box-shadow:0 0 40px #ff7a0045,0 24px 40px #000c}
+.kplate::before,.kplate::after{content:"";position:absolute;inset-inline:0;height:14px;background:repeating-linear-gradient(-45deg,#ff7a00 0 14px,#111 14px 28px)}
+.kplate::before{top:0}.kplate::after{bottom:0}
+.kplate img{width:78%;height:auto;filter:drop-shadow(0 10px 18px #000)}
+@media (max-width:900px){.kpage{grid-template-columns:1fr}.klogo{order:-1;flex-direction:row;justify-content:space-between}.kplate{width:150px;aspect-ratio:1/1}.kplate::before,.kplate::after{height:8px}
+  .kpillars{grid-template-columns:1fr}.klead{font-size:14px}.ktitle{font-size:56px}}
+.kplate img{width:74%;background:#fff;padding:7% 6%;border-radius:10px;box-shadow:0 0 0 3px #ff7a00,0 0 34px #ff7a0066,0 18px 30px #000c;filter:none}
+@media (max-width:900px){.kplate img{width:82%;padding:6% 5%;box-shadow:0 0 0 2px #ff7a00}}

@@ -1,7 +1,7 @@
 const copy={
 he:{
 brand:"לוירון", language:"English", notes:"הערות למציג", full:"מסך מלא", exit:"יציאה ממסך מלא", previous:"הפרק הקודם", next:"הפרק הבא", close:"סגור", nav:"פרקי המצגת",
-names:["פתיחה","לוירון","תחומי פעילות","שירות","בשטח","מותגי לוירון","הצעד הבא","סרטון סיום"],
+names:["פתיחה","לוירון","תחומי פעילות","שירות","בשטח","KARNAF","הצעד הבא","סרטון סיום"],
 finale:["סרטון סיום","לוירון ו־KARNAF","סרטון הסיום ללקוח","להפעלת הסרטון","קרנף KARNAF בסדנה"],
 notesText:[
 "פתחו בשאלה מה המותג מבקש להשיג בישראל. עברו ישירות לפרק הרלוונטי לשיחה.",
@@ -27,7 +27,7 @@ contact:["הצעד הבא","פגישת עבודה","נבחר קו מוצרים �
 },
 en:{
 brand:"LEVIRON", language:"עברית", notes:"Presenter notes", full:"Full screen", exit:"Exit full screen", previous:"Previous chapter", next:"Next chapter", close:"Close", nav:"Presentation chapters",
-names:["Opening","Company","Capabilities","Service","In the field","Our brands","Contact","Closing film"],
+names:["Opening","Company","Capabilities","Service","In the field","KARNAF","Contact","Closing film"],
 finale:["Closing film","Leviron and KARNAF","Closing film for the meeting","Play the closing film","The KARNAF rhino in the workshop"],
 notesText:[
 "Ask what the brand wants to achieve in Israel and select the most relevant chapter.",
