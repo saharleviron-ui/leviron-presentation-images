@@ -440,3 +440,19 @@ body.in-final .mx-auto{display:none}
 .gring{height:calc(min(56vw,1000px) * .565 + 30px)}
 .gring .rc.gcard{width:min(56vw,1000px);left:calc(min(56vw,1000px) / -2)}
 @media (max-width:700px){.gring{height:calc(80vw * .565 + 24px)}.gring .rc.gcard{width:80vw;left:-40vw}}
+
+/* ===== גלריית ציוד: משפט רץ קבוע במקום התגית העליונה ===== */
+.gticker{width:100vw;margin-inline:calc(50% - 50vw);overflow:hidden;padding:clamp(8px,1.2vh,14px) 0;
+  background:linear-gradient(90deg,#0000,#0b0c0ecc 12%,#0b0c0ecc 88%,#0000);border-block:1px solid #ff7a0055}
+.gtrack{display:flex;width:max-content;animation:gRunL 60s linear infinite;will-change:transform}
+.gticker.rtl .gtrack{animation-name:gRunR}
+.ghalf{display:flex;align-items:center;flex:none}
+.gline{white-space:nowrap;font-weight:800;font-size:clamp(18px,1.9vw,32px);color:#f2f3f5;padding-inline:clamp(18px,2vw,34px)}
+.gsep{flex:none;width:12px;height:12px;background:#ff7a00;transform:rotate(45deg);box-shadow:0 0 12px #ff7a00}
+@keyframes gRunL{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes gRunR{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+@media (prefers-reduced-motion:reduce){.gtrack{animation-duration:180s}}
+@media (max-width:700px){.gline{font-size:16px}}
+.gring{height:calc(min(56vw,1000px) * .565 * 1.14 + 20px)}
+.gring .ring.hex{top:calc(min(56vw,1000px) * .565 * .07 + 6px)}
+@media (max-width:700px){.gring{height:calc(80vw * .565 * 1.14 + 16px)}.gring .ring.hex{top:calc(80vw * .565 * .07 + 4px)}}

@@ -250,7 +250,9 @@ function brandShow(t){
     return {name,desc:description,img:brandScenes[name],des:name==="KARNAF"?(he?"מותג הבית של לוירון":"Leviron’s house brand"):brandGroups[group][he?0:1]};});
   const M=galData.length,slot=f=>f<=3?f:f-6;
   const faces=[0,1,2,3,4,5].map(f=>{const k=((he?slot(f):-slot(f))%M+M)%M;return '<figure class="rc gcard" data-f="'+f+'" data-k="'+k+'" style="--a:'+(f*60)+'deg">'+galFace(k)+'</figure>';}).join("");
-  return '<p class="chapter">'+(he?"המותגים שלנו":"Our brands")+'</p>'+
+  const line=he?"בזכות השותפים שלנו – שותפים שמובילים את המשק בישראל. נבנה את עתיד התעשייה בישראל":"Thanks to our partners – partners who lead Israel’s economy. Together we build the future of Israeli industry";
+  const half='<div class="ghalf">'+Array(4).fill('<span class="gline" dir="'+(he?"rtl":"ltr")+'">'+line+'</span><i class="gsep"></i>').join("")+'</div>';
+  return '<div class="gticker'+(he?" rtl":"")+'" dir="ltr" aria-label="'+line+'"><div class="gtrack" aria-hidden="true">'+half+half+'</div></div>'+
     '<h1 id="heading" class="sr-only" tabindex="-1">'+(he?"גלריית ציוד":"Equipment gallery")+'</h1>'+
     '<div class="ring-stage gring"><div class="ring hex" style="--n:6">'+faces+'</div></div>';
 }
