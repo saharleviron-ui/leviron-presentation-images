@@ -97,7 +97,7 @@ function weld(intro,once){
     win.style.transform=`translate3d(${he?100:-100}%,0,0)`;inner.style.transform=`translate3d(${he?-100:100}%,0,0)`;
     txt.dir=he?"rtl":"ltr";txt.lang=lang;txt.className="txt "+lang;
     hot.textContent=cold.textContent=tagline[lang];txt.style.fontSize="";
-    const pr=plate.getBoundingClientRect(),room=pr.width-70;let tr=txt.getBoundingClientRect();
+    const pr=plate.getBoundingClientRect(),room=pr.width-(pr.width<520?34:80);let tr=txt.getBoundingClientRect();
     if(tr.width>room){txt.style.fontSize=(parseFloat(getComputedStyle(txt).fontSize)*room/tr.width)+"px";tr=txt.getBoundingClientRect();}
     const x0=(he?tr.right:tr.left)-pr.left,x1=(he?tr.left:tr.right)-pr.left,y=tr.top-pr.top+tr.height*.55,dur=he?2400:2600;
     torch.style.top=light.style.top=y+"px";

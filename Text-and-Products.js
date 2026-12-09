@@ -225,7 +225,7 @@ const companyStats={
 he:[["1984","שנת ההקמה"],["42","עובדים"],["600+","לקוחות פעילים"],["1,150","מק״טים בקטלוג"],["25","מותגים מיוצגים"],["10","טכנאי שירות"],["5","ניידות שירות בכל הארץ"],["150","מדחסים בורגיים שהותקנו"],["30","גנרטורים תעשייתיים גדולים בשנה"]],
 en:[["1984","founded"],["42","employees"],["600+","active customers"],["1,150","catalog SKUs"],["25","brands represented"],["10","service technicians"],["5","service vans nationwide"],["150","rotary screw compressors installed"],["30","large industrial generators a year"]]
 };
-const tagline={he:"בית לוירון מרגישים שזו משפחה",en:"At Leviron, it feels like family"};
+const tagline={he:"לוירון מרגישים שזו משפחה",en:"At Leviron, it feels like family"};
 
 const categoryData = [
   [
