@@ -217,8 +217,7 @@ function catalogShow(t){
   const logos=Object.entries({"KARNAF":media.karnaf,...catalogLogos});
   const belt=list=>'<div class="belt"><div class="track">'+list.concat(list).map(([n,src])=>'<span class="chip"><img src="'+src+'" alt="'+n+'"></span>').join("")+'</div></div>';
   const half=Math.ceil(logos.length/2);
-  return '<p class="chapter">'+(he?"מהקטלוג":"From the catalog")+'</p><h1 id="heading" tabindex="-1">'+(he?"מבחר הציוד שלנו":"A selection of our equipment")+'</h1>'+
-    '<p class="lede">'+(he?"מוצרים מכל תחומי הפעילות, מ־25 מותגים מובילים.":"Products from every category, from 25 leading brands.")+'</p>'+
+  return '<p class="chapter">'+(he?"מהקטלוג":"From the catalog")+'</p><h1 id="heading" tabindex="-1">'+(he?"25 מותגי על שבונים את התעשייה":"25 leading brands building the industry")+'</h1>'+
     '<div class="ring-stage"><div class="ring" style="--n:'+N+'">'+cards+'</div></div>'+
     '<div class="conveyor">'+belt(logos.slice(0,half))+belt(logos.slice(half)).replace('class="belt"','class="belt rev"')+'</div>';
 }
@@ -282,33 +281,35 @@ new MutationObserver(()=>{if(stage.querySelector('.bticker')){if(bannerPage!==se
 addEventListener("resize",()=>{bannerX=null;placeBanner();});
 
 /* ===== מסך תחומי הפעילות: אותו בסיס כמו מסך המותגים — באנר תחומים רץ + תמונות מוצר גדולות עם מעברים ===== */
-let flowX=null,flowPrev=-1;
+let flowX=null,flowPrev=-1;const SPIN=46000;
 const flowList=()=>{const L=[];domainProducts.forEach((d,di)=>d.forEach((o,oi)=>{const p=o.find(x=>domainPhotos[x[0]]);if(p)L.push({d:di,o:oi,p});}));return L;};
 function domainShow(t){
   const he=settings.lang==="he",D=t.domains[3],d=settings.domain,b=D[d],opt=settings.productOptions[d]||0;
   const L=flowList(),N=L.length;let cur=L.findIndex(x=>x.d===d&&x.o===opt);if(cur<0)cur=L.findIndex(x=>x.d===d);
-  const cards=L.map((x,i)=>{const nm=he?x.p[1]:x.p[2];return '<figure class="rc'+(i===cur?' on':'')+'" style="--a:'+(i*360/N)+'deg" data-d="'+x.d+'" data-o="'+x.o+'"><span class="rc-img"><img src="'+domainPhotos[x.p[0]]+'" alt="'+nm+'"></span><figcaption>'+(x.p[3]?'<span class="equipment-brand"><bdi>'+x.p[3]+'</bdi></span>':'')+'<b>'+nm+'</b></figcaption></figure>';}).join("");
+  const cards=L.map((x,i)=>{const nm=he?x.p[1]:x.p[2];return '<figure class="rc" style="--a:'+(i*360/N)+'deg" data-d="'+x.d+'" data-o="'+x.o+'"><span class="rc-img"><img src="'+domainPhotos[x.p[0]]+'" alt="'+nm+'"></span><figcaption>'+(x.p[3]?'<span class="equipment-brand"><bdi>'+x.p[3]+'</bdi></span>':'')+'<b>'+nm+'</b></figcaption></figure>';}).join("");
   const chip=(i,copy)=>'<button type="button" class="bt dt'+(i===d&&copy===1?" on":"")+'" data-kind="domain" data-index="'+i+'" data-copy="'+copy+'" tabindex="'+(copy===1?0:-1)+'"><b>'+D[i][0]+'</b></button>';
   const strip=[0,1,2].map(c=>D.map((_,i)=>chip(i,c)).join("")).join("");
   return '<p class="chapter">'+(he?"תחומי הפעילות":"Capabilities")+'</p><h1 id="heading" tabindex="-1">'+(he?"תחומי הפעילות של לוירון":"Leviron’s capabilities")+'</h1>'+
     '<p class="lede"><b class="dname">'+b[0]+'</b> · '+b[3][opt]+'</p>'+
-    '<div class="ring-stage dring"><div class="ring step" data-cur="'+cur+'" style="--n:'+N+'">'+cards+'</div></div>'+
+    '<div class="ring-stage dring"><div class="ring" style="--n:'+N+';animation-delay:'+(-(he?cur/N:(N-cur)%N/N)*SPIN).toFixed(0)+'ms">'+cards+'</div></div>'+
     '<div class="conveyor"><div class="bticker belt" dir="ltr"><div class="bstrip">'+strip+'</div></div></div>';
 }
-let ringA=null;
-function placeRing(){
-  const ring=stage.querySelector(".ring.step");if(!ring)return;
-  const N=ring.children.length,cur=+ring.dataset.cur,step=360/N;
-  let target=-cur*step;
-  if(ringA===null||reduce){ring.style.transform=`translateZ(calc(var(--r) * -1)) rotateY(${target}deg)`;ringA=target;return;}
-  /* תמיד מסתובבים קדימה בדרך הקצרה */
-  let delta=((target-ringA)%360+540)%360-180;target=ringA+delta;
-  ring.animate([{transform:`translateZ(calc(var(--r) * -1)) rotateY(${ringA}deg)`},{transform:`translateZ(calc(var(--r) * -1)) rotateY(${target}deg)`}],{duration:900,easing:"cubic-bezier(.65,0,.35,1)"});
-  ring.style.transform=`translateZ(calc(var(--r) * -1)) rotateY(${target}deg)`;ringA=target;
-  const on=ring.querySelector(".rc.on");on&&on.animate([{transform:`rotateY(var(--a)) translateZ(var(--r)) scale(1)`},{transform:`rotateY(var(--a)) translateZ(var(--r)) scale(1.22)`}],{duration:900,easing:"cubic-bezier(.65,0,.35,1)"});
-}
-new MutationObserver(()=>{if(stage.querySelector(".ring.step"))requestAnimationFrame(()=>{layoutRing();placeRing();});else ringA=null;}).observe(stage,{childList:true});
-document.addEventListener("click",e=>{const c=e.target.closest(".ring.step .rc:not(.on)");if(!c)return;e.stopPropagation();
+/* עמוד 7: הקרוסלה רצה ברציפות כמו בעמוד 8; הכותרת והרצועה מתעדכנות לפי המוצר שמקדימה */
+let dringFront=-1;
+setInterval(()=>{
+  const ring=stage.querySelector(".dring .ring");if(!ring){dringFront=-1;return;}
+  const an=ring.getAnimations()[0];if(!an||an.currentTime==null)return;
+  const N=ring.children.length,p=(an.currentTime%SPIN)/SPIN,he=settings.lang==="he";
+  const i=((Math.round((he?p:1-p)*N))%N+N)%N;if(i===dringFront)return;dringFront=i;
+  const c=ring.children[i],d=+c.dataset.d,o=+c.dataset.o,D=textCopy().domains[3];
+  settings.domain=d;settings.productOptions[d]=o;
+  const lede=stage.querySelector(".lede");if(lede)lede.innerHTML='<b class="dname">'+D[d][0]+'</b> · '+D[d][3][o];
+  const strip=stage.querySelector(".belt .bstrip");if(strip){const cur=strip.querySelector(".bt.on");
+    if(!cur||+cur.dataset.index!==d){strip.querySelectorAll(".bt.on").forEach(x=>x.classList.remove("on"));
+      const nx=strip.querySelector('.bt[data-copy="1"][data-index="'+d+'"]');nx&&nx.classList.add("on");placeBanner();}}
+},200);
+new MutationObserver(()=>{dringFront=-1;}).observe(stage,{childList:true});
+document.addEventListener("click",e=>{const c=e.target.closest(".dring .rc");if(!c)return;e.stopPropagation();
   settings.productOptions[+c.dataset.d]=+c.dataset.o;setTab("domain",+c.dataset.d);},true);
 function placeFlow(){
   const box=stage.querySelector(".cflow");if(!box)return;
@@ -361,7 +362,7 @@ function closeFinal(){if(!finalBox)return;const v=finalBox.querySelector("video"
 new MutationObserver(()=>{if(settings.page===7)openFinal();else closeFinal();}).observe(stage,{childList:true});
 
 /* ===== הצגה אוטומטית: מסך תחומי הפעילות ומסך המותגים מתקדמים לבד ===== */
-const AUTO={2:2000,12:3000};
+const AUTO={12:3000};
 const pill=document.createElement("button");pill.type="button";pill.className="mx-auto";pill.innerHTML='<span class="ic"></span><span class="lb"></span><span class="pg"><i></i></span>';
 document.body.appendChild(pill);
 let autoOn=true,autoTimer=0,holdUntil=0,progAnim=null;
