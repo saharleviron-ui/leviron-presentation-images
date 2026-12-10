@@ -534,3 +534,22 @@ new MutationObserver(()=>{
   }
   new MutationObserver(()=>requestAnimationFrame(()=>requestAnimationFrame(build))).observe(stage,{childList:true});
 })();
+
+/* ===== סליל הארכיון: תמונות לוירון מפעם, שמתפתחות מספיה לצבע לאורך פרקי הסיפור ועד הבית החדש ===== */
+(function(){
+  const PAGES=[8,9,10,11],SEP=[1,.7,.38,0];let lastSep=1;
+  const photos=["archive/showroom-1.webp","archive/showroom-2.webp","archive/showroom-3.webp"];
+  function frames(he){
+    const ph=photos.map(s=>'<figure class="rf"><img src="'+s+'" alt="" loading="eager"></figure>').join("");
+    const fut='<figure class="rf future"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M14 86h132M24 86V44l28-18 28 18v42M80 86V34h52v52M92 46h10v10H92zM112 46h10v10h-10zM92 64h10v10H92zM112 64h10v10h-10zM44 86V64h16v22" fill="none" stroke="#ffb066" stroke-width="2.2" stroke-dasharray="5 4"/></svg><figcaption>'+(he?"2027 · הבית החדש":"2027 · The new home")+'</figcaption></figure>';
+    return ph+fut;
+  }
+  new MutationObserver(()=>{
+    const i=PAGES.indexOf(settings.page);if(i<0||stage.querySelector(".reel"))return;
+    const he=settings.lang==="he",f=frames(he);
+    const r=document.createElement("div");r.className="reel"+(i===3?" now":"");r.setAttribute("aria-hidden","true");
+    r.innerHTML='<span class="rlabel">'+(he?"מהארכיון של לוירון":"From the Leviron archive")+'</span><div class="rtrack" style="animation-delay:'+(-i*9)+'s">'+f+f+f+f+'</div><span class="rgrain"></span>';
+    r.style.setProperty("--sep",lastSep);stage.appendChild(r);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{r.style.setProperty("--sep",SEP[i]);lastSep=SEP[i];}));
+  }).observe(stage,{childList:true});
+})();
