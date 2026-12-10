@@ -540,7 +540,8 @@ new MutationObserver(()=>{
   const PAGES=[8,9,10,11],SEP=[1,.7,.38,0];let lastSep=1;
   const photos=["archive/showroom-1.webp","archive/showroom-2.webp","archive/showroom-3.webp"];
   function frames(he){
-    const ph=photos.map(s=>'<figure class="rf"><img src="'+s+'" alt="" loading="eager"></figure>').join("");
+    const old='<figure class="rf"><img src="archive/old-building.webp" alt="" loading="eager"><figcaption class="rcap">'+(he?"המבנה הישן":"The old building")+'</figcaption></figure>';
+    const ph=old+photos.map(s=>'<figure class="rf"><img src="'+s+'" alt="" loading="eager"></figure>').join("");
     const fut='<figure class="rf future"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M14 86h132M24 86V44l28-18 28 18v42M80 86V34h52v52M92 46h10v10H92zM112 46h10v10h-10zM92 64h10v10H92zM112 64h10v10h-10zM44 86V64h16v22" fill="none" stroke="#ffb066" stroke-width="2.2" stroke-dasharray="5 4"/></svg><figcaption>'+(he?"2027 · הבית החדש":"2027 · The new home")+'</figcaption></figure>';
     return ph+fut;
   }
