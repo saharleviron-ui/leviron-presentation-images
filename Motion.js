@@ -313,7 +313,7 @@ const domainWho={
 function domainShow(t){
   const he=settings.lang==="he",D=t.domains[3],N=D.length;
   const who=domainWho[he?"he":"en"];
-  const cards=D.map((x,i)=>'<figure class="rc dcard" style="--a:'+(i*360/N)+'deg"><div class="dplate"><span class="dbolt"></span><span class="dbolt"></span><h2>'+x[0]+'</h2><p>'+x[2]+'</p><div class="dtags">'+x[3].map(o=>'<span>'+o+'</span>').join("")+'</div></div><figcaption class="dwho">'+(who[i]||"")+'</figcaption></figure>').join("");
+  const cards=D.map((x,i)=>'<figure class="rc dcard" style="--a:'+(i*360/N)+'deg"><div class="dplate"><span class="dbolt"></span><span class="dbolt"></span><h2>'+x[0]+'</h2><p>'+x[2]+'</p><p class="dwho">'+(who[i]||"")+'</p><div class="dtags">'+x[3].map(o=>'<span>'+o+'</span>').join("")+'</div></div></figure>').join("");
   return '<p class="chapter">'+(he?"תחומי הפעילות":"Capabilities")+'</p><h1 id="heading" tabindex="-1">'+(he?"תחומי הפעילות של לוירון":"Leviron’s capabilities")+'</h1>'+
     '<div class="ring-stage dring"><div class="ring" style="--n:'+N+'">'+cards+'</div></div>';
 }
@@ -496,9 +496,9 @@ new MutationObserver(()=>{
 
 /* ===== שקף "לוירון במבט אחד": כל הטקסט גדול ב־20% ===== */
 (function(){
-  const SCALE={1:1.2};
+  const SCALE={1:1.5};
   function apply(){
-    const k=SCALE[settings.page];if(!k)return;
+    let k=SCALE[settings.page];if(!k)return;if(innerWidth<=900)k=1; /* בטלפון הגדלה מכווצת את כל השקף, ולכן נשארים בגודל הבסיס */
     const els=[...stage.querySelectorAll("*")].filter(e=>!e.closest(".mx-next")&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()));
     els.forEach(e=>e.style.fontSize="");
     const base=els.map(e=>parseFloat(getComputedStyle(e).fontSize));
