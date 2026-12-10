@@ -630,3 +630,5 @@ html body .story-card strong{background:var(--fire);-webkit-background-clip:text
 .rc.dcard .dplate .dwho{margin:0;text-align:start;text-shadow:none;font-size:clamp(13px,1vw,16px)}.rc.dcard .dplate .dwho::before{display:none}
 /* בטלפון: גם התיאור וגם הטקסט "למי מתאים" מוצגים בתוך החלון */
 @media (max-width:900px){.rc.dcard .dplate p{display:block!important;font-size:13px}.rc.dcard .dplate .dwho{font-size:13px;padding:6px 10px}}
+.rc.dcard .dplate{min-height:clamp(190px,26vh,250px)}
+@media (max-width:900px){.rc.dcard .dplate{min-height:0}}
