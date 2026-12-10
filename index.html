@@ -269,8 +269,8 @@ button:focus-visible,.route a:focus-visible,select:focus-visible{outline:2px sol
 .category-brand-products .product-image img{height:clamp(124px,27vh,265px)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
-<link rel="stylesheet" href="./Motion.css?v=1796888003">
-<link rel="stylesheet" href="./Theme.css?v=1796888003">
+<link rel="stylesheet" href="./Motion.css?v=1796888207">
+<link rel="stylesheet" href="./Theme.css?v=1796888207">
 </head>
 <body>
 <header>
@@ -288,7 +288,7 @@ button:focus-visible,.route a:focus-visible,select:focus-visible{outline:2px sol
 </footer>
 <dialog id="film" aria-labelledby="filmTitle"><header><h3 id="filmTitle"></h3><button type="button" class="ghost" id="closeFilm"></button></header><video id="video" controls playsinline preload="none" poster="assets/Scene-Asset-2.jpg"></video></dialog>
 <template id="media" data-photo="vid/Field-Poster.jpg" data-video="vid/Field-Film.mp4" data-rhino="vid/KARNAF-Mascot.webp" data-lev="logos/LEVIRON.jpg" data-karnaf="logos/KARNAF.png" data-finale="vid/Closing-Film.mp4" data-poster="vid/Closing-Poster.jpg" data-cert="assets/ISO-Certificate.webp" data-gauge="assets/Gauge.webp" data-hub="assets/Gauge-Hub.webp" data-levhq="assets/Leviron-Logo-HQ.webp"></template>
-<script src="./Text-and-Products.js?v=1796888003"></script>
+<script src="./Text-and-Products.js?v=1796888207"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -296,7 +296,7 @@ const media=$("media").dataset;
 const fieldClips=[{"key":"power","labels":["גנרטור 1,100 kVA","הובלת גנרטור במכולה","1,100 kVA generator","Containerized generator transport"],"poster":"vid/power-poster.jpg","source":"vid/power.mp4"},{"key":"lighting","labels":["מגדל תאורה נייד","המחשת תאורה באתר לילה","Mobile lighting tower","Night-site lighting demonstration"],"poster":"vid/lighting-poster.jpg","source":"vid/lighting.mp4"},{"key":"air","labels":["מערכת אוויר דחוס","הצגת המארז ורכיבי המערכת","Compressed air system","Enclosure and system components"],"poster":"vid/air-poster.jpg","source":"vid/air.mp4"},{"key":"portable","labels":["גנרטור קומפקטי","המחשת מבנה המוצר","Compact generator","Product design demonstration"],"poster":"vid/portable-poster.jpg","source":"vid/portable.mp4"},{"key":"clean","labels":["מכונת שטיפת רצפות","קטע מתוך סרטון הדרכה","Floor scrubber","Excerpt from a training video"],"poster":"vid/clean-poster.jpg","source":"vid/clean.mp4"},{"key":"lines","labels":["איירלס DPX35L","קטע מתוך הדרכה לסימון כבישים","DPX35L airless line striper","Excerpt from a road-marking tutorial"],"poster":"vid/lines-poster.jpg","source":"vid/lines.mp4"}];
 
 const catalogLogos={"WERTHER":"logos/WERTHER.webp","VITALI":"logos/VITALI.webp","LUTIAN":"logos/LUTIAN.webp","WIN":"logos/WIN.webp","AIR-COM":"logos/AIR-COM.webp","GUY NOËL":"logos/GUY-NOEL.webp","NEWCO":"logos/NEWCO.webp","IMER":"logos/IMER.webp","RAASM":"logos/RAASM.webp","MAZZOLA":"logos/MAZZOLA.webp","TEA":"logos/TEA.webp","FINI":"logos/FINI.webp","BALMA":"logos/BALMA.webp","GYS":"logos/GYS.webp","AWELCO":"logos/AWELCO.webp","THOMAS":"logos/THOMAS.webp","OPTIMUM":"logos/OPTIMUM.webp","ANNOVI REVERBERI":"logos/ANNOVI-REVERBERI.webp","MAER":"logos/MAER.webp","WIRBEL":"logos/WIRBEL.webp","MEGA":"logos/MEGA.webp","VOLTGENT":"logos/VOLTGENT.webp","GUTE":"logos/GUTE.webp","ACHILLI":"logos/ACHILLI.webp"};
-const brandScenes={"KARNAF":"boards/KARNAF.webp?v=1796888003","WIN":"boards/WIN.webp?v=1796888003","VOLTGENT":"boards/VOLTGENT.webp?v=1796888003","LUTIAN":"boards/LUTIAN.webp?v=1796888003","GUTE":"boards/GUTE.webp?v=1796888003","FINI":"boards/FINI.webp?v=1796888003","BALMA":"boards/BALMA.webp?v=1796888003","GYS":"boards/GYS.webp?v=1796888003","AWELCO":"boards/AWELCO.webp?v=1796888003","THOMAS":"boards/THOMAS.webp?v=1796888003","OPTIMUM":"boards/OPTIMUM.webp?v=1796888003","ANNOVI REVERBERI":"boards/ANNOVI-REVERBERI.webp?v=1796888003","MAER":"boards/MAER.webp?v=1796888003","WIRBEL":"boards/WIRBEL.webp?v=1796888003","MEGA":"boards/MEGA.webp?v=1796888003","TEA":"boards/TEA.webp?v=1796888003","VITALI":"boards/VITALI.webp?v=1796888003","GUY NOËL":"boards/GUY-NOEL.webp?v=1796888003","IMER":"boards/IMER.webp?v=1796888003","ACHILLI":"boards/ACHILLI.webp?v=1796888003","AIR-COM":"boards/AIR-COM.webp?v=1796888003","NEWCO":"boards/NEWCO.webp?v=1796888003","RAASM":"boards/RAASM.webp?v=1796888003","WERTHER":"boards/WERTHER.webp?v=1796888003","MAZZOLA":"boards/MAZZOLA.webp?v=1796888003"};
+const brandScenes={"KARNAF":"boards/KARNAF.webp?v=1796888207","WIN":"boards/WIN.webp?v=1796888207","VOLTGENT":"boards/VOLTGENT.webp?v=1796888207","LUTIAN":"boards/LUTIAN.webp?v=1796888207","GUTE":"boards/GUTE.webp?v=1796888207","FINI":"boards/FINI.webp?v=1796888207","BALMA":"boards/BALMA.webp?v=1796888207","GYS":"boards/GYS.webp?v=1796888207","AWELCO":"boards/AWELCO.webp?v=1796888207","THOMAS":"boards/THOMAS.webp?v=1796888207","OPTIMUM":"boards/OPTIMUM.webp?v=1796888207","ANNOVI REVERBERI":"boards/ANNOVI-REVERBERI.webp?v=1796888207","MAER":"boards/MAER.webp?v=1796888207","WIRBEL":"boards/WIRBEL.webp?v=1796888207","MEGA":"boards/MEGA.webp?v=1796888207","TEA":"boards/TEA.webp?v=1796888207","VITALI":"boards/VITALI.webp?v=1796888207","GUY NOËL":"boards/GUY-NOEL.webp?v=1796888207","IMER":"boards/IMER.webp?v=1796888207","ACHILLI":"boards/ACHILLI.webp?v=1796888207","AIR-COM":"boards/AIR-COM.webp?v=1796888207","NEWCO":"boards/NEWCO.webp?v=1796888207","RAASM":"boards/RAASM.webp?v=1796888207","WERTHER":"boards/WERTHER.webp?v=1796888207","MAZZOLA":"boards/MAZZOLA.webp?v=1796888207"};
 
 const iso="https://leviron.co.il/wp-content/uploads/2026/10/LEVIRON-hebrew-certificate.pdf";
 const settings={page:0,lang:"he",domain:0,productOptions:Array(8).fill(0),partner:0,maker:0,brandGroup:"all",notes:false};
@@ -491,6 +491,6 @@ document.addEventListener("keydown",event=>{
 });
 render();
 </script>
-<script src="./Motion.js?v=1796888003"></script>
+<script src="./Motion.js?v=1796888207"></script>
 <dialog id="brand-preview" aria-label=""><button id="brand-preview-close" class="lightButton" type="button"></button><img id="brand-preview-image" alt=""></dialog>
 </body></html>
