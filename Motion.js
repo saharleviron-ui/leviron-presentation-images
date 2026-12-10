@@ -508,3 +508,29 @@ new MutationObserver(()=>{
   new MutationObserver(()=>requestAnimationFrame(apply)).observe(stage,{childList:true});
   let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(apply,120);});
 })();
+
+/* ===== לוירון 360: הנתונים מסתובבים בשלושה תופים אנכיים (כמו מכונת מזל) ===== */
+(function(){
+  let iv=0,k=0;
+  function build(){
+    clearInterval(iv);
+    const g=stage.querySelector(".stats-grid");if(!g||g.classList.contains("drums"))return;
+    const ms=[...g.querySelectorAll(":scope > .metric")];if(ms.length<6)return;
+    const cols=3,per=Math.ceil(ms.length/cols);g.classList.add("drums");g.innerHTML="";
+    const drums=[];
+    for(let c=0;c<cols;c++){
+      const st=document.createElement("div");st.className="sdrum-stage";
+      const d=document.createElement("div");d.className="sdrum";st.appendChild(d);g.appendChild(st);drums.push(d);
+      for(let f=0;f<per;f++){const m=ms[c+f*cols];if(!m)continue;m.style.setProperty("--f",f);d.appendChild(m);}
+    }
+    const size=()=>drums.forEach(d=>{const h=d.offsetHeight,n=d.children.length;d.style.setProperty("--z",(h/2/Math.tan(Math.PI/n)).toFixed(1)+"px");
+      d.style.setProperty("--step",(360/n)+"deg");});
+    size();k=0;
+    const turn=()=>drums.forEach((d,c)=>setTimeout(()=>{d.style.transform=`translateZ(calc(var(--z) * -1)) rotateX(${k*360/d.children.length}deg)`;},c*220));
+    turn();
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    iv=setInterval(()=>{if(!document.body.contains(g)){clearInterval(iv);return;}k++;turn();},3200);
+    addEventListener("resize",size);
+  }
+  new MutationObserver(()=>requestAnimationFrame(()=>requestAnimationFrame(build))).observe(stage,{childList:true});
+})();

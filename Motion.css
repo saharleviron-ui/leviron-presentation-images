@@ -609,3 +609,12 @@ html body .story-card strong{background:var(--fire);-webkit-background-clip:text
 .rc.dcard .dwho::before{content:"";display:block;width:34px;height:3px;margin:0 auto 8px;background:#ff7a00;border-radius:2px}
 .dring{height:clamp(380px,60vh,560px)}
 @media (max-width:700px){.rc.dcard .dwho{font-size:13px;margin-top:10px}.dring{height:420px}}
+/* ===== לוירון 360: תופים אנכיים ===== */
+.stats-grid.drums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.3vw,22px);align-items:stretch}
+.sdrum-stage{height:clamp(150px,24vh,240px);perspective:1100px;perspective-origin:50% 50%}
+.sdrum{position:relative;height:100%;transform-style:preserve-3d;transform:translateZ(calc(var(--z) * -1));transition:transform 1.1s cubic-bezier(.65,0,.35,1);will-change:transform}
+.sdrum > .metric{position:absolute!important;inset:0;margin:0!important;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transform:rotateX(calc(var(--f) * var(--step) * -1)) translateZ(var(--z));display:flex;flex-direction:column;justify-content:center;animation:none!important;opacity:1!important}
+.sdrum-stage::after{content:"";position:absolute}
+@media (prefers-reduced-motion:reduce){.sdrum{transition:none}}
+.sdrum-stage{height:clamp(160px,28vh,280px)}
