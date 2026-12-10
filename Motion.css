@@ -411,9 +411,9 @@ body.in-final .mx-auto{display:none}
 .gring{width:100vw;margin-inline:calc(50% - 50vw);height:calc(min(48vw,880px) * .565 + 40px);perspective:2600px;perspective-origin:50% 40%;margin-top:clamp(8px,2vh,22px)}
 .gring .ring{top:20px;animation-duration:150s}
 .rc.gcard{width:min(48vw,880px);left:calc(min(48vw,880px) / -2)}
-.gimg{display:block;width:100%;aspect-ratio:1440/814;padding:0;border:2px solid #ff7a00;border-radius:14px;overflow:hidden;background:#111;cursor:zoom-in;
+.gcard .gimg{display:block;width:100%;aspect-ratio:1440/814;padding:0;border:2px solid #ff7a00;border-radius:14px;overflow:hidden;background:#111;cursor:zoom-in;
   box-shadow:0 0 26px #ff7a0040,0 20px 34px #000c}
-.gimg img{width:100%;height:100%;object-fit:cover;display:block}
+.gcard .gimg img{width:100%;height:100%;object-fit:cover;display:block}
 .gcap{position:absolute;top:clamp(10px,1.4vw,20px);inset-inline-start:clamp(10px,1.4vw,20px);margin:0;max-width:44%;
   padding:clamp(8px,.9vw,14px) clamp(10px,1.1vw,16px);background:#0b0c0ecc;border-radius:6px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;pointer-events:none}
 .gcap .equipment-brand{font-size:clamp(10px,.75vw,12px);padding:2px 8px;border-radius:999px}
@@ -632,3 +632,12 @@ html body .story-card strong{background:var(--fire);-webkit-background-clip:text
 @media (max-width:900px){.rc.dcard .dplate p{display:block!important;font-size:13px}.rc.dcard .dplate .dwho{font-size:13px;padding:6px 10px}}
 .rc.dcard .dplate{min-height:clamp(190px,26vh,250px)}
 @media (max-width:900px){.rc.dcard .dplate{min-height:0}}
+
+/* המסגרת הכתומה עברה משעון הלחץ אל פחית המתכת */
+.mx-intro .plate .pframe{position:absolute;inset:-3px;z-index:0!important;background:linear-gradient(180deg,#ffb066,#ff7a00 60%,#d45f00);
+  clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% calc(100% - 20px),calc(100% - 20px) 100%,20px 100%,0 calc(100% - 20px),0 20px)}
+.mx-intro .plate .pglow{position:absolute;inset:-6px;z-index:-1!important;background:#ff7a00;filter:blur(20px);opacity:.38;border-radius:14px}
+.mx-intro .plate::before{z-index:0}
+.mx-intro .plate .pframe{z-index:-1!important}
+.mx-intro .plate .pglow{z-index:-2!important}
+.mx-intro .plate .shade{z-index:-3!important}
