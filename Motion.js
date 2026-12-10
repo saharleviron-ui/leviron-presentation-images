@@ -292,9 +292,28 @@ addEventListener("resize",()=>{bannerX=null;placeBanner();});
 /* ===== מסך תחומי הפעילות: אותו בסיס כמו מסך המותגים — באנר תחומים רץ + תמונות מוצר גדולות עם מעברים ===== */
 let flowX=null,flowPrev=-1;const SPIN=46000;
 const flowList=()=>{const L=[];domainProducts.forEach((d,di)=>d.forEach((o,oi)=>{const p=o.find(x=>domainPhotos[x[0]]);if(p)L.push({d:di,o:oi,p});}));return L;};
+/* טקסט קצר מתחת לכל חלון בתחומי הפעילות — אפשר לערוך כאן */
+const domainWho={
+ he:["למחסנים, מרכזים לוגיסטיים ומפעלים שמזיזים סחורה כל יום.",
+     "לקבלנים, אתרי בנייה וחברות תשתית שעובדים בשטח.",
+     "לאתרים, לעסקים ולמבנים שזקוקים לחשמל זמין וגיבוי בחירום.",
+     "למסגריות, בתי מלאכה ומפעלי מתכת.",
+     "למפעלים, חברות ניקיון ומבני תעשייה.",
+     "למפעלים, מוסכים ובתי מלאכה – כולל התקנה ושירות.",
+     "למוסכים, מכוני רישוי וחנויות אופנועים.",
+     "למוסכים ולמרכזי שירות לרכב."],
+ en:["For warehouses, logistics centres and factories that move goods every day.",
+     "For contractors, building sites and infrastructure companies.",
+     "For sites, businesses and buildings that need reliable and emergency power.",
+     "For metal shops, workshops and metalworking plants.",
+     "For factories, cleaning companies and industrial buildings.",
+     "For factories, garages and workshops – including installation and service.",
+     "For garages, vehicle testing centres and motorcycle shops.",
+     "For garages and vehicle service centres."]};
 function domainShow(t){
   const he=settings.lang==="he",D=t.domains[3],N=D.length;
-  const cards=D.map((x,i)=>'<figure class="rc dcard" style="--a:'+(i*360/N)+'deg"><div class="dplate"><span class="dbolt"></span><span class="dbolt"></span><h2>'+x[0]+'</h2><p>'+x[2]+'</p><div class="dtags">'+x[3].map(o=>'<span>'+o+'</span>').join("")+'</div></div></figure>').join("");
+  const who=domainWho[he?"he":"en"];
+  const cards=D.map((x,i)=>'<figure class="rc dcard" style="--a:'+(i*360/N)+'deg"><div class="dplate"><span class="dbolt"></span><span class="dbolt"></span><h2>'+x[0]+'</h2><p>'+x[2]+'</p><div class="dtags">'+x[3].map(o=>'<span>'+o+'</span>').join("")+'</div></div><figcaption class="dwho">'+(who[i]||"")+'</figcaption></figure>').join("");
   return '<p class="chapter">'+(he?"תחומי הפעילות":"Capabilities")+'</p><h1 id="heading" tabindex="-1">'+(he?"תחומי הפעילות של לוירון":"Leviron’s capabilities")+'</h1>'+
     '<div class="ring-stage dring"><div class="ring" style="--n:'+N+'">'+cards+'</div></div>';
 }

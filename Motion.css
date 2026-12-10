@@ -603,3 +603,9 @@ html body h1,html body h1 .mx-mask,html body .ktitle{background:var(--glow);-web
 html body h1{filter:drop-shadow(0 0 22px #ff7a0055) drop-shadow(0 4px 8px #000c)}
 html body h1 .mx-mask{filter:none}
 html body .story-card strong{background:var(--fire);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:400;filter:drop-shadow(0 3px 8px #000b)}
+
+/* טקסט מתחת לכל חלון בתחומי הפעילות */
+.rc.dcard .dwho{margin:14px 6px 0;padding:0;font-family:var(--text);font-weight:500;font-size:clamp(14px,1.05vw,18px);line-height:1.45;color:#f1f2f4;text-align:center;text-shadow:0 2px 8px #000}
+.rc.dcard .dwho::before{content:"";display:block;width:34px;height:3px;margin:0 auto 8px;background:#ff7a00;border-radius:2px}
+.dring{height:clamp(380px,60vh,560px)}
+@media (max-width:700px){.rc.dcard .dwho{font-size:13px;margin-top:10px}.dring{height:420px}}
