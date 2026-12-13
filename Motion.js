@@ -664,6 +664,27 @@ new MutationObserver(()=>{
   fig.insertAdjacentHTML("beforeend",'<svg class="snap-arm horn-tap" viewBox="0 0 1800 908" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="flash"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#e8f3ff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse class="zp-shadow" cx="586" cy="713" rx="32" ry="4" fill="#3a2a1a" transform="rotate(-11 586 713)"/><g class="zp"><image href="archive/zvi-pencil.webp" x="505" y="603" width="78" height="69"/></g><g class="ht-head"><image href="archive/rhino-head.webp" x="273" y="3" width="249" height="247"/></g><g transform="translate(520 101)"><g class="sa-ripple"><circle r="34" fill="none" stroke="#fff" stroke-width="2.6" opacity=".9"/><circle r="20" fill="none" stroke="#fff" stroke-width="1.8" opacity=".8"/><circle r="30" fill="url(#flash)" opacity=".6"/></g></g></svg>');
 }).observe(stage,{childList:true,subtree:true});
 
+/* ===== מסך כניסה: לחיצה אחת מפעילה את המצגת – מסך מלא, הפתיח מההתחלה והמוזיקה מהשנייה הראשונה ===== */
+(function(){
+  const g=document.createElement("div");g.className="mx-gate";g.setAttribute("role","dialog");g.setAttribute("aria-label","כניסה למצגת");
+  g.innerHTML='<div class="gate-glow"></div><div class="gate-in">'
+    +'<img class="gate-logo" src="'+media.levhq+'" alt="Leviron">'
+    +'<p class="gate-title">לוירון · 1972</p><p class="gate-sub">רעיון. חזון. בית חדש.</p>'
+    +'<button type="button" class="gate-btn">לחצו לכניסה<small>Enter</small></button>'
+    +'<p class="gate-note">♪ המצגת כוללת מוזיקה · This presentation has music</p></div>';
+  document.body.appendChild(g);
+  const btn=g.querySelector(".gate-btn");setTimeout(()=>btn.focus({preventScroll:true}),50);
+  let done=false;
+  function enter(e){if(done)return;done=true;if(e){e.preventDefault();e.stopPropagation();}
+    window.dispatchEvent(new Event("lv-enter")); /* מפעיל את המוזיקה מההתחלה */
+    const intro=document.querySelector(".mx-intro");
+    if(intro)intro.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true})); /* מסך מלא + הפתיח מההתחלה */
+    else if(document.fullscreenEnabled&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
+    g.classList.add("out");setTimeout(()=>g.remove(),700);}
+  g.addEventListener("click",enter);
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")enter(e);});
+})();
+
 /* ===== מוזיקת רקע: "The Grand Calibration"
    מתחילה מתחילת הקטע עם הפתיח, מלאה ב-12 השניות הראשונות, ואז יורדת לרקע מינימלי.
    מנגנת עד שקף "שירות", דועכת בשקף הסרטונים ובכל מה שאחריו ובזמן ניגון סרטון ===== */
@@ -692,8 +713,9 @@ new MutationObserver(()=>{
   function tryAuto(){if(started||!on)return;a.volume=LOUD;
     a.play().then(()=>{if(!started){started=true;t0=performance.now();a.currentTime=0;sync(10);}}).catch(()=>{a.volume=0;});}
   /* אם הדפדפן חוסם ניגון אוטומטי – מתחיל מהלחיצה/המקש הראשונים, מתחילת הקטע */
-  const first=()=>{if(!started&&on)begin();};
-  addEventListener("pointerdown",first,{capture:true});addEventListener("keydown",first,{capture:true});addEventListener("touchstart",first,{capture:true,passive:true});
+  const first=()=>{if(!started&&on&&!document.querySelector(".mx-gate"))begin();};
+  addEventListener("lv-enter",()=>{if(on)begin();});
+  addEventListener("pointerdown",first,{capture:true});addEventListener("keydown",first,{capture:true});
   const ar=document.querySelector("footer .arrows");
   if(ar){btn=document.createElement("button");btn.type="button";btn.className="mx-music fs-foot";
     btn.addEventListener("click",e=>{e.stopPropagation();on=!on;try{localStorage.setItem("lv-music",on?"on":"off");}catch(_){}
@@ -705,5 +727,5 @@ new MutationObserver(()=>{
   new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.classList&&n.classList.contains("mx-intro")&&started&&on){begin();return;}})
     .observe(document.body,{childList:true});
   document.addEventListener("visibilitychange",()=>{if(document.hidden){if(!a.paused)a.pause();}else sync();});
-  label();tryAuto();
+  label();
 })();

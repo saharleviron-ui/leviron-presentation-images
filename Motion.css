@@ -871,3 +871,19 @@ html body .story-layout.no-card{grid-template-columns:1fr!important}
   100%{transform:rotate(4.5deg) translateY(-2.5px)}}
 @media (prefers-reduced-motion:reduce){.snap-arm .zp,.snap-arm .zh,.snap-arm .zp-shadow{animation-duration:.01s;animation-delay:0s}}
 footer .arrows .mx-music.off{opacity:.6}
+
+/* ===== מסך כניסה ===== */
+.mx-gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#070708;cursor:pointer;transition:opacity .6s cubic-bezier(.23,1,.32,1)}
+.mx-gate.out{opacity:0;pointer-events:none}
+.mx-gate .gate-glow{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 55%,rgba(255,122,0,.22),transparent 70%),radial-gradient(30% 25% at 50% 60%,rgba(255,170,80,.12),transparent 70%)}
+.mx-gate .gate-in{position:relative;display:grid;justify-items:center;gap:14px;text-align:center;padding:24px}
+.mx-gate .gate-logo{width:min(300px,62vw);height:auto;background:#fff;border-radius:12px;padding:10px 16px;box-shadow:0 0 0 2px #ff7a00,0 0 40px rgba(255,122,0,.35)}
+.mx-gate .gate-title{margin:10px 0 0;font-family:"Secular One",sans-serif;font-size:clamp(30px,5vw,60px);line-height:1;background:var(--glow,linear-gradient(#fff,#ffc58a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mx-gate .gate-sub{margin:0;font-family:"Plex Hebrew",sans-serif;font-size:clamp(16px,2vw,22px);color:#e8dccf}
+.mx-gate .gate-btn{margin-top:18px;display:grid;justify-items:center;gap:2px;min-width:220px;padding:16px 40px;border:0;border-radius:14px;cursor:pointer;font-family:"Secular One",sans-serif;font-size:clamp(22px,2.6vw,30px);color:#140a02;background:linear-gradient(180deg,#ffb04a,#ff7a00);box-shadow:0 10px 30px rgba(255,122,0,.4),inset 0 1px 0 rgba(255,255,255,.5);animation:gatePulse 2.4s ease-in-out infinite;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.mx-gate .gate-btn small{font-family:"Plex Hebrew",sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;opacity:.75}
+.mx-gate .gate-btn:active{transform:scale(.97)}
+.mx-gate .gate-btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.mx-gate .gate-note{margin:6px 0 0;font-size:13px;color:#a89c90}
+@keyframes gatePulse{0%,100%{box-shadow:0 10px 30px rgba(255,122,0,.35),inset 0 1px 0 rgba(255,255,255,.5)}50%{box-shadow:0 10px 46px rgba(255,122,0,.65),inset 0 1px 0 rgba(255,255,255,.5)}}
+@media (prefers-reduced-motion:reduce){.mx-gate .gate-btn{animation:none}}
