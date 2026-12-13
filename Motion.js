@@ -564,14 +564,14 @@ const newHome={
    ["החלום","ב־1972 צבי הופמן ז״ל הקים את לוירון מתוך צורך שראה בשטח. שלושה דורות בנו את החברה צעד אחר צעד – וחלמו על בית שיתאים לה.","archive/old-building.webp",true],
    ["המבנה","המשכן החדש משתרע על 7,000 מ״ר – פי שלושה וחצי מהיום. מבנה מודרני שמרכז את כל פעילות החברה תחת קורת גג אחת.","archive/new-3.webp"],
    ["המבט קדימה","יותר מקום פירושו יותר מלאי זמין, שירות טכני מהיר יותר ומקום להציג ללקוחות את מגוון הציוד. הבית החדש בנוי לגדול יחד עם השותפים שלנו.","archive/new-2.webp"],
-   ["ההגעה הביתה","בינואר 2027 לוירון עוברת הביתה. החזון שהתחיל אצל צבי הופמן מקבל כתובת – והדור השלישי מוביל אותו קדימה.","archive/new-1.webp"]],
+   ["ההגעה הביתה","בינואר 2027 לוירון עוברת הביתה. החזון שהתחיל אצל צבי הופמן מקבל כתובת – והדור השלישי מוביל אותו קדימה.","archive/new-1-rhino.webp"]],
   stats:[["ינואר 2027","מועד המעבר"],["7,000 מ״ר","שטח המשכן"],["פי 3.5","מהשטח היום"],["3","דורות"]]},
  en:{tag:"A dream taking shape",title:"A new home for Leviron",cta:"Leviron 360",
   chapters:[
    ["The dream","In 1972 the late Zvi Hoffman founded Leviron out of a need he saw in the field. Three generations built the company step by step – and dreamed of a home to match it.","archive/old-building.webp",true],
    ["The building","The new premises cover 7,000 m² – three and a half times today’s space. A modern building that brings all of the company’s activity under one roof.","archive/new-3.webp"],
    ["Looking ahead","More space means more stock on hand, faster technical service and room to show customers the full range. The new home is built to grow with our partners.","archive/new-2.webp"],
-   ["Coming home","In January 2027 Leviron moves home. The vision that began with Zvi Hoffman gets an address – and the third generation leads it forward.","archive/new-1.webp"]],
+   ["Coming home","In January 2027 Leviron moves home. The vision that began with Zvi Hoffman gets an address – and the third generation leads it forward.","archive/new-1-rhino.webp"]],
   stats:[["January 2027","move date"],["7,000 m²","premises"],["3.5×","today’s space"],["3","generations"]]}
 };
 let nhI=0,nhT=0;const NH_STEP=7000;
@@ -591,7 +591,7 @@ function nhGo(i){
   const st=stage.querySelector(".nh");if(!st)return;nhI=i;
   st.querySelectorAll(".nh-step").forEach((b,j)=>b.classList.toggle("on",j===i));
   st.querySelectorAll(".nh-pic").forEach((p,j)=>p.classList.toggle("on",j===i));
-  clearTimeout(nhT);nhT=setTimeout(()=>nhGo((nhI+1)%4),NH_STEP);
+  clearTimeout(nhT);if(nhI<3)nhT=setTimeout(()=>nhGo(nhI+1),NH_STEP); /* בלי לופ: נעצר בפרק האחרון */
 }
 new MutationObserver(()=>{clearTimeout(nhT);if(stage.querySelector(".nh")){nhI=0;requestAnimationFrame(()=>nhGo(0));}}).observe(stage,{childList:true});
 document.addEventListener("click",e=>{const b=e.target.closest(".nh-step");if(!b)return;e.stopPropagation();nhGo(+b.dataset.nh);},true);
