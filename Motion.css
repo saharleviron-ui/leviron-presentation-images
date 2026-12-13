@@ -735,3 +735,7 @@ html body .story-layout:has(.founder-col){grid-template-columns:minmax(0,1fr) mi
 html body .story-layout:has(.founder-col){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important}
 .story-layout:has(.founder-col) .lede{max-width:none}
 .founder-col .story-card .hint{font-size:clamp(14px,1vw,17px)}
+/* שקף הרעיון: בלי כרטיס המייסד – הדיוקן גדול יותר ובמרכז העמודה */
+.founder-col{justify-content:center}
+.founder-portrait{width:clamp(240px,24vw,420px)}
+@media (max-width:900px){.founder-portrait{width:min(70vw,300px)}}

@@ -604,5 +604,5 @@ new MutationObserver(()=>{
   card.parentNode.insertBefore(col,card);
   const fig=document.createElement("figure");fig.className="founder-portrait";
   fig.innerHTML='<img src="archive/zvi-portrait.webp" alt="'+(he?"צבי הופמן ז״ל":"The late Zvi Hoffman")+'">';
-  col.append(card,fig);
+  card.remove();col.append(fig); /* כרטיס המייסד הוסר – נשאר רק הדיוקן */
 }).observe(stage,{childList:true});
