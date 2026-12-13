@@ -665,10 +665,10 @@ new MutationObserver(()=>{
 }).observe(stage,{childList:true,subtree:true});
 
 /* ===== מוזיקת רקע: "The Grand Calibration"
-   מתחילה מתחילת הקטע עם הפתיח, מלאה ב-20 השניות הראשונות, ואז יורדת לרקע מינימלי.
+   מתחילה מתחילת הקטע עם הפתיח, מלאה ב-12 השניות הראשונות, ואז יורדת לרקע מינימלי.
    מנגנת עד שקף "שירות", דועכת בשקף הסרטונים ובכל מה שאחריו ובזמן ניגון סרטון ===== */
 (function(){
-  const MUSIC_PAGES=[0,8,9,10,11,1,2,13,12,3], LOUD=.8, BG=.13, OPEN_MS=20000;
+  const MUSIC_PAGES=[0,8,9,10,11,1,2,13,12,3], LOUD=.8, BG=.13, OPEN_MS=12000;
   const a=window.__bgm=new Audio(VID+"bg-music.mp3");a.loop=true;a.preload="auto";a.volume=0;
   let on=true,started=false,raf=0,t0=0,duckT=0;
   try{on=localStorage.getItem("lv-music")!=="off";}catch(e){}
