@@ -711,3 +711,9 @@ html[dir=rtl] .nh-bar i,[dir=rtl] .nh-bar i{margin-inline-start:0}
 /* שקף הפתיחה: תמונת המייסד */
 .heroImage.founder img{object-fit:cover;object-position:72% 40%}
 .heroImage.founder figcaption strong{color:#fff;background:#000a;padding:4px 12px;border-radius:4px;font-size:clamp(14px,1.1vw,18px)}
+/* שקף הפתיחה: תמונת המייסד במלואה, עמודת הטקסט צרה יותר */
+html body .hero:has(.founder){grid-template-columns:minmax(0,.78fr) minmax(0,1.45fr)!important;align-items:center}
+html body .hero .heroImage.founder{aspect-ratio:1672/941!important;min-height:0}
+html body .hero .heroImage.founder img{object-fit:cover;object-position:50% 50%}
+html body .hero:has(.founder) h1{font-size:clamp(40px,4.6vw,84px)!important}
+@media (max-width:900px){html body .hero:has(.founder){grid-template-columns:1fr!important}}
