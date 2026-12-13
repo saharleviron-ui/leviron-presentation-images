@@ -853,3 +853,4 @@ html body .story-layout.no-card{grid-template-columns:1fr!important}
   100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.snap-arm .ht-head,.snap-arm .sa-ripple{animation:none}}
 @media (max-width:700px){.rc.dcard.on{transform:rotateY(var(--a)) translateZ(var(--r)) scale(1.12)}} /* בטלפון – הגדלה מתונה כדי שהשלט לא ייחתך בשוליים */
+.demo-thumb img{width:100%;height:100%;object-fit:cover} /* סרטונים לאורך ממלאים את מסגרת הכרטיס */
