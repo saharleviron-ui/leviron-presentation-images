@@ -730,3 +730,8 @@ html body .hero:has(.founder) h1{font-size:clamp(40px,4.6vw,84px)!important}
 html body .story-layout:has(.founder-col){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;gap:clamp(20px,3vw,48px)!important}
 .founder-col .story-card strong{font-size:clamp(30px,2.7vw,48px)}
 @media (max-width:900px){html body .story-layout:has(.founder-col){grid-template-columns:1fr!important}}
+/* פסקאות נפרדות בטקסט של שקפי הסיפור */
+.story-layout .lede{white-space:pre-line}
+html body .story-layout:has(.founder-col){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important}
+.story-layout:has(.founder-col) .lede{max-width:none}
+.founder-col .story-card .hint{font-size:clamp(14px,1vw,17px)}

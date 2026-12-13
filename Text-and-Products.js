@@ -73,7 +73,7 @@ const story = {
       [
         "הרעיון",
         "צבי הופמן ראה צורך בשטח",
-        "לוירון התחילה ברעיון של המייסד, צבי הופמן ז״ל: לתת לבעלי מקצוע בישראל ציוד שמתאים לעבודה שלהם וכתובת מקצועית לפנות אליה.",
+        "לוירון התחילה ברעיון של המייסד, צבי הופמן ז״ל: לתת לבעלי מקצוע בישראל ציוד תעשייתי לעבודה מורכבת ועוצמתית - מתוך מקום לתת כתובת מקצועית לעסקים - לפנות אליה.\n\nב־1984 הוא הפך את הרעיון לעסק משפחתי. הוא בחר ציוד שעומד בתנאי עבודה מאומצת, צבי - הכיר את הלקוחות בשמם, ודאג שמי שקנה אצלו יקבל גם ייעוץ, חלפים ושירות ללא דופי.\n\nמהערכים האלה – מקצועיות, אמינות ויחס אישי – נבנתה לוירון של היום והפכה לבית לציוד תעשייתי ושם נרדף לעוצמה ואמינות בתחום.",
         "המייסד",
         "צבי הופמן ז״ל",
         "הקים עסק משפחתי בתחום הציוד הטכני וכלי העבודה.",
@@ -155,7 +155,7 @@ const story = {
       [
         "The idea",
         "Zvi Hoffman saw a need",
-        "Leviron grew from an idea by its late founder, Zvi Hoffman: equip professionals in Israel for the work they do and give them a reliable source of technical support.",
+        "Leviron began with an idea of its founder, the late Zvi Hoffman: to give professionals in Israel industrial equipment for complex, demanding work – and to give businesses a professional address to turn to.\n\nIn 1984 he turned the idea into a family business. He chose equipment built for heavy-duty work, knew his customers by name, and made sure that everyone who bought from him also got advice, spare parts and flawless service.\n\nFrom these values – professionalism, reliability and a personal touch – today’s Leviron was built, becoming a home for industrial equipment and a byword for strength and reliability in the field.",
         "Founder",
         "Zvi Hoffman",
         "He founded a family business focused on technical equipment and professional tools.",
