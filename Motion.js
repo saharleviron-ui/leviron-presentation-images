@@ -619,4 +619,39 @@ new MutationObserver(()=>{
   const fig=document.createElement("figure");fig.className="gen-photo";
   fig.innerHTML='<img src="archive/family-generations.webp" alt="'+(he?"משפחת לוירון – הדורות שבנו את העסק":"The Leviron family – the generations who built the business")+'">';
   lay.appendChild(fig);
+  const cta=lay.querySelector(".cta");if(cta){cta.classList.add("on-photo");fig.appendChild(cta);} /* הכפתור עובר לפינת התמונה כדי לפנות לה גובה */
 }).observe(stage,{childList:true});
+
+/* ===== שקף "דור שלישי": בלי כרטיס "לתמוך במשק יוצר" – סליל הארכיון גדל במקומו ===== */
+new MutationObserver(()=>{
+  if(settings.page!==10)return;
+  const lay=stage.querySelector(".story-layout"),card=stage.querySelector(".story-layout > .story-card");if(!lay||!card)return;
+  card.remove();lay.classList.add("no-card");
+}).observe(stage,{childList:true});
+
+/* ===== סליל הארכיון: כל תמונה עוצרת במרכז, מוגדלת ומודגשת, ואז הסליל ממשיך ===== */
+(function(){
+  let iv=0,i=0,n=0;
+  function place(r,t,instant){
+    const f=t.children[i];if(!f)return;
+    /* מודדים בלי הזזה ואז מחשבים כמה להזיז כדי שהתמונה תעמוד בדיוק במרכז (עובד גם בעברית וגם בזום) */
+    const prev=t.style.transform;t.style.transition="none";t.style.transform="none";
+    const rr=r.getBoundingClientRect(),fr=f.getBoundingClientRect(),k=rr.width/(r.clientWidth||1)||1;
+    const tx=((rr.left+rr.width/2)-(fr.left+fr.width/2))/k;
+    t.style.transform=prev;void t.offsetWidth;if(!instant)t.style.transition="";
+    t.style.transform=`translate3d(${tx}px,0,0)`;
+    [...t.children].forEach((c,j)=>c.classList.toggle("on",j===i));
+    if(instant){void t.offsetWidth;t.style.transition="";}
+  }
+  function start(){
+    clearInterval(iv);const r=stage.querySelector(".reel");if(!r)return;
+    const t=r.querySelector(".rtrack");r.classList.add("stepper");n=t.children.length/4;i=n;
+    requestAnimationFrame(()=>place(r,t,true));
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    iv=setInterval(()=>{if(!document.body.contains(r)){clearInterval(iv);return;}
+      i++;place(r,t,false);
+      if(i>=2*n)setTimeout(()=>{i-=n;place(r,t,true);},1150);},3200);
+  }
+  new MutationObserver(()=>requestAnimationFrame(start)).observe(stage,{childList:true});
+  addEventListener("resize",()=>{const r=stage.querySelector(".reel.stepper");r&&place(r,r.querySelector(".rtrack"),true);});
+})();

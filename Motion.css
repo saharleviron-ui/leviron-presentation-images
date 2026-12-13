@@ -758,3 +758,26 @@ html body .story-layout.with-wide{grid-template-columns:1fr!important;gap:clamp(
 .gen-photo img{width:100%;height:100%;object-fit:contain;display:block;background:#111}
 .story-layout.with-wide .lede{max-width:none}
 .gen-photo{max-height:none;width:min(100%,calc(46vh * 1942 / 810));margin-inline:auto}.gen-photo img{object-fit:cover}
+/* שקף החזון: התמונה גדולה ככל האפשר – כותרת וטקסט מצומצמים, הכפתור על התמונה */
+html body .story-layout.with-wide h1{font-size:clamp(30px,3.4vw,60px)!important;margin-bottom:.15em}
+.story-layout.with-wide .lede{font-size:clamp(14px,1.05vw,19px);margin-bottom:0}
+.story-layout.with-wide .chapter{margin-bottom:6px}
+html body .story-layout.with-wide{gap:clamp(10px,1.4vh,18px)!important}
+.gen-photo{position:relative;width:min(100%,calc((100dvh - 290px) * 1942 / 810))}
+.gen-photo .cta.on-photo{position:absolute;inset-inline-end:14px;bottom:14px;margin:0;z-index:2}
+@media (max-width:700px){.gen-photo{width:100%}.gen-photo .cta.on-photo{position:static;margin-top:10px}}
+.gen-photo{width:100%}
+/* דור שלישי: טקסט ברוחב מלא וסליל גדול */
+html body .story-layout.no-card{grid-template-columns:1fr!important}
+.story-layout.no-card .lede{max-width:none}
+#stage:has(.story-layout.no-card) .reel{margin-top:clamp(16px,2.6vh,30px);padding:18px 0}
+#stage:has(.story-layout.no-card) .rf{height:clamp(170px,30vh,330px)}
+#stage:has(.story-layout.no-card) .rlabel{font-size:15px}
+@media (max-width:700px){#stage:has(.story-layout.no-card) .rf{height:150px}}
+/* סליל בצעדים: התמונה שבמרכז גדולה ומוארת, השאר עמומות */
+.reel.stepper .rtrack{animation:none!important;transition:transform 1.1s cubic-bezier(.65,0,.35,1)}
+.reel.stepper{padding-block:30px}
+.reel.stepper .rf{transition:transform .9s cubic-bezier(.23,1,.32,1),opacity .6s ease,box-shadow .6s ease;opacity:.5}
+.reel.stepper .rf.on{opacity:1;transform:scale(1.12);z-index:2;box-shadow:0 0 0 3px #ff7a00,0 0 34px #ff7a0090,0 18px 30px #000c}
+@media (prefers-reduced-motion:reduce){.reel.stepper .rtrack,.reel.stepper .rf{transition:none}}
+.reel.stepper .rf.on{transform:scale(1.06)}.reel.stepper{padding-block:34px}
