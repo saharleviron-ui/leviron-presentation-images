@@ -537,7 +537,7 @@ new MutationObserver(()=>{
 
 /* ===== סליל הארכיון: תמונות לוירון מפעם, שמתפתחות מספיה לצבע לאורך פרקי הסיפור ועד הבית החדש ===== */
 (function(){
-  const PAGES=[8,9,10],SEP=[1,.55,.15,0];let lastSep=1;
+  const PAGES=[9,10],SEP=[1,.35,0];let lastSep=1;
   const photos=["archive/showroom-1.webp","archive/showroom-2.webp","archive/showroom-3.webp"];
   function frames(he){
     const old='<figure class="rf"><img src="archive/old-building.webp" alt="" loading="eager"><figcaption class="rcap">'+(he?"המבנה הישן":"The old building")+'</figcaption></figure>';
