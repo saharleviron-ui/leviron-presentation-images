@@ -748,3 +748,5 @@ html body .hero .heroImage.founder{aspect-ratio:1765/891!important}
 .lede.paras{white-space:normal;display:flex;flex-direction:column;gap:.55em}
 .lede.paras .para{display:block}
 html body .story-layout:has(.founder-col) h1{font-size:clamp(40px,4.4vw,80px)!important}
+/* כותרת שקף הרעיון בשתי שורות: שורה עליונה קטנה, שורה תחתונה גדולה */
+h1 .h1-pre{display:inline-block;font-size:.5em;line-height:1.25;margin-bottom:.12em}

@@ -72,7 +72,7 @@ const story = {
     "steps": [
       [
         "הרעיון",
-        "צבי הופמן ראה צורך בשטח",
+        "<span class=\"h1-pre\">צבי הופמן יחד עם ציפקה השותפה לעסק ולחיים</span><br>ראו צורך בשטח",
         "לוירון התחילה ברעיון של המייסד, צבי הופמן ז״ל: לתת לבעלי מקצוע בישראל ציוד תעשייתי לעבודה מורכבת ועוצמתית - מתוך מקום לתת כתובת מקצועית לעסקים - לפנות אליה.\n\nלצידו של צבי עמדה ציפי, המכונה ציפקה – שותפה מלאה ביצירת העסק. היא הייתה עוגן עבור צבי ועבור העסק: שותפה פעילה ויוצרת, שבנתה את חוזקה של לוירון וראתה בה עסק שצועד קדימה.\n\nב־1972 הוא הפך את הרעיון לעסק משפחתי. הוא בחר ציוד שעומד בתנאי עבודה מאומצת, צבי - הכיר את הלקוחות בשמם, ודאג שמי שקנה אצלו יקבל גם ייעוץ, חלפים ושירות ללא דופי.\n\nמהערכים האלה – מקצועיות, אמינות ויחס אישי – נבנתה לוירון של היום והפכה לבית לציוד תעשייתי ושם נרדף לעוצמה ואמינות בתחום.",
         "המייסד",
         "צבי הופמן ז״ל",
@@ -154,7 +154,7 @@ const story = {
     "steps": [
       [
         "The idea",
-        "Zvi Hoffman saw a need",
+        "<span class=\"h1-pre\">Zvi Hoffman, together with Tzipka – his partner in business and in life –</span><br>saw a need in the field",
         "Leviron began with an idea of its founder, the late Zvi Hoffman: to give professionals in Israel industrial equipment for complex, demanding work – and to give businesses a professional address to turn to.\n\nAt Zvi’s side stood Tzipi, known as “Tzipka” – a full partner in creating the business. She was an anchor for Zvi and for the company: an active, creative partner who built Leviron’s strength and saw it as a business always moving forward.\n\nIn 1972 he turned the idea into a family business. He chose equipment built for heavy-duty work, knew his customers by name, and made sure that everyone who bought from him also got advice, spare parts and flawless service.\n\nFrom these values – professionalism, reliability and a personal touch – today’s Leviron was built, becoming a home for industrial equipment and a byword for strength and reliability in the field.",
         "Founder",
         "Zvi Hoffman",
