@@ -727,3 +727,6 @@ html body .hero:has(.founder) h1{font-size:clamp(40px,4.6vw,84px)!important}
 @media (prefers-reduced-motion:reduce){.founder-portrait{animation:none}}
 @media (max-width:900px){.founder-col{flex-direction:row}.founder-portrait{width:120px}}
 .founder-portrait{width:clamp(200px,17.5vw,320px)}
+html body .story-layout:has(.founder-col){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;gap:clamp(20px,3vw,48px)!important}
+.founder-col .story-card strong{font-size:clamp(30px,2.7vw,48px)}
+@media (max-width:900px){html body .story-layout:has(.founder-col){grid-template-columns:1fr!important}}
