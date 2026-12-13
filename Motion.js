@@ -138,7 +138,7 @@ function weld(intro,once){
 if(!reduce&&settings.page===0){
   function makeIntro(once){
     const intro=document.createElement("div");intro.className="mx-intro";intro.setAttribute("aria-hidden","true");
-    intro.innerHTML='<span class="flare"></span><span class="bar"></span><div class="lpwrap"><span class="lpshadow"></span><div class="lp"><div class="f"><img src="'+media.levhq+'" alt=""><i class="sc l"></i><i class="sc r"></i></div><div class="b"><i class="sc l"></i><i class="sc r"></i></div></div></div><div class="stack"><div class="gaugebox"><img class="gimg" src="'+media.gauge+'" alt=""><svg class="gneedle" viewBox="0 0 712 915"><defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d41"/><stop offset=".5" stop-color="#0c0d0e"/><stop offset="1" stop-color="#000"/></linearGradient></defs><g transform="translate(355 354)"><path transform="translate(3 6)" opacity=".22" d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="#000"/><path d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="url(#ng)"/></g></svg><img class="ghub" src="'+media.hub+'" alt=""></div><div class="plate"><span class="shade"></span><span class="pframe"></span><span class="pglow"></span><span class="rv a"></span><span class="rv b"></span><span class="rv c"></span><span class="rv d"></span><span class="light"></span><div class="txt"></div><span class="torch"></span><span class="serial" dir="ltr">EST. 1984 · ISRAEL</span><div class="sparks"></div></div></div>';
+    intro.innerHTML='<span class="flare"></span><span class="bar"></span><div class="lpwrap"><span class="lpshadow"></span><div class="lp"><div class="f"><img src="'+media.levhq+'" alt=""><i class="sc l"></i><i class="sc r"></i></div><div class="b"><i class="sc l"></i><i class="sc r"></i></div></div></div><div class="stack"><div class="gaugebox"><img class="gimg" src="'+media.gauge+'" alt=""><svg class="gneedle" viewBox="0 0 712 915"><defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d41"/><stop offset=".5" stop-color="#0c0d0e"/><stop offset="1" stop-color="#000"/></linearGradient></defs><g transform="translate(355 354)"><path transform="translate(3 6)" opacity=".22" d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="#000"/><path d="M 216 0 L 22 -5.5 L 0 -9 L -22 -9 L -84 -14 Q -98 -13 -98 0 Q -98 13 -84 14 L -22 9 L 0 9 L 22 5.5 Z" fill="url(#ng)"/></g></svg><img class="ghub" src="'+media.hub+'" alt=""></div><div class="plate"><span class="shade"></span><span class="pframe"></span><span class="pglow"></span><span class="rv a"></span><span class="rv b"></span><span class="rv c"></span><span class="rv d"></span><span class="light"></span><div class="txt"></div><span class="torch"></span><span class="serial" dir="ltr">EST. 1972 · ISRAEL</span><div class="sparks"></div></div></div>';
     document.body.appendChild(intro);
     weld(intro,once);
     return intro;
@@ -441,14 +441,14 @@ render();updateNow();prepImages();autoSchedule();fitStage();
 /* ===== עמוד KARNAF: מותג הבית, טקסטואלי, בלי תמונות מלבד הלוגו ===== */
 const karnafCopy={
  he:{tag:"מותג הבית של לוירון",title:"KARNAF",sub:"הכי חזק בשטח",
-  lead:"KARNAF נולד מתוך הניסיון של לוירון בשטח מאז 1984. כל מוצר שנושא את הלוגו של קרנף נבחר על ידינו לעבודה יומיומית קשה – באתרי בנייה, במסגריות, במוסכים ובמפעלים. מאחורי כל גנרטור, מדחס, מכונת ריתוך או עגלת שינוע של קרנף עומד בית לוירון: צוות טכני, מלאי חלפים ושירות בכל הארץ. כך הפך קרנף לשם שלקוחות סומכים עליו.",
-  pillars:[["אמינות מבית לוירון","מאחורי קרנף עומדת חברה שפועלת מאז 1984 ומלווה יותר מ־600 לקוחות פעילים."],
+  lead:"KARNAF נולד מתוך הניסיון של לוירון בשטח מאז 1972. כל מוצר שנושא את הלוגו של קרנף נבחר על ידינו לעבודה יומיומית קשה – באתרי בנייה, במסגריות, במוסכים ובמפעלים. מאחורי כל גנרטור, מדחס, מכונת ריתוך או עגלת שינוע של קרנף עומד בית לוירון: צוות טכני, מלאי חלפים ושירות בכל הארץ. כך הפך קרנף לשם שלקוחות סומכים עליו.",
+  pillars:[["אמינות מבית לוירון","מאחורי קרנף עומדת חברה שפועלת מאז 1972 ומלווה יותר מ־600 לקוחות פעילים."],
            ["איכות שנבחנת בשטח","המוצרים נבחרים לתנאי העבודה בישראל ונבחנים מול הדרישות של הלקוחות שלנו."],
            ["שירות וחלפים בכל הארץ","10 טכנאי שירות ו־5 ניידות שירות מלווים את מוצרי קרנף לאורך כל חייהם."]],
   cats:["גנרטורים","מדחסים","איירלסים","ריתוך","שינוע והרמה","שטיפה","ציוד למוסכים"],cta:"למוצרי KARNAF"},
  en:{tag:"Leviron’s house brand",title:"KARNAF",sub:"Strongest in the field",
-  lead:"KARNAF was born from Leviron’s experience in the field since 1984. Every product that carries the KARNAF logo is chosen by us for hard daily work – on construction sites, in metal shops, garages and factories. Behind every KARNAF generator, compressor, welder or pallet truck stands Leviron: a technical team, spare parts in stock and service nationwide. That is how KARNAF became a name customers trust.",
-  pillars:[["Reliability from Leviron","KARNAF is backed by a company operating since 1984 and serving more than 600 active customers."],
+  lead:"KARNAF was born from Leviron’s experience in the field since 1972. Every product that carries the KARNAF logo is chosen by us for hard daily work – on construction sites, in metal shops, garages and factories. Behind every KARNAF generator, compressor, welder or pallet truck stands Leviron: a technical team, spare parts in stock and service nationwide. That is how KARNAF became a name customers trust.",
+  pillars:[["Reliability from Leviron","KARNAF is backed by a company operating since 1972 and serving more than 600 active customers."],
            ["Quality proven in the field","Products are chosen for Israeli working conditions and measured against our customers’ demands."],
            ["Service and parts nationwide","10 service technicians and 5 service vans support KARNAF products throughout their life."]],
   cats:["Generators","Compressors","Airless sprayers","Welding","Material handling","Washing","Workshop equipment"],cta:"KARNAF products"}
@@ -561,14 +561,14 @@ new MutationObserver(()=>{
 const newHome={
  he:{tag:"החלום שהפך למציאות",title:"בית חדש ללוירון",cta:"ללוירון 360",
   chapters:[
-   ["החלום","ב־1984 צבי הופמן ז״ל הקים את לוירון מתוך צורך שראה בשטח. שלושה דורות בנו את החברה צעד אחר צעד – וחלמו על בית שיתאים לה.","archive/old-building.webp",true],
+   ["החלום","ב־1972 צבי הופמן ז״ל הקים את לוירון מתוך צורך שראה בשטח. שלושה דורות בנו את החברה צעד אחר צעד – וחלמו על בית שיתאים לה.","archive/old-building.webp",true],
    ["המבנה","המשכן החדש משתרע על 7,000 מ״ר – פי שלושה וחצי מהיום. מבנה מודרני שמרכז את כל פעילות החברה תחת קורת גג אחת.","archive/new-3.webp"],
    ["המבט קדימה","יותר מקום פירושו יותר מלאי זמין, שירות טכני מהיר יותר ומקום להציג ללקוחות את מגוון הציוד. הבית החדש בנוי לגדול יחד עם השותפים שלנו.","archive/new-2.webp"],
    ["ההגעה הביתה","בינואר 2027 לוירון עוברת הביתה. החזון שהתחיל אצל צבי הופמן מקבל כתובת – והדור השלישי מוביל אותו קדימה.","archive/new-1.webp"]],
   stats:[["ינואר 2027","מועד המעבר"],["7,000 מ״ר","שטח המשכן"],["פי 3.5","מהשטח היום"],["3","דורות"]]},
  en:{tag:"A dream taking shape",title:"A new home for Leviron",cta:"Leviron 360",
   chapters:[
-   ["The dream","In 1984 the late Zvi Hoffman founded Leviron out of a need he saw in the field. Three generations built the company step by step – and dreamed of a home to match it.","archive/old-building.webp",true],
+   ["The dream","In 1972 the late Zvi Hoffman founded Leviron out of a need he saw in the field. Three generations built the company step by step – and dreamed of a home to match it.","archive/old-building.webp",true],
    ["The building","The new premises cover 7,000 m² – three and a half times today’s space. A modern building that brings all of the company’s activity under one roof.","archive/new-3.webp"],
    ["Looking ahead","More space means more stock on hand, faster technical service and room to show customers the full range. The new home is built to grow with our partners.","archive/new-2.webp"],
    ["Coming home","In January 2027 Leviron moves home. The vision that began with Zvi Hoffman gets an address – and the third generation leads it forward.","archive/new-1.webp"]],

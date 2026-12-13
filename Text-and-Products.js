@@ -14,7 +14,7 @@ notesText:[
 "לחצו להפעלת הסרטון עם קול."
 ],
 hero:["פרופיל לשותפים מסחריים","שותף מקומי למותג שלך בישראל","לוירון מייבאת, משווקת ומפיצה ציוד מקצועי, ומספקת מענה טכני מקומי גם אחרי הרכישה.","היכרות עם לוירון","המותגים שלנו","גנרטור תעשייתי בשטח"],
-about:["החברה","לוירון 360","ציוד מקצועי לענפי הבנייה, התעשייה והמוסכים.","מאז 1984","של פעילות בשוק הישראלי","צבי הופמן ז״ל","מייסד החברה","הפעילות מול השותף",["יבוא והפצה","שיווק והפצת ציוד טכני וכלי עבודה מקצועיים."],["התמחות טכנית","תכנון, הרכבה ותמיכה בתחומי הגנרטורים והמדחסים הבורגיים."],["מענה מקומי","אנשי מכירות, טכנאים וניידות שירות בפריסה ארצית."]],
+about:["החברה","לוירון 360","ציוד מקצועי לענפי הבנייה, התעשייה והמוסכים.","מאז 1972","של פעילות בשוק הישראלי","צבי הופמן ז״ל","מייסד החברה","הפעילות מול השותף",["יבוא והפצה","שיווק והפצת ציוד טכני וכלי עבודה מקצועיים."],["התמחות טכנית","תכנון, הרכבה ותמיכה בתחומי הגנרטורים והמדחסים הבורגיים."],["מענה מקומי","אנשי מכירות, טכנאים וניידות שירות בפריסה ארצית."]],
 domains:["יכולות","תחומי הפעילות","בחרו תחום להרחבה",[
 ["הנדסה ואנרגיה","פתרונות גיבוי ואוויר דחוס","תכנון, הרכבה ושירות בתחומי גנרטורים לחירום ולתעשייה ומדחסים בורגיים.",["גנרטורים","מדחסים בורגיים","תמיכה טכנית"]],
 ["שינוע והרמה","ציוד למחסנים ולאתרי עבודה","יבוא ושיווק של ציוד לשינוע ולהרמת מטענים.",["עגלות משטחים","עגלות חשמליות","מלגזוני הרמה"]],
@@ -40,7 +40,7 @@ notesText:[
 "Play the closing film with sound."
 ],
 hero:["Company profile for brand partners","Your local partner in Israel","Leviron imports, markets and distributes professional equipment and provides local technical support after the sale.","Meet Leviron","Our brands","Industrial generator on site"],
-about:["Company","Leviron 360","Professional equipment for construction, industry and automotive workshops.","Since 1984","operating in the Israeli market","Zvi Hoffman","Founder","How we support partners",["Import and distribution","Marketing and distribution of technical equipment and professional tools."],["Technical expertise","Design, assembly and support for generators and rotary screw compressors."],["Local support","Sales teams, technicians and mobile service units across Israel."]],
+about:["Company","Leviron 360","Professional equipment for construction, industry and automotive workshops.","Since 1972","operating in the Israeli market","Zvi Hoffman","Founder","How we support partners",["Import and distribution","Marketing and distribution of technical equipment and professional tools."],["Technical expertise","Design, assembly and support for generators and rotary screw compressors."],["Local support","Sales teams, technicians and mobile service units across Israel."]],
 domains:["Capabilities","Our business areas","Select a business area to learn more",[
 ["Engineering and energy","Backup power and compressed air","Design, assembly and service for standby and industrial generators and rotary screw compressors.",["Generators","Rotary screw compressors","Technical support"]],
 ["Material handling","Equipment for warehouses and worksites","Import and distribution of equipment for moving and lifting loads.",["Pallet trucks","Electric pallet trucks","Pallet stackers"]],
@@ -73,12 +73,12 @@ const story = {
       [
         "הרעיון",
         "צבי הופמן ראה צורך בשטח",
-        "לוירון התחילה ברעיון של המייסד, צבי הופמן ז״ל: לתת לבעלי מקצוע בישראל ציוד תעשייתי לעבודה מורכבת ועוצמתית - מתוך מקום לתת כתובת מקצועית לעסקים - לפנות אליה.\n\nב־1984 הוא הפך את הרעיון לעסק משפחתי. הוא בחר ציוד שעומד בתנאי עבודה מאומצת, צבי - הכיר את הלקוחות בשמם, ודאג שמי שקנה אצלו יקבל גם ייעוץ, חלפים ושירות ללא דופי.\n\nמהערכים האלה – מקצועיות, אמינות ויחס אישי – נבנתה לוירון של היום והפכה לבית לציוד תעשייתי ושם נרדף לעוצמה ואמינות בתחום.",
+        "לוירון התחילה ברעיון של המייסד, צבי הופמן ז״ל: לתת לבעלי מקצוע בישראל ציוד תעשייתי לעבודה מורכבת ועוצמתית - מתוך מקום לתת כתובת מקצועית לעסקים - לפנות אליה.\n\nב־1972 הוא הפך את הרעיון לעסק משפחתי. הוא בחר ציוד שעומד בתנאי עבודה מאומצת, צבי - הכיר את הלקוחות בשמם, ודאג שמי שקנה אצלו יקבל גם ייעוץ, חלפים ושירות ללא דופי.\n\nמהערכים האלה – מקצועיות, אמינות ויחס אישי – נבנתה לוירון של היום והפכה לבית לציוד תעשייתי ושם נרדף לעוצמה ואמינות בתחום.",
         "המייסד",
         "צבי הופמן ז״ל",
         "הקים עסק משפחתי בתחום הציוד הטכני וכלי העבודה.",
         "לפרק החזון",
-        "מאז 1984"
+        "מאז 1972"
       ],
       [
         "החזון",
@@ -155,12 +155,12 @@ const story = {
       [
         "The idea",
         "Zvi Hoffman saw a need",
-        "Leviron began with an idea of its founder, the late Zvi Hoffman: to give professionals in Israel industrial equipment for complex, demanding work – and to give businesses a professional address to turn to.\n\nIn 1984 he turned the idea into a family business. He chose equipment built for heavy-duty work, knew his customers by name, and made sure that everyone who bought from him also got advice, spare parts and flawless service.\n\nFrom these values – professionalism, reliability and a personal touch – today’s Leviron was built, becoming a home for industrial equipment and a byword for strength and reliability in the field.",
+        "Leviron began with an idea of its founder, the late Zvi Hoffman: to give professionals in Israel industrial equipment for complex, demanding work – and to give businesses a professional address to turn to.\n\nIn 1972 he turned the idea into a family business. He chose equipment built for heavy-duty work, knew his customers by name, and made sure that everyone who bought from him also got advice, spare parts and flawless service.\n\nFrom these values – professionalism, reliability and a personal touch – today’s Leviron was built, becoming a home for industrial equipment and a byword for strength and reliability in the field.",
         "Founder",
         "Zvi Hoffman",
         "He founded a family business focused on technical equipment and professional tools.",
         "The vision",
-        "Since 1984"
+        "Since 1972"
       ],
       [
         "The vision",
@@ -222,8 +222,8 @@ const story = {
 
 /* נתוני החברה — מסך "לוירון במבט אחד". אפשר לערוך מספרים ותיאורים כאן */
 const companyStats={
-he:[["1984","שנת ההקמה"],["42","עובדים"],["600+","לקוחות פעילים"],["1,150","מק״טים בקטלוג"],["25","מותגים מיוצגים"],["10","טכנאי שירות"],["5","ניידות שירות בכל הארץ"],["150","מדחסים בורגיים שהותקנו"],["30","גנרטורים תעשייתיים גדולים בשנה"]],
-en:[["1984","founded"],["42","employees"],["600+","active customers"],["1,150","catalog SKUs"],["25","brands represented"],["10","service technicians"],["5","service vans nationwide"],["150","rotary screw compressors installed"],["30","large industrial generators a year"]]
+he:[["1972","שנת ההקמה"],["42","עובדים"],["600+","לקוחות פעילים"],["1,150","מק״טים בקטלוג"],["25","מותגים מיוצגים"],["10","טכנאי שירות"],["5","ניידות שירות בכל הארץ"],["150","מדחסים בורגיים שהותקנו"],["30","גנרטורים תעשייתיים גדולים בשנה"]],
+en:[["1972","founded"],["42","employees"],["600+","active customers"],["1,150","catalog SKUs"],["25","brands represented"],["10","service technicians"],["5","service vans nationwide"],["150","rotary screw compressors installed"],["30","large industrial generators a year"]]
 };
 const tagline={he:"לוירון – מרגישים שזה בית",en:"At Leviron, it feels like home"};
 /* הסלוגן על לוחית הפתיחה — שתי שורות מדורגות */
