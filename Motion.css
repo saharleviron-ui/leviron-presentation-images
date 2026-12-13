@@ -740,3 +740,11 @@ html body .story-layout:has(.founder-col){grid-template-columns:minmax(0,1.3fr) 
 .founder-portrait{width:clamp(240px,24vw,420px)}
 @media (max-width:900px){.founder-portrait{width:min(70vw,300px)}}
 html body .hero .heroImage.founder{aspect-ratio:1765/891!important}
+/* שקף הרעיון: תמונה משותפת של צבי וציפי */
+.founder-col{flex-direction:column;align-items:stretch}
+.founder-portrait{width:100%;max-width:620px;margin-inline:auto;aspect-ratio:2212/1659;position:relative}
+.founder-portrait figcaption{position:absolute;bottom:10px;inset-inline-start:10px;font-weight:700;font-size:clamp(13px,1vw,17px);color:#fff;background:#000b;padding:4px 12px;border-radius:4px}
+@media (max-width:900px){.founder-portrait{width:100%}}
+.lede.paras{white-space:normal;display:flex;flex-direction:column;gap:.55em}
+.lede.paras .para{display:block}
+html body .story-layout:has(.founder-col) h1{font-size:clamp(40px,4.4vw,80px)!important}

@@ -603,6 +603,9 @@ new MutationObserver(()=>{
   const he=settings.lang==="he",col=document.createElement("div");col.className="founder-col";
   card.parentNode.insertBefore(col,card);
   const fig=document.createElement("figure");fig.className="founder-portrait";
-  fig.innerHTML='<img src="archive/zvi-portrait.webp" alt="'+(he?"צבי הופמן ז״ל":"The late Zvi Hoffman")+'">';
-  card.remove();col.append(fig); /* כרטיס המייסד הוסר – נשאר רק הדיוקן */
+  fig.innerHTML='<img src="archive/zvi-tzipi.webp" alt="'+(he?"צבי הופמן ז״ל וציפי (ציפקה)":"The late Zvi Hoffman and Tzipi (Tzipka)")+'"><figcaption>'+(he?"צבי הופמן ז״ל וציפי – ציפקה":"The late Zvi Hoffman and Tzipi – “Tzipka”")+'</figcaption>';
+  card.remove();col.append(fig);
+  const lede=stage.querySelector(".story-layout .lede");
+  if(lede&&lede.textContent.includes("\n\n")){const parts=lede.textContent.split(/\n\n+/);lede.textContent="";lede.classList.add("paras");
+    parts.forEach(t=>{const p=document.createElement("span");p.className="para";p.textContent=t;lede.appendChild(p);});} /* כרטיס המייסד הוסר – נשאר רק הדיוקן */
 }).observe(stage,{childList:true});
