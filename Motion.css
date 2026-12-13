@@ -870,3 +870,4 @@ html body .story-layout.no-card{grid-template-columns:1fr!important}
   80%{transform:rotate(5deg) translateY(-3px)}
   100%{transform:rotate(4.5deg) translateY(-2.5px)}}
 @media (prefers-reduced-motion:reduce){.snap-arm .zp,.snap-arm .zh,.snap-arm .zp-shadow{animation-duration:.01s;animation-delay:0s}}
+footer .arrows .mx-music.off{opacity:.6}

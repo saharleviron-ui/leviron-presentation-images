@@ -663,3 +663,31 @@ new MutationObserver(()=>{
   const fig=stage.querySelector(".heroImage.founder");if(!fig||fig.querySelector(".snap-arm"))return;
   fig.insertAdjacentHTML("beforeend",'<svg class="snap-arm horn-tap" viewBox="0 0 1800 908" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="flash"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#e8f3ff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse class="zp-shadow" cx="586" cy="713" rx="32" ry="4" fill="#3a2a1a" transform="rotate(-11 586 713)"/><g class="zp"><image href="archive/zvi-pencil.webp" x="505" y="603" width="78" height="69"/></g><g class="ht-head"><image href="archive/rhino-head.webp" x="273" y="3" width="249" height="247"/></g><g transform="translate(520 101)"><g class="sa-ripple"><circle r="34" fill="none" stroke="#fff" stroke-width="2.6" opacity=".9"/><circle r="20" fill="none" stroke="#fff" stroke-width="1.8" opacity=".8"/><circle r="30" fill="url(#flash)" opacity=".6"/></g></g></svg>');
 }).observe(stage,{childList:true,subtree:true});
+
+/* ===== מוזיקת רקע: "The Grand Calibration" – מנגנת מהפתיחה ועד שקף "שירות", דועכת בשקף הסרטונים ובכל מה שאחריו ובזמן ניגון סרטון ===== */
+(function(){
+  const MUSIC_PAGES=[0,8,9,10,11,1,2,13,12,3], VOL=.38;
+  const a=window.__bgm=new Audio(VID+"bg-music.mp3");a.loop=true;a.preload="auto";a.volume=0;
+  let on=true,started=false,raf=0;
+  try{on=localStorage.getItem("lv-music")!=="off";}catch(e){}
+  function fadeTo(v,ms){cancelAnimationFrame(raf);const from=a.volume,t0=performance.now();
+    if(v>0&&a.paused)a.play().catch(()=>{});
+    const step=now=>{const k=Math.min(1,(now-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(v-from)*k));
+      if(k<1)raf=requestAnimationFrame(step);else if(v===0)a.pause();};raf=requestAnimationFrame(step);}
+  const film=document.getElementById("film");
+  const want=()=>on&&MUSIC_PAGES.includes(settings.page)&&!(film&&film.open);
+  function label(){if(!btn)return;const he=settings.lang!=="en";
+    btn.textContent=(on?"♪ ":"✕ ")+(he?(on?"מוזיקה":"מוזיקה כבויה"):(on?"Music":"Music off"));
+    btn.setAttribute("aria-pressed",on?"true":"false");btn.classList.toggle("off",!on);}
+  function sync(){label();if(!started)return;const w=want();fadeTo(w?VOL:0,w?1400:1600);}
+  function start(){if(started)return;started=true;sync();}
+  addEventListener("pointerdown",start,{capture:true});addEventListener("keydown",start,{capture:true});
+  const ar=document.querySelector("footer .arrows");let btn=null;
+  if(ar){btn=document.createElement("button");btn.type="button";btn.className="mx-music fs-foot";
+    btn.addEventListener("click",e=>{e.stopPropagation();on=!on;try{localStorage.setItem("lv-music",on?"on":"off");}catch(_){}started=true;sync();});
+    ar.prepend(btn);}
+  new MutationObserver(sync).observe(document.getElementById("stage"),{childList:true});
+  if(film)new MutationObserver(sync).observe(film,{attributes:true,attributeFilter:["open"]});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){if(!a.paused)a.pause();}else sync();});
+  label();
+})();
