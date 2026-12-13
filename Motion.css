@@ -826,42 +826,29 @@ html body .story-layout.no-card{grid-template-columns:1fr!important}
   85%,100%{transform:rotate(0)}}
 @media (prefers-reduced-motion:reduce){.gen-photo .rhino *{animation:none!important}}
 
-/* ===== שקף 1: הקרנף שמשתקף בחלון מושיט יד ודופק על הזכוכית "טוק-טוק-טוק" (לופ 6.4 שניות) ===== */
+/* ===== שקף 1: הקרנף שמשתקף בחלון מקיש בקרן על הזכוכית "טוק-טוק-טוק" (לופ 5.6 שניות) ===== */
 .heroImage.founder{position:relative}
-.heroImage.founder .snap-arm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.93}
-.snap-arm .sa-arm{transform-origin:0 0;animation:saReach 6.4s infinite}
-.snap-arm .sa-pose{transform-origin:0 0;animation:saWrist 6.4s infinite}
-.snap-arm .sa-knock{transform-origin:0 -20px;animation:saKnock 6.4s infinite}
-.snap-arm .sa-ripple{transform-box:fill-box;transform-origin:center;opacity:0;animation:saRipple 6.4s infinite}
-@keyframes saReach{
-  0%,8%{opacity:0;transform:rotate(14deg) scale(.42,.8)}
-  12%{opacity:1}
-  24%{transform:rotate(-32deg) scale(1.03,1);animation-timing-function:ease-in-out}
-  28%,72%{opacity:1;transform:rotate(-28deg) scale(1,1)}
-  84%{opacity:1;transform:rotate(10deg) scale(.5,.85)}
-  88%,100%{opacity:0;transform:rotate(14deg) scale(.42,.8)}}
-@keyframes saWrist{
-  0%,20%{transform:rotate(90deg)}
-  32%,68%{transform:rotate(26deg)}
-  78%,100%{transform:rotate(90deg)}}
-@keyframes saKnock{ /* האגרוף נסוג מעט ואז פוגע בזכוכית – שלוש דפיקות */
-  0%,33%{transform:scale(1) translateY(0)}
-  36%{transform:scale(.9) translateY(4px);animation-timing-function:cubic-bezier(.6,0,1,.6)}
-  38%{transform:scale(1.12) translateY(-2px);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
-  42%{transform:scale(.9) translateY(4px);animation-timing-function:cubic-bezier(.6,0,1,.6)}
-  44%{transform:scale(1.12) translateY(-2px);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
-  48%{transform:scale(.9) translateY(4px);animation-timing-function:cubic-bezier(.6,0,1,.6)}
-  50%{transform:scale(1.14) translateY(-2px);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
-  56%,100%{transform:scale(1) translateY(0)}}
-@keyframes saRipple{
-  0%,37.9%{opacity:0;transform:scale(.3)}
-  38.1%{opacity:1;transform:scale(.5)}
-  41.5%{opacity:0;transform:scale(1.9)}
-  43.9%{opacity:0;transform:scale(.3)}
-  44.1%{opacity:1;transform:scale(.5)}
-  47.5%{opacity:0;transform:scale(1.9)}
-  49.9%{opacity:0;transform:scale(.3)}
-  50.1%{opacity:1;transform:scale(.55)}
-  55%{opacity:0;transform:scale(2.3)}
+.heroImage.founder .snap-arm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.snap-arm .ht-head{transform-origin:395px 245px;animation:htNod 5.6s infinite}
+.snap-arm .sa-ripple{transform-box:fill-box;transform-origin:center;opacity:0;animation:htRipple 5.6s infinite}
+@keyframes htNod{ /* הראש נסוג מעט לאחור ואז נע קדימה עד שהקרן פוגעת בזכוכית – שלוש נקישות, ואז מנוחה */
+  0%,30%{transform:rotate(0) scale(1)}
+  36%{transform:rotate(-3deg) scale(.99);animation-timing-function:cubic-bezier(.6,0,1,.6)}
+  40%{transform:rotate(6deg) scale(1.03);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+  45%{transform:rotate(-2.5deg) scale(.99);animation-timing-function:cubic-bezier(.6,0,1,.6)}
+  49%{transform:rotate(6deg) scale(1.03);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+  54%{transform:rotate(-2.5deg) scale(.99);animation-timing-function:cubic-bezier(.6,0,1,.6)}
+  58%{transform:rotate(6deg) scale(1.03);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+  70%,100%{transform:rotate(0) scale(1)}}
+@keyframes htRipple{
+  0%,39.9%{opacity:0;transform:scale(.3)}
+  40.1%{opacity:1;transform:scale(.5)}
+  44%{opacity:0;transform:scale(1.9)}
+  48.9%{opacity:0;transform:scale(.3)}
+  49.1%{opacity:1;transform:scale(.5)}
+  53%{opacity:0;transform:scale(1.9)}
+  57.9%{opacity:0;transform:scale(.3)}
+  58.1%{opacity:1;transform:scale(.55)}
+  64%{opacity:0;transform:scale(2.4)}
   100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.snap-arm{display:none}}
+@media (prefers-reduced-motion:reduce){.snap-arm .ht-head,.snap-arm .sa-ripple{animation:none}}
