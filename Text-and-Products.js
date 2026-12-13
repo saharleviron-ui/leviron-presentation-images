@@ -57,7 +57,7 @@ const story = {
     "hero": [
       "הסיפור של לוירון",
       "רעיון. חזון. בית חדש.",
-      "שלושה דורות של משפחה אחת, שבנו עסק סביב הצרכים של מי שבונים, מייצרים ומתחזקים בישראל.",
+      "שלושה דורות של משפחה אחת, שבנו עסק סביב הצרכים של מי שבונים, מייצרים ומתחזקים את התעשייה בישראל.",
       "לתחילת הסיפור",
       "למותגים שלנו",
       "גנרטור תעשייתי בשטח"
@@ -139,7 +139,7 @@ const story = {
     "hero": [
       "The Leviron story",
       "An idea. A vision. A new home.",
-      "Three generations of one family, building a business around the needs of people who build, manufacture and maintain in Israel.",
+      "Three generations of one family, building a business around the needs of people who build, manufacture and maintain Israel’s industry.",
       "Start the story",
       "Our brands",
       "Industrial generator on site"
