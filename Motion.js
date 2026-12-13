@@ -617,7 +617,8 @@ new MutationObserver(()=>{
   const lay=stage.querySelector(".story-layout"),card=stage.querySelector(".story-card");if(!lay||!card)return;
   const he=settings.lang==="he";card.remove();lay.classList.add("with-wide");
   const fig=document.createElement("figure");fig.className="gen-photo";
-  fig.innerHTML='<img src="archive/family-generations.webp" alt="'+(he?"משפחת לוירון – הדורות שבנו את העסק":"The Leviron family – the generations who built the business")+'">';
+  fig.innerHTML='<img src="archive/family-rhino-bg.webp" alt="'+(he?"משפחת לוירון – הדורות שבנו את העסק":"The Leviron family – the generations who built the business")+'">'
+    +'<div class="rhino" aria-hidden="true"><div class="rh-spin"><img class="rh-legs" src="archive/rhino-legs.webp" alt=""><img class="rh-top" src="archive/rhino-top.webp" alt=""></div></div>'; /* הקרנף על כף היד: מסתובב וקד קידה בלופ */
   lay.appendChild(fig);
   const cta=lay.querySelector(".cta");if(cta){cta.classList.add("on-photo");fig.appendChild(cta);} /* הכפתור עובר לפינת התמונה כדי לפנות לה גובה */
 }).observe(stage,{childList:true});
