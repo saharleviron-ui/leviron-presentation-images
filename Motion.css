@@ -708,3 +708,6 @@ html[dir=rtl] .nh-bar i,[dir=rtl] .nh-bar i{margin-inline-start:0}
 .rf.future.photo img{filter:none}
 .nh-step .nh-txt>span{min-height:0;overflow:hidden}
 .nh-photo{min-height:clamp(340px,58vh,620px)}
+/* שקף הפתיחה: תמונת המייסד */
+.heroImage.founder img{object-fit:cover;object-position:72% 40%}
+.heroImage.founder figcaption strong{color:#fff;background:#000a;padding:4px 12px;border-radius:4px;font-size:clamp(14px,1.1vw,18px)}
