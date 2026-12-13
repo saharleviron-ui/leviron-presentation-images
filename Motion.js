@@ -537,7 +537,7 @@ new MutationObserver(()=>{
 
 /* ===== סליל הארכיון: תמונות לוירון מפעם, שמתפתחות מספיה לצבע לאורך פרקי הסיפור ועד הבית החדש ===== */
 (function(){
-  const PAGES=[9,10],SEP=[1,.35,0];let lastSep=1;
+  const PAGES=[10],SEP=[.35,0];let lastSep=1;
   const photos=["archive/showroom-1.webp","archive/showroom-2.webp","archive/showroom-3.webp"];
   function frames(he){
     const old='<figure class="rf"><img src="archive/old-building.webp" alt="" loading="eager"><figcaption class="rcap">'+(he?"המבנה הישן":"The old building")+'</figcaption></figure>';
@@ -608,4 +608,15 @@ new MutationObserver(()=>{
   const lede=stage.querySelector(".story-layout .lede");
   if(lede&&lede.textContent.includes("\n\n")){const parts=lede.textContent.split(/\n\n+/);lede.textContent="";lede.classList.add("paras");
     parts.forEach(t=>{const p=document.createElement("span");p.className="para";p.textContent=t;lede.appendChild(p);});} /* כרטיס המייסד הוסר – נשאר רק הדיוקן */
+}).observe(stage,{childList:true});
+
+
+/* ===== שקף "החזון": תמונת שלושת הדורות במקום כרטיס "דור ההמשך" ===== */
+new MutationObserver(()=>{
+  if(settings.page!==9||stage.querySelector(".gen-photo"))return;
+  const lay=stage.querySelector(".story-layout"),card=stage.querySelector(".story-card");if(!lay||!card)return;
+  const he=settings.lang==="he";card.remove();lay.classList.add("with-wide");
+  const fig=document.createElement("figure");fig.className="gen-photo";
+  fig.innerHTML='<img src="archive/family-generations.webp" alt="'+(he?"משפחת לוירון – הדורות שבנו את העסק":"The Leviron family – the generations who built the business")+'">';
+  lay.appendChild(fig);
 }).observe(stage,{childList:true});

@@ -750,3 +750,11 @@ html body .hero .heroImage.founder{aspect-ratio:1765/891!important}
 html body .story-layout:has(.founder-col) h1{font-size:clamp(40px,4.4vw,80px)!important}
 /* כותרת שקף הרעיון בשתי שורות: שורה עליונה קטנה, שורה תחתונה גדולה */
 h1 .h1-pre{display:inline-block;font-size:.5em;line-height:1.25;margin-bottom:.12em}
+
+/* שקף החזון: טקסט למעלה, תמונת המשפחה ברוחב מלא מתחת */
+html body .story-layout.with-wide{grid-template-columns:1fr!important;gap:clamp(14px,2vh,24px)!important}
+.gen-photo{margin:0;width:100%;aspect-ratio:1942/810;max-height:44vh;border-radius:8px;overflow:hidden;
+  box-shadow:0 0 0 2px #ff7a00,0 0 34px #ff7a0045,0 22px 36px #000c;animation:fpIn .9s cubic-bezier(.23,1,.32,1) .2s both}
+.gen-photo img{width:100%;height:100%;object-fit:contain;display:block;background:#111}
+.story-layout.with-wide .lede{max-width:none}
+.gen-photo{max-height:none;width:min(100%,calc(46vh * 1942 / 810));margin-inline:auto}.gen-photo img{object-fit:cover}

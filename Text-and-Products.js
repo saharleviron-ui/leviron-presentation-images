@@ -83,7 +83,7 @@ const story = {
       [
         "החזון",
         "הדור השני המשיך לבנות",
-        "בנותיו של צבי הופמן וחתניו, ישראל רונן ואיציק לוין, המשיכו את הדרך המשפחתית ובנו על היסודות שהניח.",
+        "בנותיו של צבי הופמן אריאלה וחתניו, ישראל ואיציק, כאנשים שצמחו וגדלו עם העסק, קיבלו במסירות את הדרך שהתוו להם ציפקה וצבי – ובנו משפחה מורחבת ומפוארת על היסודות שהניחו צבי וציפקה.",
         "דור ההמשך",
         "בנותיו של צבי, ישראל רונן ואיציק לוין",
         "החזון קיבל ביטוי ביום־יום: להתאים ציוד לעבודה ולתת מענה מקצועי גם אחרי הרכישה.",
@@ -165,7 +165,7 @@ const story = {
       [
         "The vision",
         "The second generation carried it forward",
-        "Zvi Hoffman’s daughters and sons-in-law, Israel Ronen and Itzik Levin, continued the family business and built on the foundations he laid.",
+        "Zvi Hoffman’s daughters, Ariela, and his sons-in-law, Israel and Itzik – people who grew up with the business – devotedly embraced the path Tzipka and Zvi set for them, and built a large, proud extended family on the foundations Zvi and Tzipka laid.",
         "Second generation",
         "Zvi’s daughters, Israel Ronen and Itzik Levin",
         "The vision took practical form in helping customers select the right equipment and supporting them after the sale.",
