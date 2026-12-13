@@ -595,3 +595,14 @@ function nhGo(i){
 }
 new MutationObserver(()=>{clearTimeout(nhT);if(stage.querySelector(".nh")){nhI=0;requestAnimationFrame(()=>nhGo(0));}}).observe(stage,{childList:true});
 document.addEventListener("click",e=>{const b=e.target.closest(".nh-step");if(!b)return;e.stopPropagation();nhGo(+b.dataset.nh);},true);
+
+/* ===== שקף "הרעיון": תמונת צבי הופמן ז״ל בצד שמאל, ליד כרטיס המייסד ===== */
+new MutationObserver(()=>{
+  if(settings.page!==8||stage.querySelector(".founder-col"))return;
+  const card=stage.querySelector(".story-card");if(!card)return;
+  const he=settings.lang==="he",col=document.createElement("div");col.className="founder-col";
+  card.parentNode.insertBefore(col,card);
+  const fig=document.createElement("figure");fig.className="founder-portrait";
+  fig.innerHTML='<img src="archive/zvi-portrait.webp" alt="'+(he?"צבי הופמן ז״ל":"The late Zvi Hoffman")+'">';
+  col.append(card,fig);
+}).observe(stage,{childList:true});
