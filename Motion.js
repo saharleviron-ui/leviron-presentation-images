@@ -463,7 +463,7 @@ const karnafWords={he:["אמינות","מקצועיות","חזקים בפתרו�
 function karnafShow(t){
   const he=settings.lang==="he",w=karnafWords[he?"he":"en"];
   return '<section class="kstage"><h1 id="heading" class="sr-only" tabindex="-1">KARNAF – '+(he?"הכי חזק בשטח":"Strongest in the field")+'</h1>'+
-    '<div class="kframe"><div class="kplate kvid"><video src="'+VID+'karnaf-loop.mp4" poster="'+VID+'karnaf-loop.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div>'+
+    '<div class="kframe"><div class="kplate kvid"><video src="'+VID+'karnaf-sound.mp4" poster="'+VID+'karnaf-sound.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div>'+
     w.map((x,i)=>'<span class="kword kw'+i+'" aria-hidden="true">'+x+'</span>').join("")+'</div></section>';
 }
 /* באנרים שקופצים ונעלמים סביב הסרטון, אחד אחרי השני */
@@ -712,7 +712,7 @@ new MutationObserver(()=>{
   function karnafAudio(){const v=document.querySelector("#stage .kvid video");if(!v)return;
     if(settings.page===5&&on&&started){v.muted=false;v.volume=1;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});}
     else v.muted=true;}
-  function sync(ms){label();karnafAudio();if(!started)return;
+  function sync(ms){label();karnafAudio();setTimeout(karnafAudio,250);setTimeout(karnafAudio,900);if(!started)return;
     if(!want()){fadeTo(0,1600);return;}
     if(opening()){fadeTo(LOUD,ms||600);clearTimeout(duckT);duckT=setTimeout(()=>sync(3500),OPEN_MS-(performance.now()-t0)+20);}
     else fadeTo(BG,ms||1400);}
