@@ -408,17 +408,20 @@ pill.addEventListener("click",e=>{e.stopPropagation();autoOn=!autoOn;holdUntil=0
 stage.addEventListener("pointerdown",()=>{if(AUTO[settings.page]){holdUntil=performance.now()+12000;autoSchedule();}},true);
 new MutationObserver(()=>{autoSchedule();layoutRing();}).observe(stage,{childList:true});
 
-/* ===== התאמה אוטומטית לגובה המסך: אם התוכן גבוה מהחלון, הוא מוקטן כך שהכל נכנס בלי גלילה ===== */
+/* ===== התאמה אוטומטית למסך: התוכן מוגדל או מוקטן כך שימלא את המסך כמה שאפשר – בלי גלילה ובלי חיתוך ===== */
+const fitMax=()=>innerWidth<760?1:1.4; /* הגדלה מרבית: במחשב עד פי 1.4, בטלפון בלי הגדלה */
 function fitStage(){
   const main=stage.parentElement;if(!main)return;
-  stage.classList.add("fit");stage.style.zoom=1;stage.style.height="auto";
-  const availH=main.clientHeight,availW=main.clientWidth;
-  const h=stage.scrollHeight,w=stage.scrollWidth;
-  let k=Math.min(1,availH/h,availW/w);
-  const apply=()=>{stage.style.zoom=k<0.999?k.toFixed(4):"";stage.style.height=(availH/(k<0.999?k:1))+"px";};
-  apply();
-  /* תוכן שתלוי ברוחב המסך משתנה אחרי ההקטנה — מודדים שוב ומתקנים עד שהכל נכנס */
-  for(let n=0;n<4&&stage.scrollHeight>stage.clientHeight+1;n++){k=k*stage.clientHeight/stage.scrollHeight*0.995;apply();}
+  stage.classList.add("fit");
+  const availH=main.clientHeight;
+  const apply=k=>{stage.style.zoom=Math.abs(k-1)<0.002?"":k.toFixed(4);stage.style.height=(availH/k)+"px";};
+  const fits=()=>stage.scrollHeight<=stage.clientHeight+1&&stage.scrollWidth<=stage.clientWidth+1;
+  /* חיפוש בינארי: ההגדלה הגדולה ביותר שבה הכל עדיין נכנס (התוכן נפרס מחדש לפי הרוחב בכל ניסיון) */
+  let lo=0.3,hi=Math.min(fitMax(),({13:1.12})[settings.page]||9);apply(1); /* בקטלוג – הגדלה מתונה, כדי שכרטיסי המוצרים לא ייחתכו */
+  if(fits())lo=1;else hi=1;
+  for(let n=0;n<9;n++){const mid=(lo+hi)/2;apply(mid);if(fits())lo=mid;else hi=mid;}
+  apply(lo*0.99);
+  if(!fits()){let k=lo*0.99;for(let n=0;n<6&&!fits();n++){k*=0.97;apply(k);}}
 }
 let fitQ=0;const refit=()=>{cancelAnimationFrame(fitQ);fitQ=requestAnimationFrame(fitStage);};
 new MutationObserver(refit).observe(stage,{childList:true});
