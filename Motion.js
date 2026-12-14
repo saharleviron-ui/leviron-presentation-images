@@ -673,11 +673,17 @@ new MutationObserver(()=>{
   const g=document.createElement("div");g.className="mx-gate";g.setAttribute("role","dialog");g.setAttribute("aria-label","כניסה למצגת");
   g.innerHTML='<div class="gate-glow"></div><div class="gate-in">'
     +'<img class="gate-logo" src="'+media.levhq+'" alt="Leviron">'
-    +'<p class="gate-title">לוירון · 1972</p><p class="gate-sub">רעיון. חזון. בית חדש.</p>'
+    +'<p class="gate-title">לוירון · <span class="gate-year">1972</span></p><p class="gate-sub">רעיון. חזון. בית חדש.</p>'
     +'<button type="button" class="gate-btn">לחצו לכניסה<small>Enter</small></button>'
     +'<p class="gate-note">♪ המצגת כוללת מוזיקה · This presentation has music</p></div>';
   document.body.appendChild(g);
   const btn=g.querySelector(".gate-btn");setTimeout(()=>btn.focus({preventScroll:true}),50);
+  /* השנה רצה בלופ מ-1972 עד 2026: ספירה מואטת לקראת הסוף, עצירה קצרה על 2026, ושוב מההתחלה */
+  const yEl=g.querySelector(".gate-year"),Y0=1972,Y1=2026,RUN=2600,HOLD=1800;let yS=performance.now();
+  const ease=t=>1-Math.pow(1-t,3);
+  (function tick(now){if(!g.isConnected)return;let e=now-yS;if(e>RUN+HOLD){yS=now;e=0;}
+    const y=Math.round(Y0+(Y1-Y0)*ease(Math.min(1,e/RUN)));if(yEl.textContent!==String(y))yEl.textContent=y;
+    yEl.classList.toggle("done",e>=RUN);requestAnimationFrame(tick);})(yS);
   let done=false;
   function enter(e){if(done)return;done=true;if(e){e.preventDefault();e.stopPropagation();}
     window.dispatchEvent(new Event("lv-enter")); /* מפעיל את המוזיקה מההתחלה */

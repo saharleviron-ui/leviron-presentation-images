@@ -906,3 +906,6 @@ footer .arrows .mx-music.off{opacity:.6}
   .kw4{top:24%;inset-inline-start:4%}
   .kw5{bottom:10%;inset-inline-end:4%;font-size:clamp(20px,2.1vw,38px)}
 }
+
+.mx-gate .gate-year{display:inline-block;font-variant-numeric:tabular-nums;min-width:4ch;text-align:center;transition:text-shadow .3s ease}
+.mx-gate .gate-year.done{text-shadow:0 0 18px rgba(255,150,40,.7)}
