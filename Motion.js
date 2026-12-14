@@ -727,7 +727,7 @@ new MutationObserver(()=>{
     btn.setAttribute("aria-pressed",on?"true":"false");btn.classList.toggle("off",!on);}
   /* שקף KARNAF: הסרטון מנגן עם המוזיקה שלו (במקום מוזיקת הרקע), רק בשקף הזה */
   function karnafAudio(){const v=document.querySelector("#stage .kvid video");if(!v)return;
-    if(settings.page===5&&on&&started){v.muted=false;v.volume=1;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});}
+    if(settings.page===5&&on&&started){v.muted=false;v.volume=BG; /* גם המוזיקה של KARNAF נשארת ברקע, באותה עוצמה נמוכה */v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});}
     else v.muted=true;}
   function sync(ms){label();karnafAudio();setTimeout(karnafAudio,250);setTimeout(karnafAudio,900);if(!started)return;
     if(!want()){fadeTo(0,1600);return;}
