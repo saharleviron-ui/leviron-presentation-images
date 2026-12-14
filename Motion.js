@@ -782,7 +782,7 @@ new MutationObserver(()=>{
     h.setAttribute("aria-label",full);
     const walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),nodes=[];let n;while(n=walker.nextNode())nodes.push(n);
     const total=nodes.reduce((s,t)=>s+t.nodeValue.length,0);
-    const step=Math.max(28,Math.min(70,1700/Math.max(1,total))); /* כותרת ארוכה נכתבת מהר יותר, כך שכל כותרת מסתיימת תוך כ-1.7 שניות */
+    const step=Math.max(33,Math.min(82,2000/Math.max(1,total))); /* הקלדה איטית ב-15%: כותרת ארוכה נכתבת מהר יותר, כך שכל כותרת מסתיימת תוך כ-2 שניות */
     let i=0;
     nodes.forEach(t=>{const frag=document.createDocumentFragment();
       for(const ch of t.nodeValue){if(ch===" "||ch==="\n"){frag.appendChild(document.createTextNode(ch));i++;continue;}
