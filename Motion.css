@@ -829,8 +829,8 @@ html body .story-layout.no-card{grid-template-columns:1fr!important}
 /* ===== שקף 1: הקרנף שמשתקף בחלון מקיש בקרן על הזכוכית "טוק-טוק-טוק" (לופ 3.4 שניות) ===== */
 .heroImage.founder{position:relative}
 .heroImage.founder .snap-arm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.snap-arm .ht-head{transform-origin:395px 245px;animation:htNod 3.4s infinite}
-.snap-arm .sa-ripple{transform-box:fill-box;transform-origin:center;opacity:0;animation:htRipple 3.4s infinite}
+.snap-arm .ht-head{transform-origin:395px 245px;animation:htNod 3.4s -.65s infinite} /* מתחיל קרוב לנקישה הראשונה – נקישה כבר כ-0.3 שניות אחרי שהשקף עולה */
+.snap-arm .sa-ripple{transform-box:fill-box;transform-origin:center;opacity:0;animation:htRipple 3.4s -.65s infinite}
 @keyframes htNod{ /* הראש נסוג מעט לאחור ואז נע קדימה עד שהקרן פוגעת בזכוכית – שלוש נקישות, ואז מנוחה */
   0%,11.76%{transform:rotate(0) scale(1)}
   21.65%{transform:rotate(-3deg) scale(.99);animation-timing-function:cubic-bezier(.6,0,1,.6)}

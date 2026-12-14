@@ -722,8 +722,8 @@ new MutationObserver(()=>{
     if(!want()){fadeTo(0,1600);return;}
     if(opening()){fadeTo(LOUD,ms||600);clearTimeout(duckT);duckT=setTimeout(()=>sync(3500),OPEN_MS-(performance.now()-t0)+20);}
     else fadeTo(BG,ms||1400);}
-  /* קול נקישת הקרן על החלון: משנייה 13 ולמשך 12 שניות לכל היותר; מעבר שקף עוצר אותן לגמרי. מסונכרן לרגע שבו הקרן פוגעת בזכוכית */
-  const KNOCK_AT=13000,KNOCK_END=25000,LOOP=3400,HITS=[963,1466,1970];
+  /* קול נקישת הקרן על החלון: מהרגע שהשקף הראשון עולה (כ-14 שניות אחרי הכניסה) ועד 26.3 שניות – כ-12 שניות; מעבר שקף עוצר אותן לגמרי. מסונכרן לרגע שבו הקרן פוגעת בזכוכית */
+  const KNOCK_AT=11000,KNOCK_END=26300,LOOP=3400,HITS=[963,1466,1970];
   const kPool=[0,1,2,3].map(()=>{const k=new Audio(VID+"rhino-knock.mp3");k.preload="auto";k.volume=1;return k;});let kI=0,kLast=-1,kAnim=null,kDone=false;
   function knock(){const k=kPool[kI++%kPool.length];try{k.currentTime=0;k.playbackRate=.94+Math.random()*.12;k.play().catch(()=>{});}catch(e){}}
   setInterval(()=>{
