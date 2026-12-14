@@ -709,7 +709,7 @@ new MutationObserver(()=>{
    מתחילה מתחילת הקטע עם הפתיח, מלאה ב-12 השניות הראשונות, ואז יורדת לרקע מינימלי.
    מנגנת עד שקף "שירות", דועכת בשקף הסרטונים ובכל מה שאחריו ובזמן ניגון סרטון ===== */
 (function(){
-  const MUSIC_PAGES=[0,8,9,10,11,1,2,13,12,3,4], LOUD=.8, BG=.11, OPEN_MS=12000;
+  const MUSIC_PAGES=[0,8,9,10,11,1,2,13,12,3,4], LOUD=.8, BG=.094, OPEN_MS=12000;
   const a=window.__bgm=new Audio(VID+"bg-music.mp3");a.loop=true;a.preload="auto";a.volume=0;
   let on=true,started=false,raf=0,t0=0,duckT=0;
   try{on=localStorage.getItem("lv-music")!=="off";}catch(e){}
