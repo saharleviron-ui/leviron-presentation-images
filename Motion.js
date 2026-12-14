@@ -668,31 +668,40 @@ new MutationObserver(()=>{
   fig.insertAdjacentHTML("beforeend",'<svg class="snap-arm horn-tap" viewBox="0 0 1800 908" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="flash"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#e8f3ff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse class="zp-shadow" cx="586" cy="713" rx="32" ry="4" fill="#3a2a1a" transform="rotate(-11 586 713)"/><g class="zp"><image href="archive/zvi-pencil.webp" x="505" y="603" width="78" height="69"/></g><g class="ht-head"><image href="archive/rhino-head.webp" x="273" y="3" width="249" height="247"/></g><g transform="translate(520 101)"><g class="sa-ripple"><circle r="34" fill="none" stroke="#fff" stroke-width="2.6" opacity=".9"/><circle r="20" fill="none" stroke="#fff" stroke-width="1.8" opacity=".8"/><circle r="30" fill="url(#flash)" opacity=".6"/></g></g></svg>');
 }).observe(stage,{childList:true,subtree:true});
 
-/* ===== מסך כניסה: לחיצה אחת מפעילה את המצגת – מסך מלא, הפתיח מההתחלה והמוזיקה מהשנייה הראשונה ===== */
+/* ===== כניסה למצגת =====
+   1. בכניסה לקישור: מסך שחור עם כפתור יחיד "כניסה למצגת".
+   2. לחיצה: מסך מלא + המוזיקה מתחילה, ומופיע השקף הראשון – לוגו לוירון, השנה רצה מ-1972 עד 2026 והמשאיות נוסעות החוצה.
+   3. כשהמשאיות יצאו: השקף השני – הפתיח עם שלט המתכת ושעון הלחץ – ואחריו המצגת. */
 (function(){
   const g=document.createElement("div");g.className="mx-gate";g.setAttribute("role","dialog");g.setAttribute("aria-label","כניסה למצגת");
-  g.innerHTML='<div class="gate-glow"></div><div class="gate-in">'
+  g.innerHTML='<div class="gate-glow"></div>'
+    +'<div class="gate-start"><button type="button" class="gate-btn">כניסה למצגת<small>Enter</small></button>'
+    +'<p class="gate-note">♪ המצגת כוללת מוזיקה · This presentation has music</p></div>'
+    +'<div class="gate-in" aria-hidden="true">'
     +'<img class="gate-truck tl" src="archive/truck-left.webp" alt=""><img class="gate-truck tr" src="archive/truck-right.webp" alt="">'
     +'<img class="gate-logo" src="'+media.levhq+'" alt="Leviron">'
-    +'<p class="gate-title">לוירון · <span class="gate-year">1972</span></p><p class="gate-sub">רעיון. חזון. בית חדש.</p>'
-    +'<button type="button" class="gate-btn">לחצו לכניסה<small>Enter</small></button>'
-    +'<p class="gate-note">♪ המצגת כוללת מוזיקה · This presentation has music</p></div>';
+    +'<p class="gate-title">לוירון · <span class="gate-year">1972</span></p><p class="gate-sub">רעיון. חזון. בית חדש.</p></div>';
   document.body.appendChild(g);
   const btn=g.querySelector(".gate-btn");setTimeout(()=>btn.focus({preventScroll:true}),50);
-  /* השנה רצה בלופ מ-1972 עד 2026: ספירה מואטת לקראת הסוף, עצירה קצרה על 2026, ושוב מההתחלה */
-  const yEl=g.querySelector(".gate-year"),Y0=1972,Y1=2026,START=700,RUN=5080,HOLD=1800;let yS=performance.now(); /* עצירה קצרה על 1972, ריצה איטית (5.08 שניות) */
+  /* השנה: עצירה קצרה על 1972, ריצה איטית עד 2026 (מואטת לקראת הסוף), עצירה על 2026 */
+  const yEl=g.querySelector(".gate-year"),Y0=1972,Y1=2026,START=700,RUN=5080,SCENE=7300;
   const ease=t=>1-Math.pow(1-t,3);
-  (function tick(now){if(!g.isConnected)return;let e=now-yS;if(e>START+RUN+HOLD){yS=now;e=0;}
+  function runYear(yS){(function tick(now){if(!g.isConnected)return;const e=now-yS;
     const y=Math.round(Y0+(Y1-Y0)*ease(Math.min(1,Math.max(0,e-START)/RUN)));if(yEl.textContent!==String(y))yEl.textContent=y;
-    yEl.classList.toggle("done",e>=START+RUN);requestAnimationFrame(tick);})(yS);
+    yEl.classList.toggle("done",e>=START+RUN);requestAnimationFrame(tick);})(yS);}
   let done=false;
   function enter(e){if(done)return;done=true;if(e){e.preventDefault();e.stopPropagation();}
-    window.dispatchEvent(new Event("lv-enter")); /* מפעיל את המוזיקה מההתחלה */
-    const intro=document.querySelector(".mx-intro");
-    if(intro)intro.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true})); /* מסך מלא + הפתיח מההתחלה */
-    else if(document.fullscreenEnabled&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
-    g.classList.add("out");setTimeout(()=>g.remove(),700);}
-  g.addEventListener("click",enter);
+    window.__lvEntering=true; /* הפתיח שיופיע אחר כך לא יתחיל את המוזיקה מחדש */
+    if(document.fullscreenEnabled&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
+    window.dispatchEvent(new Event("lv-enter")); /* המוזיקה מתחילה מהשנייה הראשונה */
+    g.classList.add("show");runYear(performance.now());
+    setTimeout(()=>{ /* המשאיות יצאו – עוברים לפתיח (שלט המתכת ושעון הלחץ) ומשם למצגת */
+      const intro=document.querySelector(".mx-intro");
+      if(intro)intro.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}));
+      g.classList.add("out");setTimeout(()=>{g.remove();window.__lvEntering=false;},900);
+    },SCENE);}
+  btn.addEventListener("click",enter);
+  g.addEventListener("click",e=>{if(!g.classList.contains("show"))enter(e);else e.stopPropagation();});
   g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")enter(e);});
 })();
 
@@ -723,14 +732,16 @@ new MutationObserver(()=>{
     if(!want()){fadeTo(0,1600);return;}
     if(opening()){fadeTo(LOUD,ms||600);clearTimeout(duckT);duckT=setTimeout(()=>sync(3500),OPEN_MS-(performance.now()-t0)+20);}
     else fadeTo(BG,ms||1400);}
-  /* קול נקישת הקרן על החלון: מהרגע שהשקף הראשון עולה (כ-14 שניות אחרי הכניסה) ועד 26.3 שניות – כ-12 שניות; מעבר שקף עוצר אותן לגמרי. מסונכרן לרגע שבו הקרן פוגעת בזכוכית */
-  const KNOCK_AT=11000,KNOCK_END=26300,LOOP=3400,HITS=[963,1466,1970];
-  const kPool=[0,1,2,3].map(()=>{const k=new Audio(VID+"rhino-knock.mp3");k.preload="auto";k.volume=1;return k;});let kI=0,kLast=-1,kAnim=null,kDone=false;
+  /* קול נקישת הקרן על החלון: מתחיל כשהשקף של צבי מופיע לראשונה ונמשך עד 12 שניות; מעבר שקף עוצר אותו לגמרי */
+  const KNOCK_FOR=12000,LOOP=3400,HITS=[963,1466,1970];
+  const kPool=[0,1,2,3].map(()=>{const k=new Audio(VID+"rhino-knock.mp3");k.preload="auto";k.volume=1;return k;});let kI=0,kLast=-1,kAnim=null,kDone=false,kFrom=0;
   function knock(){const k=kPool[kI++%kPool.length];try{k.currentTime=0;k.playbackRate=.94+Math.random()*.12;k.play().catch(()=>{});}catch(e){}}
   setInterval(()=>{
-    const el=performance.now()-t0;
-    if(started&&el>=KNOCK_AT&&settings.page!==0&&!document.querySelector(".mx-intro"))kDone=true; /* עברו שקף – הנקישות נגמרו */
-    if(kDone||!started||!on||settings.page!==0||document.querySelector(".mx-intro")||document.hidden||el<KNOCK_AT||el>KNOCK_END){kLast=-1;return;}
+    const cover=document.querySelector(".mx-intro")||document.querySelector(".mx-gate");
+    if(kFrom&&settings.page!==0&&!cover)kDone=true; /* עברו שקף – הנקישות נגמרו */
+    if(kDone||!started||!on||settings.page!==0||cover||document.hidden){kLast=-1;return;}
+    if(!kFrom)kFrom=performance.now();
+    if(performance.now()-kFrom>KNOCK_FOR){kLast=-1;return;}
     if(!kAnim||!kAnim.effect||!kAnim.effect.target||!kAnim.effect.target.isConnected)
       kAnim=document.getAnimations().find(x=>x.effect&&x.effect.target&&x.effect.target.classList&&x.effect.target.classList.contains("ht-head"));
     if(!kAnim){kLast=-1;return;}
@@ -739,7 +750,7 @@ new MutationObserver(()=>{
     kLast=ph;},30);
   function scheduleKnocks(){}
   function begin(){ /* תמיד מתחילת הקטע, בעוצמה מלאה */
-    started=true;t0=performance.now();a.currentTime=0;kDone=false;sync(400);scheduleKnocks();}
+    started=true;t0=performance.now();a.currentTime=0;kDone=false;kFrom=0;sync(400);scheduleKnocks();}
   function tryAuto(){if(started||!on)return;a.volume=LOUD;
     a.play().then(()=>{if(!started){started=true;t0=performance.now();a.currentTime=0;sync(10);}}).catch(()=>{a.volume=0;});}
   /* אם הדפדפן חוסם ניגון אוטומטי – מתחיל מהלחיצה/המקש הראשונים, מתחילת הקטע */
@@ -754,7 +765,7 @@ new MutationObserver(()=>{
   new MutationObserver(()=>sync()).observe(document.getElementById("stage"),{childList:true});
   if(film)new MutationObserver(()=>sync()).observe(film,{attributes:true,attributeFilter:["open"]});
   /* הפעלה חוזרת של הפתיח – המוזיקה מתחילה שוב מההתחלה */
-  new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.classList&&n.classList.contains("mx-intro")&&started&&on){begin();return;}})
+  new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.classList&&n.classList.contains("mx-intro")&&started&&on&&!window.__lvEntering){begin();return;}})
     .observe(document.body,{childList:true});
   document.addEventListener("visibilitychange",()=>{if(document.hidden){if(!a.paused)a.pause();}else sync();});
   label();
