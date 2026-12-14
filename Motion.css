@@ -896,3 +896,13 @@ footer .arrows .mx-music.off{opacity:.6}
   .demo-card .play{transition:transform .29s cubic-bezier(.23,1,.32,1),opacity .2s ease}
 }
 @media (prefers-reduced-motion:reduce){body .demo-card:hover{transform:none!important}}
+/* ===== שקף KARNAF: התגיות הקופצות ממוקמות בתוך מסגרת הסרטון (בפינות ומעל הלוגו) כדי שלא ייחתכו ולא יסתירו את הלוגו ===== */
+@media (min-width:901px){
+  .kw0,.kw1,.kw2,.kw3,.kw4,.kw5{top:auto;bottom:auto;inset-inline-start:auto;inset-inline-end:auto;font-size:clamp(18px,1.9vw,34px)}
+  .kw0{top:9%;inset-inline-start:4%}
+  .kw1{top:24%;inset-inline-end:4%}
+  .kw2{bottom:10%;inset-inline-start:4%}
+  .kw3{top:9%;inset-inline-end:4%}
+  .kw4{top:24%;inset-inline-start:4%}
+  .kw5{bottom:10%;inset-inline-end:4%;font-size:clamp(20px,2.1vw,38px)}
+}
