@@ -718,7 +718,8 @@ new MutationObserver(()=>{
     const step=now=>{const k=Math.min(1,(now-s)/ms);a.volume=Math.max(0,Math.min(1,from+(v-from)*k));
       if(k<1)raf=requestAnimationFrame(step);else if(v===0)a.pause();};raf=requestAnimationFrame(step);}
   const film=document.getElementById("film");
-  const opening=()=>performance.now()-t0<OPEN_MS;
+  /* עוצמה מלאה לאורך שקף המשאיות והפתיח; יורדת לרקע רק כשנכנסים לשקף השלישי (צבי וציפקה) */
+  const opening=()=>!!(document.querySelector(".mx-gate")||document.querySelector(".mx-intro"));
   const want=()=>on&&(document.querySelector(".mx-intro")||MUSIC_PAGES.includes(settings.page))&&!(film&&film.open);
   let btn=null;
   function label(){if(!btn)return;const he=settings.lang!=="en";
@@ -730,8 +731,8 @@ new MutationObserver(()=>{
     else v.muted=true;}
   function sync(ms){label();karnafAudio();setTimeout(karnafAudio,250);setTimeout(karnafAudio,900);if(!started)return;
     if(!want()){fadeTo(0,1600);return;}
-    if(opening()){fadeTo(LOUD,ms||600);clearTimeout(duckT);duckT=setTimeout(()=>sync(3500),OPEN_MS-(performance.now()-t0)+20);}
-    else fadeTo(BG,ms||1400);}
+    if(opening()){fadeTo(LOUD,ms||600);}
+    else fadeTo(BG,ms||3000);}
   /* קול נקישת הקרן על החלון: מתחיל כשהשקף של צבי מופיע לראשונה ונמשך עד 12 שניות; מעבר שקף עוצר אותו לגמרי */
   const KNOCK_FOR=12000,LOOP=3400,HITS=[963,1466,1970];
   const kPool=[0,1,2,3].map(()=>{const k=new Audio(VID+"rhino-knock.mp3");k.preload="auto";k.volume=1;return k;});let kI=0,kLast=-1,kAnim=null,kDone=false,kFrom=0;
@@ -765,8 +766,31 @@ new MutationObserver(()=>{
   new MutationObserver(()=>sync()).observe(document.getElementById("stage"),{childList:true});
   if(film)new MutationObserver(()=>sync()).observe(film,{attributes:true,attributeFilter:["open"]});
   /* הפעלה חוזרת של הפתיח – המוזיקה מתחילה שוב מההתחלה */
-  new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.classList&&n.classList.contains("mx-intro")&&started&&on&&!window.__lvEntering){begin();return;}})
+  new MutationObserver(ms=>{for(const m of ms){for(const n of m.removedNodes)if(n.classList&&(n.classList.contains("mx-intro")||n.classList.contains("mx-gate")))sync(); /* הפתיח נסגר – יורדים לרקע */
+    for(const n of m.addedNodes)if(n.classList&&n.classList.contains("mx-intro")&&started&&on&&!window.__lvEntering){begin();return;}}})
     .observe(document.body,{childList:true});
   document.addEventListener("visibilitychange",()=>{if(document.hidden){if(!a.paused)a.pause();}else sync();});
   label();
+})();
+
+/* ===== כותרות: אות אחרי אות נכתבת (אפקט הקלדה) בכל כניסה לשקף ===== */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  function typeTitle(h){
+    if(h.dataset.tw)return;h.dataset.tw="1";
+    const full=h.textContent.replace(/\s+/g," ").trim();if(!full)return;
+    h.setAttribute("aria-label",full);
+    const walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),nodes=[];let n;while(n=walker.nextNode())nodes.push(n);
+    const total=nodes.reduce((s,t)=>s+t.nodeValue.length,0);
+    const step=Math.max(28,Math.min(70,1700/Math.max(1,total))); /* כותרת ארוכה נכתבת מהר יותר, כך שכל כותרת מסתיימת תוך כ-1.7 שניות */
+    let i=0;
+    nodes.forEach(t=>{const frag=document.createDocumentFragment();
+      for(const ch of t.nodeValue){if(ch===" "||ch==="\n"){frag.appendChild(document.createTextNode(ch));i++;continue;}
+        const s=document.createElement("span");s.className="tw-ch";s.setAttribute("aria-hidden","true");s.textContent=ch;
+        s.style.animationDelay=(250+i*step)+"ms";frag.appendChild(s);i++;}
+      t.parentNode.replaceChild(frag,t);});
+  }
+  const run=()=>document.querySelectorAll("#stage h1").forEach(typeTitle);
+  new MutationObserver(run).observe(document.getElementById("stage"),{childList:true,subtree:true});
+  run();
 })();
