@@ -708,17 +708,19 @@ new MutationObserver(()=>{
     if(!want()){fadeTo(0,1600);return;}
     if(opening()){fadeTo(LOUD,ms||600);clearTimeout(duckT);duckT=setTimeout(()=>sync(3500),OPEN_MS-(performance.now()-t0)+20);}
     else fadeTo(BG,ms||1400);}
-  /* קול נקישת הקרן על החלון: משנייה 15 ולמשך 6 שניות, מסונכרן לרגע שבו הקרן פוגעת בזכוכית */
-  const KNOCK_AT=15000,KNOCK_FOR=6000,LOOP=3400,HITS=[963,1466,1970];
-  const kPool=[0,1,2,3].map(()=>{const k=new Audio(VID+"rhino-knock.mp3");k.preload="auto";k.volume=1;return k;});let kI=0,kTimers=[];
-  function knock(){if(!on||settings.page!==0||document.querySelector(".mx-intro"))return;
-    const k=kPool[kI++%kPool.length];try{k.currentTime=0;k.playbackRate=.94+Math.random()*.12;k.play().catch(()=>{});}catch(e){}}
-  function scheduleKnocks(){kTimers.forEach(clearTimeout);kTimers=[];
-    const run=()=>{const an=document.getAnimations().find(x=>x.effect&&x.effect.target&&x.effect.target.classList&&x.effect.target.classList.contains("ht-head"));
-      if(!an||settings.page!==0){kTimers.push(setTimeout(run,250));return;} /* מחכה שהשקף הראשון יופיע */
-      const cur=((an.currentTime||0)%LOOP+LOOP)%LOOP,end=performance.now()+KNOCK_FOR;
-      for(let L=0;L<3;L++)for(const h of HITS){const dt=h+L*LOOP-cur;if(dt>=0&&dt<KNOCK_FOR)kTimers.push(setTimeout(knock,dt));}};
-    kTimers.push(setTimeout(run,Math.max(0,KNOCK_AT-(performance.now()-t0))));}
+  /* קול נקישת הקרן על החלון: משנייה 15 ממשיך כל עוד נשארים בשקף הראשון, מסונכרן לרגע שבו הקרן פוגעת בזכוכית */
+  const KNOCK_AT=15000,LOOP=3400,HITS=[963,1466,1970];
+  const kPool=[0,1,2,3].map(()=>{const k=new Audio(VID+"rhino-knock.mp3");k.preload="auto";k.volume=1;return k;});let kI=0,kLast=-1,kAnim=null;
+  function knock(){const k=kPool[kI++%kPool.length];try{k.currentTime=0;k.playbackRate=.94+Math.random()*.12;k.play().catch(()=>{});}catch(e){}}
+  setInterval(()=>{
+    if(!started||!on||settings.page!==0||document.querySelector(".mx-intro")||document.hidden||performance.now()-t0<KNOCK_AT){kLast=-1;return;}
+    if(!kAnim||!kAnim.effect||!kAnim.effect.target||!kAnim.effect.target.isConnected)
+      kAnim=document.getAnimations().find(x=>x.effect&&x.effect.target&&x.effect.target.classList&&x.effect.target.classList.contains("ht-head"));
+    if(!kAnim){kLast=-1;return;}
+    const ph=((kAnim.currentTime||0)%LOOP+LOOP)%LOOP;
+    if(kLast>=0)for(const h of HITS){if((kLast<=ph&&kLast<h&&h<=ph)||(kLast>ph&&(h>kLast||h<=ph))){knock();break;}}
+    kLast=ph;},30);
+  function scheduleKnocks(){}
   function begin(){ /* תמיד מתחילת הקטע, בעוצמה מלאה */
     started=true;t0=performance.now();a.currentTime=0;sync(400);scheduleKnocks();}
   function tryAuto(){if(started||!on)return;a.volume=LOUD;
