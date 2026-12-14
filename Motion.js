@@ -679,7 +679,7 @@ new MutationObserver(()=>{
   document.body.appendChild(g);
   const btn=g.querySelector(".gate-btn");setTimeout(()=>btn.focus({preventScroll:true}),50);
   /* השנה רצה בלופ מ-1972 עד 2026: ספירה מואטת לקראת הסוף, עצירה קצרה על 2026, ושוב מההתחלה */
-  const yEl=g.querySelector(".gate-year"),Y0=1972,Y1=2026,START=700,RUN=4060,HOLD=1800;let yS=performance.now(); /* עצירה קצרה על 1972, ריצה איטית (4.06 שניות) */
+  const yEl=g.querySelector(".gate-year"),Y0=1972,Y1=2026,START=700,RUN=5080,HOLD=1800;let yS=performance.now(); /* עצירה קצרה על 1972, ריצה איטית (5.08 שניות) */
   const ease=t=>1-Math.pow(1-t,3);
   (function tick(now){if(!g.isConnected)return;let e=now-yS;if(e>START+RUN+HOLD){yS=now;e=0;}
     const y=Math.round(Y0+(Y1-Y0)*ease(Math.min(1,Math.max(0,e-START)/RUN)));if(yEl.textContent!==String(y))yEl.textContent=y;
