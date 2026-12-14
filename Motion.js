@@ -732,7 +732,7 @@ new MutationObserver(()=>{
   function sync(ms){label();karnafAudio();setTimeout(karnafAudio,250);setTimeout(karnafAudio,900);if(!started)return;
     if(!want()){fadeTo(0,1600);return;}
     if(opening()){fadeTo(LOUD,ms||600);}
-    else fadeTo(BG,ms||3000);}
+    else fadeTo(BG,ms||1500);}
   /* קול נקישת הקרן על החלון: מתחיל כשהשקף של צבי מופיע לראשונה ונמשך עד 12 שניות; מעבר שקף עוצר אותו לגמרי */
   const KNOCK_FOR=12000,LOOP=3400,HITS=[963,1466,1970];
   const kPool=[0,1,2,3].map(()=>{const k=new Audio(VID+"rhino-knock.mp3");k.preload="auto";k.volume=1;return k;});let kI=0,kLast=-1,kAnim=null,kDone=false,kFrom=0;
