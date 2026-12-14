@@ -708,7 +708,11 @@ new MutationObserver(()=>{
   function label(){if(!btn)return;const he=settings.lang!=="en";
     btn.textContent=(on?"♪ ":"✕ ")+(he?(on?"מוזיקה":"מוזיקה כבויה"):(on?"Music":"Music off"));
     btn.setAttribute("aria-pressed",on?"true":"false");btn.classList.toggle("off",!on);}
-  function sync(ms){label();if(!started)return;
+  /* שקף KARNAF: הסרטון מנגן עם המוזיקה שלו (במקום מוזיקת הרקע), רק בשקף הזה */
+  function karnafAudio(){const v=document.querySelector("#stage .kvid video");if(!v)return;
+    if(settings.page===5&&on&&started){v.muted=false;v.volume=1;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});}
+    else v.muted=true;}
+  function sync(ms){label();karnafAudio();if(!started)return;
     if(!want()){fadeTo(0,1600);return;}
     if(opening()){fadeTo(LOUD,ms||600);clearTimeout(duckT);duckT=setTimeout(()=>sync(3500),OPEN_MS-(performance.now()-t0)+20);}
     else fadeTo(BG,ms||1400);}
