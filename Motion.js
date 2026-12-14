@@ -48,7 +48,11 @@ function animate(){
   /* תצוגה מקדימה של סרטון במעבר עכבר */
   stage.querySelectorAll(".demo-card[data-film]").forEach(card=>{
     const clip=fieldClips.find(c=>c.key===card.dataset.film);if(!clip)return;
-    card.addEventListener("mouseenter",()=>{let v=card.querySelector("video");
+    card.addEventListener("mouseenter",()=>{ /* הגדלה: נקודת העוגן נקבעת לפי מיקום הכרטיס כדי שהמוגדל יישאר בתוך המסך */
+      const g=card.parentElement.getBoundingClientRect(),r=card.getBoundingClientRect();
+      const fx=(r.left+r.width/2-g.left)/g.width,fy=(r.top+r.height/2-g.top)/g.height;
+      card.style.setProperty("--ox",fx<.3?"0%":fx>.7?"100%":"50%");card.style.setProperty("--oy",fy<.5?"0%":"100%");
+      let v=card.querySelector("video");
       if(!v){v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.src=clip.source;card.querySelector(".demo-thumb").appendChild(v);}
       v.play().catch(()=>{});});
     card.addEventListener("mouseleave",()=>card.querySelector("video")?.pause());
