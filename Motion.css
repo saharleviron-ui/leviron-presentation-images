@@ -909,3 +909,28 @@ footer .arrows .mx-music.off{opacity:.6}
 
 .mx-gate .gate-year{display:inline-block;font-variant-numeric:tabular-nums;min-width:4ch;text-align:center;transition:text-shadow .3s ease}
 .mx-gate .gate-year.done{text-shadow:0 0 18px rgba(255,150,40,.7)}
+
+/* ===== מסך כניסה: שתי משאיות KARNAF משני צידי הלוגו – כשהשנה מגיעה ל-2026 הן נוסעות החוצה ונעלמות, ובסבב הבא חוזרות.
+   הלופ (7.58 שניות) מסונכרן לספירת השנים: 0.7 עצירה + 5.08 ספירה + 1.8 עצירה ===== */
+.mx-gate .gate-truck{position:absolute;top:-2%;width:clamp(170px,17vw,330px);height:auto;pointer-events:none;
+  filter:drop-shadow(0 18px 14px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(255,122,0,.12));will-change:transform,opacity}
+.mx-gate .gate-truck.tl{right:calc(100% + 28px);animation:truckL 7.58s infinite}
+.mx-gate .gate-truck.tr{left:calc(100% + 28px);animation:truckR 7.58s infinite}
+@keyframes truckL{
+  0%{transform:translateX(30px);opacity:0}
+  5%{transform:translateX(0);opacity:1;animation-timing-function:ease-in-out}
+  70%{transform:translateX(0) translateY(0)}
+  72%{transform:translateX(6px) translateY(-1px)} /* תזוזה קטנה לאחור – "משחרר בלמים" */
+  74%{transform:translateX(0);animation-timing-function:cubic-bezier(.55,0,.9,.45)}
+  92%{transform:translateX(-75vw);opacity:1}
+  94%,100%{transform:translateX(-75vw);opacity:0}}
+@keyframes truckR{
+  0%{transform:translateX(-30px);opacity:0}
+  5%{transform:translateX(0);opacity:1;animation-timing-function:ease-in-out}
+  70%{transform:translateX(0) translateY(0)}
+  72%{transform:translateX(-6px) translateY(-1px)}
+  74%{transform:translateX(0);animation-timing-function:cubic-bezier(.55,0,.9,.45)}
+  92%{transform:translateX(75vw);opacity:1}
+  94%,100%{transform:translateX(75vw);opacity:0}}
+@media (max-width:760px){.mx-gate .gate-truck{width:30vw;top:auto;bottom:calc(100% - 10px)}.mx-gate .gate-truck.tl{right:auto;left:-6vw}.mx-gate .gate-truck.tr{left:auto;right:-6vw}}
+@media (prefers-reduced-motion:reduce){.mx-gate .gate-truck{animation:none}}

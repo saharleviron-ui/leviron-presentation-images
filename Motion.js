@@ -672,6 +672,7 @@ new MutationObserver(()=>{
 (function(){
   const g=document.createElement("div");g.className="mx-gate";g.setAttribute("role","dialog");g.setAttribute("aria-label","כניסה למצגת");
   g.innerHTML='<div class="gate-glow"></div><div class="gate-in">'
+    +'<img class="gate-truck tl" src="archive/truck-left.webp" alt=""><img class="gate-truck tr" src="archive/truck-right.webp" alt="">'
     +'<img class="gate-logo" src="'+media.levhq+'" alt="Leviron">'
     +'<p class="gate-title">לוירון · <span class="gate-year">1972</span></p><p class="gate-sub">רעיון. חזון. בית חדש.</p>'
     +'<button type="button" class="gate-btn">לחצו לכניסה<small>Enter</small></button>'
