@@ -708,12 +708,14 @@ new MutationObserver(()=>{
     if(!want()){fadeTo(0,1600);return;}
     if(opening()){fadeTo(LOUD,ms||600);clearTimeout(duckT);duckT=setTimeout(()=>sync(3500),OPEN_MS-(performance.now()-t0)+20);}
     else fadeTo(BG,ms||1400);}
-  /* קול נקישת הקרן על החלון: משנייה 15 ממשיך כל עוד נשארים בשקף הראשון, מסונכרן לרגע שבו הקרן פוגעת בזכוכית */
-  const KNOCK_AT=15000,LOOP=3400,HITS=[963,1466,1970];
-  const kPool=[0,1,2,3].map(()=>{const k=new Audio(VID+"rhino-knock.mp3");k.preload="auto";k.volume=1;return k;});let kI=0,kLast=-1,kAnim=null;
+  /* קול נקישת הקרן על החלון: משנייה 15 ולמשך 12 שניות לכל היותר; מעבר שקף עוצר אותן לגמרי. מסונכרן לרגע שבו הקרן פוגעת בזכוכית */
+  const KNOCK_AT=15000,KNOCK_END=27000,LOOP=3400,HITS=[963,1466,1970];
+  const kPool=[0,1,2,3].map(()=>{const k=new Audio(VID+"rhino-knock.mp3");k.preload="auto";k.volume=1;return k;});let kI=0,kLast=-1,kAnim=null,kDone=false;
   function knock(){const k=kPool[kI++%kPool.length];try{k.currentTime=0;k.playbackRate=.94+Math.random()*.12;k.play().catch(()=>{});}catch(e){}}
   setInterval(()=>{
-    if(!started||!on||settings.page!==0||document.querySelector(".mx-intro")||document.hidden||performance.now()-t0<KNOCK_AT){kLast=-1;return;}
+    const el=performance.now()-t0;
+    if(started&&el>=KNOCK_AT&&settings.page!==0&&!document.querySelector(".mx-intro"))kDone=true; /* עברו שקף – הנקישות נגמרו */
+    if(kDone||!started||!on||settings.page!==0||document.querySelector(".mx-intro")||document.hidden||el<KNOCK_AT||el>KNOCK_END){kLast=-1;return;}
     if(!kAnim||!kAnim.effect||!kAnim.effect.target||!kAnim.effect.target.isConnected)
       kAnim=document.getAnimations().find(x=>x.effect&&x.effect.target&&x.effect.target.classList&&x.effect.target.classList.contains("ht-head"));
     if(!kAnim){kLast=-1;return;}
@@ -722,7 +724,7 @@ new MutationObserver(()=>{
     kLast=ph;},30);
   function scheduleKnocks(){}
   function begin(){ /* תמיד מתחילת הקטע, בעוצמה מלאה */
-    started=true;t0=performance.now();a.currentTime=0;sync(400);scheduleKnocks();}
+    started=true;t0=performance.now();a.currentTime=0;kDone=false;sync(400);scheduleKnocks();}
   function tryAuto(){if(started||!on)return;a.volume=LOUD;
     a.play().then(()=>{if(!started){started=true;t0=performance.now();a.currentTime=0;sync(10);}}).catch(()=>{a.volume=0;});}
   /* אם הדפדפן חוסם ניגון אוטומטי – מתחיל מהלחיצה/המקש הראשונים, מתחילת הקטע */
