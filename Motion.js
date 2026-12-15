@@ -218,7 +218,12 @@ const catalogItems=(()=>{const seen=new Set(),out=[];
   const air=[["air-h","מיכל אוויר אופקי עם במה למדחס","Horizontal air receiver with compressor platform","AIR-COM","archive/aircom-h-angle.webp"],
              ["air-v","מיכל אוויר אנכי","Vertical air receiver","AIR-COM","archive/aircom-v.webp"],
              ["air-f","מיכל אוויר אופקי למדחס כפול","Horizontal air receiver for twin compressors","AIR-COM","archive/aircom-h-front.webp"]];
-  return air.concat(out.filter((_,i)=>i%2===0).slice(0,13));})();
+  /* מוצרי FINI מיד אחרי AIR-COM */
+  const fini=[["fini-amico","מדחס בוכנה נייד FINI AMICO","FINI AMICO portable piston compressor","FINI","archive/fini-amico.webp"],
+              ["fini-plus","מדחס בורגי FINI PLUS","FINI PLUS screw compressor","FINI","archive/fini-plus.webp"],
+              ["fini-advanced","מדחס בוכנה FINI ADVANCED","FINI ADVANCED belt-driven piston compressor","FINI","archive/fini-advanced.webp"],
+              ["fini-siltek","מדחס שקט ללא שמן FINI SILTEK","FINI SILTEK silent oil-free compressor","FINI","archive/fini-siltek.webp"]];
+  return air.concat(fini,out.filter((p,i)=>i%2===0&&p[3]!=="FINI").slice(0,9));})();
 function catalogShow(t){
   const he=settings.lang==="he",N=catalogItems.length;
   const cards=catalogItems.map((p,i)=>'<figure class="rc" style="--a:'+(i*360/N)+'deg"><span class="rc-img"><img'+(p[4]?' class="fit-c"':'')+' src="'+(p[4]||domainPhotos[p[0]])+'" alt="'+(he?p[1]:p[2])+'"></span><figcaption>'+(p[3]?'<span class="equipment-brand"><bdi>'+p[3]+'</bdi></span>':'')+'<b>'+(he?p[1]:p[2])+'</b></figcaption></figure>').join("");
@@ -226,8 +231,9 @@ function catalogShow(t){
   const belt=list=>'<div class="belt"><div class="track">'+list.concat(list).map(([n,src])=>'<span class="chip"><img src="'+src+'" alt="'+n+'"></span>').join("")+'</div></div>';
   const half=Math.ceil(logos.length/2);
   /* AIR-COM מופיע בראש שתי השורות */
-  const airL=logos.find(([n])=>n==="AIR-COM"),rest=logos.filter(([n])=>n!=="AIR-COM");
-  const row1=[airL].concat(rest.slice(0,Math.ceil(rest.length/2))),row2=[airL].concat(rest.slice(Math.ceil(rest.length/2)));
+  /* AIR-COM ואחריו FINI בראש שתי השורות */
+  const lead=["AIR-COM","FINI"].map(k=>logos.find(([n])=>n===k)),rest=logos.filter(([n])=>n!=="AIR-COM"&&n!=="FINI");
+  const row1=lead.concat(rest.slice(0,Math.ceil(rest.length/2))),row2=lead.concat(rest.slice(Math.ceil(rest.length/2)));
   return '<p class="chapter">'+(he?"מהקטלוג":"From the catalog")+'</p><h1 id="heading" tabindex="-1">'+(he?"25 מותגי על שבונים את התעשייה":"25 leading brands building the industry")+'</h1>'+
     '<div class="ring-stage"><div class="ring" style="--n:'+N+'">'+cards+'</div></div>'+
     '<div class="conveyor">'+belt(row1)+belt(row2).replace('class="belt"','class="belt rev"')+'</div>';
