@@ -953,3 +953,6 @@ footer .arrows .mx-music.off{opacity:.6}
 body #stage.stage{width:100%;max-width:none;padding-inline:clamp(16px,3vw,64px)}
 /* תמונת המשפחה (שקף 3): גובה מוגבל כדי שהשקף לא יוקטן כולו */
 body .story-layout.with-wide .gen-photo{width:min(100%,calc(64vh * 1942 / 810));margin-inline:auto}
+
+/* מוצרי AIR-COM בקטלוג: התמונה מוצגת במלואה (המיכל האנכי לא נחתך) */
+.rc-img img.fit-c{object-fit:contain!important;width:88%!important;height:auto!important;aspect-ratio:1/1;padding:4%;box-sizing:border-box}

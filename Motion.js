@@ -214,10 +214,14 @@ copy.en.notesText.push("This screen runs by itself: talk about the breadth of th
 if(!sequence.includes(13))sequence.splice(sequence.indexOf(2)+1,0,13);
 const catalogItems=(()=>{const seen=new Set(),out=[];
   domainProducts.forEach(d=>d.forEach(opt=>opt.forEach(p=>{if(!seen.has(p[0])&&domainPhotos[p[0]]){seen.add(p[0]);out.push(p);}})));
-  return out.filter((_,i)=>i%2===0).slice(0,16);})();
+  /* מוצרי AIR-COM ראשונים בקרוסלת הקטלוג */
+  const air=[["air-h","מיכל אוויר אופקי עם במה למדחס","Horizontal air receiver with compressor platform","AIR-COM","archive/aircom-h-angle.webp"],
+             ["air-v","מיכל אוויר אנכי","Vertical air receiver","AIR-COM","archive/aircom-v.webp"],
+             ["air-f","מיכל אוויר אופקי למדחס כפול","Horizontal air receiver for twin compressors","AIR-COM","archive/aircom-h-front.webp"]];
+  return air.concat(out.filter((_,i)=>i%2===0).slice(0,13));})();
 function catalogShow(t){
   const he=settings.lang==="he",N=catalogItems.length;
-  const cards=catalogItems.map((p,i)=>'<figure class="rc" style="--a:'+(i*360/N)+'deg"><span class="rc-img"><img src="'+domainPhotos[p[0]]+'" alt="'+(he?p[1]:p[2])+'"></span><figcaption>'+(p[3]?'<span class="equipment-brand"><bdi>'+p[3]+'</bdi></span>':'')+'<b>'+(he?p[1]:p[2])+'</b></figcaption></figure>').join("");
+  const cards=catalogItems.map((p,i)=>'<figure class="rc" style="--a:'+(i*360/N)+'deg"><span class="rc-img"><img'+(p[4]?' class="fit-c"':'')+' src="'+(p[4]||domainPhotos[p[0]])+'" alt="'+(he?p[1]:p[2])+'"></span><figcaption>'+(p[3]?'<span class="equipment-brand"><bdi>'+p[3]+'</bdi></span>':'')+'<b>'+(he?p[1]:p[2])+'</b></figcaption></figure>').join("");
   const logos=Object.entries({"KARNAF":media.karnaf,...catalogLogos}).filter(([n])=>n!=="NEWCO"); /* NEWCO הוסר מפסי הלוגואים בשקף הקטלוג */
   const belt=list=>'<div class="belt"><div class="track">'+list.concat(list).map(([n,src])=>'<span class="chip"><img src="'+src+'" alt="'+n+'"></span>').join("")+'</div></div>';
   const half=Math.ceil(logos.length/2);
