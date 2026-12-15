@@ -267,6 +267,7 @@ function brandShow(t){
     return {name,desc:description,img:brandScenes[name],des:name==="KARNAF"?(he?"מותג הבית של לוירון":"Leviron’s house brand"):brandGroups[group][he?0:1]};});
   /* סדר הגלריה: קודם המיכלים (AIR-COM), אחריהם FINI, ואז MAER, MEGA, MAZZOLA, TEA, RAASM – ואחריהם כל השאר בסדר הקיים */
   const GAL_FIRST=["AIR-COM","FINI","MAER","MEGA","MAZZOLA","TEA","RAASM"],rank=n=>{const i=GAL_FIRST.indexOf(n.toUpperCase());return i<0?99:i;};
+  galData=galData.filter(g=>g.name.toUpperCase()!=="NEWCO"); /* NEWCO הוסר מהגלריה */
   galData=galData.map((g,i)=>[g,i]).sort((a,b)=>rank(a[0].name)-rank(b[0].name)||a[1]-b[1]).map(x=>x[0]);
   const M=galData.length,slot=f=>f<=3?f:f-6;
   const faces=[0,1,2,3,4,5].map(f=>{const k=((he?slot(f):-slot(f))%M+M)%M;return '<figure class="rc gcard" data-f="'+f+'" data-k="'+k+'" style="--a:'+(f*60)+'deg">'+galFace(k)+'</figure>';}).join("");
