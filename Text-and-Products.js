@@ -14,7 +14,7 @@ notesText:[
 "לחצו להפעלת הסרטון עם קול."
 ],
 hero:["פרופיל לשותפים מסחריים","שותף מקומי למותג שלך בישראל","לוירון מייבאת, משווקת ומפיצה ציוד מקצועי, ומספקת מענה טכני מקומי גם אחרי הרכישה.","היכרות עם לוירון","המותגים שלנו","גנרטור תעשייתי בשטח"],
-about:["החברה","לוירון 360","ציוד מקצועי לענפי הבנייה, התעשייה והמוסכים.","מאז 1972","של פעילות בשוק הישראלי","צבי הופמן ז״ל","מייסד החברה","הפעילות מול השותף",["יבוא והפצה","שיווק והפצת ציוד טכני וכלי עבודה מקצועיים."],["התמחות טכנית","תכנון, הרכבה ותמיכה בתחומי הגנרטורים והמדחסים הבורגיים."],["מענה מקומי","אנשי מכירות, טכנאים וניידות שירות בפריסה ארצית."]],
+about:["החברה","לוירון 360","ציוד מקצועי לענפי הבנייה, התעשייה והמוסכים.","מאז 1972","של פעילות בשוק הישראלי","צבי הופמן ז״ל","מייסד החברה","הפעילות מול השותף",["יבוא והפצה","שיווק והפצת ציוד טכני וכלי עבודה מקצועיים."],["התמחות טכנית","תכנון, הרכבה ותמיכה בגנרטורים ובמדחסים בורגיים, ומכירה ושירות של כ־180 ליפטים בשנה, עם צוות שירות שמלווה את הלקוח לאורך כל חיי המוצר."],["מענה מקומי","אנשי מכירות, טכנאים וניידות שירות בפריסה ארצית."]],
 domains:["יכולות","תחומי הפעילות","בחרו תחום להרחבה",[
 ["הנדסה ואנרגיה","פתרונות גיבוי ואוויר דחוס","תכנון, הרכבה ושירות בתחומי גנרטורים לחירום ולתעשייה ומדחסים בורגיים.",["גנרטורים","מדחסים בורגיים","תמיכה טכנית"]],
 ["שינוע והרמה","ציוד למחסנים ולאתרי עבודה","יבוא ושיווק של ציוד לשינוע ולהרמת מטענים.",["עגלות משטחים","עגלות חשמליות","מלגזוני הרמה"]],
@@ -40,7 +40,7 @@ notesText:[
 "Play the closing film with sound."
 ],
 hero:["Company profile for brand partners","Your local partner in Israel","Leviron imports, markets and distributes professional equipment and provides local technical support after the sale.","Meet Leviron","Our brands","Industrial generator on site"],
-about:["Company","Leviron 360","Professional equipment for construction, industry and automotive workshops.","Since 1972","operating in the Israeli market","Zvi Hoffman","Founder","How we support partners",["Import and distribution","Marketing and distribution of technical equipment and professional tools."],["Technical expertise","Design, assembly and support for generators and rotary screw compressors."],["Local support","Sales teams, technicians and mobile service units across Israel."]],
+about:["Company","Leviron 360","Professional equipment for construction, industry and automotive workshops.","Since 1972","operating in the Israeli market","Zvi Hoffman","Founder","How we support partners",["Import and distribution","Marketing and distribution of technical equipment and professional tools."],["Technical expertise","Design, assembly and support for generators and rotary screw compressors, plus sales and service of about 180 vehicle lifts a year, with a service team that supports customers for the life of the equipment."],["Local support","Sales teams, technicians and mobile service units across Israel."]],
 domains:["Capabilities","Our business areas","Select a business area to learn more",[
 ["Engineering and energy","Backup power and compressed air","Design, assembly and service for standby and industrial generators and rotary screw compressors.",["Generators","Rotary screw compressors","Technical support"]],
 ["Material handling","Equipment for warehouses and worksites","Import and distribution of equipment for moving and lifting loads.",["Pallet trucks","Electric pallet trucks","Pallet stackers"]],
