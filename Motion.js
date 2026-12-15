@@ -282,6 +282,10 @@ function brandShow(t){
   galData.splice(galData.findIndex(g=>g.name==="AIR-COM")+1,0,{name:"KARNAF",img:brandScenes["KARNAF"].replace("KARNAF.webp","KARNAF-LIFTS.webp"),
     des:he?"ליפטים לרכב":"Vehicle lifts",
     desc:he?"ליפטים דו־עמודיים, 4 עמודים, ליפטי מספריים וליפט נייד – כ־180 ליפטים בשנה, כולל מכירה ושירות.":"Two-post, four-post, scissor and mobile lifts – about 180 lifts a year, with sales and service."});
+  /* כרטיס המדחסים הבורגיים של KARNAF – מיד אחרי FINI */
+  galData.splice(galData.findIndex(g=>g.name==="FINI")+1,0,{name:"KARNAF",img:brandScenes["KARNAF"].replace("KARNAF.webp","KARNAF-COMPRESSORS.webp"),
+    des:he?"אוויר דחוס":"Compressed air",
+    desc:he?"מדחסים בורגיים עם מסך מגע, מיכלי אוויר ומייבשים – מערך אוויר דחוס מלא.":"Rotary screw compressors with touch screen, air receivers and dryers – a complete compressed-air system."});
   const M=galData.length,slot=f=>f<=3?f:f-6;
   const faces=[0,1,2,3,4,5].map(f=>{const k=((he?slot(f):-slot(f))%M+M)%M;return '<figure class="rc gcard" data-f="'+f+'" data-k="'+k+'" style="--a:'+(f*60)+'deg">'+galFace(k)+'</figure>';}).join("");
   const line=he?"בזכות השותפים שלנו – שותפים שמובילים את המשק בישראל. נבנה את עתיד התעשייה בישראל":"Thanks to our partners – partners who lead Israel’s economy. Together we build the future of Israeli industry";
