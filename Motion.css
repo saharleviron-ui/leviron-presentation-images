@@ -956,3 +956,4 @@ body .story-layout.with-wide .gen-photo{width:min(100%,calc(64vh * 1942 / 810));
 
 /* מוצרי AIR-COM בקטלוג: התמונה מוצגת במלואה (המיכל האנכי לא נחתך) */
 .rc-img img.fit-c{object-fit:contain!important;width:88%!important;height:auto!important;aspect-ratio:1/1;padding:4%;box-sizing:border-box}
+.rc-img img.fit-cover{object-fit:cover!important;width:100%!important;height:100%!important}

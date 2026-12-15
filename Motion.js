@@ -228,10 +228,14 @@ const catalogItems=(()=>{const seen=new Set(),out=[];
                ["lift-4post","ליפט 4 עמודים KARNAF PL-F55, 5.5 טון","KARNAF PL-F55 four-post lift, 5.5 t","KARNAF","archive/lift-4post.webp"],
                ["lift-scissor","ליפט מספריים KARNAF PL-D55H, 5.5 טון","KARNAF PL-D55H scissor lift, 5.5 t","KARNAF","archive/lift-scissor.webp"],
                ["lift-mobile","ליפט נייד חד־עמודי KARNAF U-SP25E, 2.5 טון","KARNAF U-SP25E mobile single-post lift, 2.5 t","KARNAF","archive/lift-mobile.webp"]];
-  return air.concat(lifts,fini,out.filter((p,i)=>i%2===0&&p[3]!=="FINI").slice(0,7));})();
+  /* מדחסים בורגיים של KARNAF – אחרי מדחסי FINI */
+  const kscrew=[["karnaf-screw-angle","מדחס בורגי KARNAF עם מסך מגע","KARNAF rotary screw compressor with touch screen","KARNAF","archive/karnaf-screw-angle.webp"],
+                ["karnaf-screw-front","מדחס בורגי KARNAF","KARNAF rotary screw compressor","KARNAF","archive/karnaf-screw-front.webp"],
+                ["karnaf-air-set","מערך אוויר דחוס KARNAF: מדחס בורגי, מיכל ומייבש","KARNAF compressed-air set: screw compressor, receiver and dryer","KARNAF","archive/karnaf-air-set.webp","cover"]];
+  return air.concat(lifts,fini,kscrew,out.filter((p,i)=>i%2===0&&p[3]!=="FINI").slice(0,5));})();
 function catalogShow(t){
   const he=settings.lang==="he",N=catalogItems.length;
-  const cards=catalogItems.map((p,i)=>'<figure class="rc" style="--a:'+(i*360/N)+'deg"><span class="rc-img"><img'+(p[4]?' class="fit-c"':'')+' src="'+(p[4]||domainPhotos[p[0]])+'" alt="'+(he?p[1]:p[2])+'"></span><figcaption>'+(p[3]?'<span class="equipment-brand"><bdi>'+p[3]+'</bdi></span>':'')+'<b>'+(he?p[1]:p[2])+'</b></figcaption></figure>').join("");
+  const cards=catalogItems.map((p,i)=>'<figure class="rc" style="--a:'+(i*360/N)+'deg"><span class="rc-img"><img'+(p[4]?(p[5]==="cover"?' class="fit-cover"':' class="fit-c"'):'')+' src="'+(p[4]||domainPhotos[p[0]])+'" alt="'+(he?p[1]:p[2])+'"></span><figcaption>'+(p[3]?'<span class="equipment-brand"><bdi>'+p[3]+'</bdi></span>':'')+'<b>'+(he?p[1]:p[2])+'</b></figcaption></figure>').join("");
   const logos=Object.entries({"KARNAF":media.karnaf,...catalogLogos}).filter(([n])=>n!=="NEWCO"); /* NEWCO הוסר מפסי הלוגואים בשקף הקטלוג */
   const belt=list=>'<div class="belt"><div class="track">'+list.concat(list).map(([n,src])=>'<span class="chip"><img src="'+src+'" alt="'+n+'"></span>').join("")+'</div></div>';
   const half=Math.ceil(logos.length/2);
