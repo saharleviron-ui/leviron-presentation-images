@@ -275,7 +275,7 @@ function brandShow(t){
   galData=galData.filter(g=>g.name.toUpperCase()!=="NEWCO"); /* NEWCO הוסר מהגלריה */
   galData=galData.map((g,i)=>[g,i]).sort((a,b)=>rank(a[0].name)-rank(b[0].name)||a[1]-b[1]).map(x=>x[0]);
   /* כרטיס הליפטים של KARNAF – מיד אחרי AIR-COM, לפני FINI */
-  galData.splice(galData.findIndex(g=>g.name==="AIR-COM")+1,0,{name:"KARNAF",img:"../05-Brand-Boards/KARNAF-LIFTS.webp",
+  galData.splice(galData.findIndex(g=>g.name==="AIR-COM")+1,0,{name:"KARNAF",img:brandScenes["KARNAF"].replace("KARNAF.webp","KARNAF-LIFTS.webp"),
     des:he?"ליפטים לרכב":"Vehicle lifts",
     desc:he?"ליפטים דו־עמודיים, 4 עמודים, ליפטי מספריים וליפט נייד – כ־180 ליפטים בשנה, כולל מכירה ושירות.":"Two-post, four-post, scissor and mobile lifts – about 180 lifts a year, with sales and service."});
   const M=galData.length,slot=f=>f<=3?f:f-6;
