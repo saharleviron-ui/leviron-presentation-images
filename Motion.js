@@ -547,7 +547,7 @@ new MutationObserver(()=>{
   const PAGES=[10],SEP=[.35,0];let lastSep=1;
   const photos=["archive/showroom-1.webp","archive/showroom-2.webp","archive/showroom-3.webp"];
   function frames(he){
-    const old='<figure class="rf"><img src="archive/old-building.webp" alt="" loading="eager"><figcaption class="rcap">'+(he?"המבנה הישן":"The old building")+'</figcaption></figure>';
+    const old='<figure class="rf"><img src="archive/old-building-2.webp" alt="" loading="eager"><figcaption class="rcap">'+(he?"המבנה הישן":"The old building")+'</figcaption></figure>';
     const ph=old+photos.map(s=>'<figure class="rf"><img src="'+s+'" alt="" loading="eager"></figure>').join("");
     const fut='<figure class="rf future photo"><img src="archive/new-thumb.webp" alt="" loading="eager"><figcaption class="rcap">'+(he?"2027 · הבית החדש":"2027 · The new home")+'</figcaption></figure>';
     const futOld='<figure class="rf future"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M14 86h132M24 86V44l28-18 28 18v42M80 86V34h52v52M92 46h10v10H92zM112 46h10v10h-10zM92 64h10v10H92zM112 64h10v10h-10zM44 86V64h16v22" fill="none" stroke="#ffb066" stroke-width="2.2" stroke-dasharray="5 4"/></svg><figcaption>'+(he?"2027 · הבית החדש":"2027 · The new home")+'</figcaption></figure>';
@@ -568,14 +568,14 @@ new MutationObserver(()=>{
 const newHome={
  he:{tag:"החלום שהפך למציאות",title:"בית חדש ללוירון",cta:"ללוירון 360",
   chapters:[
-   ["החלום","ב־1972 צבי הופמן ז״ל הקים את לוירון מתוך צורך שראה בשטח. שלושה דורות בנו את החברה צעד אחר צעד – וחלמו על בית שיתאים לה.","archive/old-building.webp",true],
+   ["החלום","ב־1972 צבי הופמן ז״ל הקים את לוירון מתוך צורך שראה בשטח. שלושה דורות בנו את החברה צעד אחר צעד – וחלמו על בית שיתאים לה.","archive/old-building-2.webp",true],
    ["המבנה","המשכן החדש משתרע על 7,000 מ״ר – פי שלושה וחצי מהיום. מבנה מודרני שמרכז את כל פעילות החברה תחת קורת גג אחת.","archive/new-3.webp"],
    ["המבט קדימה","יותר מקום פירושו יותר מלאי זמין, שירות טכני מהיר יותר ומקום להציג ללקוחות את מגוון הציוד. הבית החדש בנוי לגדול יחד עם השותפים שלנו.","archive/new-2-rhino.webp"],
    ["ההגעה הביתה","בינואר 2027 לוירון עוברת הביתה. החזון שהתחיל אצל צבי הופמן מקבל כתובת – והדור השלישי מוביל אותו קדימה.","archive/new-1-rhino.webp"]],
   stats:[["ינואר 2027","מועד המעבר"],["7,000 מ״ר","שטח המשכן"],["פי 3.5","מהשטח היום"],["3","דורות"]]},
  en:{tag:"A dream taking shape",title:"A new home for Leviron",cta:"Leviron 360",
   chapters:[
-   ["The dream","In 1972 the late Zvi Hoffman founded Leviron out of a need he saw in the field. Three generations built the company step by step – and dreamed of a home to match it.","archive/old-building.webp",true],
+   ["The dream","In 1972 the late Zvi Hoffman founded Leviron out of a need he saw in the field. Three generations built the company step by step – and dreamed of a home to match it.","archive/old-building-2.webp",true],
    ["The building","The new premises cover 7,000 m² – three and a half times today’s space. A modern building that brings all of the company’s activity under one roof.","archive/new-3.webp"],
    ["Looking ahead","More space means more stock on hand, faster technical service and room to show customers the full range. The new home is built to grow with our partners.","archive/new-2-rhino.webp"],
    ["Coming home","In January 2027 Leviron moves home. The vision that began with Zvi Hoffman gets an address – and the third generation leads it forward.","archive/new-1-rhino.webp"]],
