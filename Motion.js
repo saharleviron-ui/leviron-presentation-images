@@ -225,9 +225,12 @@ function catalogShow(t){
   const logos=Object.entries({"KARNAF":media.karnaf,...catalogLogos}).filter(([n])=>n!=="NEWCO"); /* NEWCO הוסר מפסי הלוגואים בשקף הקטלוג */
   const belt=list=>'<div class="belt"><div class="track">'+list.concat(list).map(([n,src])=>'<span class="chip"><img src="'+src+'" alt="'+n+'"></span>').join("")+'</div></div>';
   const half=Math.ceil(logos.length/2);
+  /* AIR-COM מופיע בראש שתי השורות */
+  const airL=logos.find(([n])=>n==="AIR-COM"),rest=logos.filter(([n])=>n!=="AIR-COM");
+  const row1=[airL].concat(rest.slice(0,Math.ceil(rest.length/2))),row2=[airL].concat(rest.slice(Math.ceil(rest.length/2)));
   return '<p class="chapter">'+(he?"מהקטלוג":"From the catalog")+'</p><h1 id="heading" tabindex="-1">'+(he?"25 מותגי על שבונים את התעשייה":"25 leading brands building the industry")+'</h1>'+
     '<div class="ring-stage"><div class="ring" style="--n:'+N+'">'+cards+'</div></div>'+
-    '<div class="conveyor">'+belt(logos.slice(0,half))+belt(logos.slice(half)).replace('class="belt"','class="belt rev"')+'</div>';
+    '<div class="conveyor">'+belt(row1)+belt(row2).replace('class="belt"','class="belt rev"')+'</div>';
 }
 window.catalogShow=catalogShow;
 function layoutRing(){
