@@ -691,11 +691,11 @@ html[dir=rtl] .rtrack,[dir=rtl] .rtrack{animation-name:reelRunR}
 .nh-bar{display:block;height:3px;background:#ffffff1a;border-radius:2px;overflow:hidden}
 .nh-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb066,#ff7a00)}
 html[dir=rtl] .nh-bar i,[dir=rtl] .nh-bar i{margin-inline-start:0}
-.nh-step.on .nh-bar i{animation:nhFill 7s linear forwards}
+.nh-step.on .nh-bar i{animation:nhFill 9.45s linear forwards}
 @keyframes nhFill{to{width:100%}}
 .nh-photo{position:relative;margin:0;border-radius:14px;overflow:hidden;min-height:clamp(320px,52vh,560px);border:2px solid #ff7a00;box-shadow:0 0 34px #ff7a0040,0 24px 40px #000c;background:#111}
 .nh-pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity 1.2s ease}
-.nh-pic.on{opacity:1;animation:nhKen 8s ease-out forwards}
+.nh-pic.on{opacity:1;animation:nhKen 10.8s ease-out forwards}
 .nh-pic.past{filter:sepia(1) saturate(.5) contrast(1.1) brightness(.85)}
 @keyframes nhKen{from{transform:scale(1.02)}to{transform:scale(1.1)}}
 .nh-stats{position:absolute;inset-inline:0;bottom:0;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:linear-gradient(0deg,#000d,#0009 70%,transparent);padding:34px 14px 14px}
