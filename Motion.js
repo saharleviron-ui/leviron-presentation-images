@@ -232,7 +232,7 @@ const catalogItems=(()=>{const seen=new Set(),out=[];
   const kscrew=[["karnaf-screw-angle","מדחס בורגי KARNAF עם מסך מגע","KARNAF rotary screw compressor with touch screen","KARNAF","archive/karnaf-screw-angle.webp"],
                 ["karnaf-screw-front","מדחס בורגי KARNAF","KARNAF rotary screw compressor","KARNAF","archive/karnaf-screw-front.webp"],
                 ["karnaf-air-set","מערך אוויר דחוס KARNAF: מדחס בורגי, מיכל ומייבש","KARNAF compressed-air set: screw compressor, receiver and dryer","KARNAF","archive/karnaf-air-set.webp","cover"]];
-  return air.concat(lifts,fini,kscrew,out.filter((p,i)=>i%2===0&&p[3]!=="FINI").slice(0,5));})();
+  return air.concat(fini,kscrew,lifts,out.filter((p,i)=>i%2===0&&p[3]!=="FINI").slice(0,5));})();
 function catalogShow(t){
   const he=settings.lang==="he",N=catalogItems.length;
   const cards=catalogItems.map((p,i)=>'<figure class="rc" style="--a:'+(i*360/N)+'deg"><span class="rc-img"><img'+(p[4]?(p[5]==="cover"?' class="fit-cover"':' class="fit-c"'):'')+' src="'+(p[4]||domainPhotos[p[0]])+'" alt="'+(he?p[1]:p[2])+'"></span><figcaption>'+(p[3]?'<span class="equipment-brand"><bdi>'+p[3]+'</bdi></span>':'')+'<b>'+(he?p[1]:p[2])+'</b></figcaption></figure>').join("");
