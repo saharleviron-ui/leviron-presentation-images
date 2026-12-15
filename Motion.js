@@ -218,7 +218,7 @@ const catalogItems=(()=>{const seen=new Set(),out=[];
 function catalogShow(t){
   const he=settings.lang==="he",N=catalogItems.length;
   const cards=catalogItems.map((p,i)=>'<figure class="rc" style="--a:'+(i*360/N)+'deg"><span class="rc-img"><img src="'+domainPhotos[p[0]]+'" alt="'+(he?p[1]:p[2])+'"></span><figcaption>'+(p[3]?'<span class="equipment-brand"><bdi>'+p[3]+'</bdi></span>':'')+'<b>'+(he?p[1]:p[2])+'</b></figcaption></figure>').join("");
-  const logos=Object.entries({"KARNAF":media.karnaf,...catalogLogos});
+  const logos=Object.entries({"KARNAF":media.karnaf,...catalogLogos}).filter(([n])=>n!=="NEWCO"); /* NEWCO הוסר מפסי הלוגואים בשקף הקטלוג */
   const belt=list=>'<div class="belt"><div class="track">'+list.concat(list).map(([n,src])=>'<span class="chip"><img src="'+src+'" alt="'+n+'"></span>').join("")+'</div></div>';
   const half=Math.ceil(logos.length/2);
   return '<p class="chapter">'+(he?"מהקטלוג":"From the catalog")+'</p><h1 id="heading" tabindex="-1">'+(he?"25 מותגי על שבונים את התעשייה":"25 leading brands building the industry")+'</h1>'+
@@ -248,10 +248,13 @@ let galData=[];
 const galFace=(k)=>{const g=galData[k];return '<button class="gimg" type="button" data-enlarge-brand aria-label="'+g.name+'"><img src="'+g.img+'" alt="'+g.name+'"></button>'+
   '<figcaption class="gcap"><span class="equipment-brand">'+g.des+'</span><b><bdi>'+g.name+'</bdi></b><p>'+g.desc+'</p></figcaption>';};
 function brandShow(t){
-  settings.brandGroup="all";
+  settings.brandGroup="all";galT=0; /* בכל כניסה לשקף – מתחילים מהמותג הראשון (המיכלים) */
   const he=settings.lang==="he",st=story[settings.lang],visible=visibleMakers();
   galData=visible.map(i=>{const [name,,description,group]=st.brands[i];
     return {name,desc:description,img:brandScenes[name],des:name==="KARNAF"?(he?"מותג הבית של לוירון":"Leviron’s house brand"):brandGroups[group][he?0:1]};});
+  /* סדר הגלריה: קודם המיכלים (AIR-COM), אחריהם FINI, ואז MAER, MEGA, MAZZOLA, TEA, RAASM – ואחריהם כל השאר בסדר הקיים */
+  const GAL_FIRST=["AIR-COM","FINI","MAER","MEGA","MAZZOLA","TEA","RAASM"],rank=n=>{const i=GAL_FIRST.indexOf(n.toUpperCase());return i<0?99:i;};
+  galData=galData.map((g,i)=>[g,i]).sort((a,b)=>rank(a[0].name)-rank(b[0].name)||a[1]-b[1]).map(x=>x[0]);
   const M=galData.length,slot=f=>f<=3?f:f-6;
   const faces=[0,1,2,3,4,5].map(f=>{const k=((he?slot(f):-slot(f))%M+M)%M;return '<figure class="rc gcard" data-f="'+f+'" data-k="'+k+'" style="--a:'+(f*60)+'deg">'+galFace(k)+'</figure>';}).join("");
   const line=he?"בזכות השותפים שלנו – שותפים שמובילים את המשק בישראל. נבנה את עתיד התעשייה בישראל":"Thanks to our partners – partners who lead Israel’s economy. Together we build the future of Israeli industry";
@@ -261,7 +264,7 @@ function brandShow(t){
     '<div class="ring-stage gring"><div class="ring hex" style="--n:6">'+faces+'</div></div>';
 }
 /* מנסרה משושה: ששת הצדדים מסתובבים, וכל צד שעובר מאחור מקבל את התמונה הבאה */
-let galT=0,galLast=0,galHover=false;const GAL_STEP=4200;
+var galT=0,galLast=0,galHover=false;const GAL_STEP=4200;
 function galTick(now){
   const ring=stage.querySelector(".gring .ring");
   if(ring){
