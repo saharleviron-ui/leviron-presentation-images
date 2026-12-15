@@ -223,7 +223,12 @@ const catalogItems=(()=>{const seen=new Set(),out=[];
               ["fini-plus","מדחס בורגי FINI PLUS","FINI PLUS screw compressor","FINI","archive/fini-plus.webp"],
               ["fini-advanced","מדחס בוכנה FINI ADVANCED","FINI ADVANCED belt-driven piston compressor","FINI","archive/fini-advanced.webp"],
               ["fini-siltek","מדחס שקט ללא שמן FINI SILTEK","FINI SILTEK silent oil-free compressor","FINI","archive/fini-siltek.webp"]];
-  return air.concat(fini,out.filter((p,i)=>i%2===0&&p[3]!=="FINI").slice(0,9));})();
+  /* ליפטים של KARNAF – אחרי AIR-COM ולפני FINI */
+  const lifts=[["lift-2post","ליפט דו־עמודי KARNAF U-T50MSB-H, 5 טון","KARNAF U-T50MSB-H two-post lift, 5 t","KARNAF","archive/lift-2post.webp"],
+               ["lift-4post","ליפט 4 עמודים KARNAF PL-F55, 5.5 טון","KARNAF PL-F55 four-post lift, 5.5 t","KARNAF","archive/lift-4post.webp"],
+               ["lift-scissor","ליפט מספריים KARNAF PL-D55H, 5.5 טון","KARNAF PL-D55H scissor lift, 5.5 t","KARNAF","archive/lift-scissor.webp"],
+               ["lift-mobile","ליפט נייד חד־עמודי KARNAF U-SP25E, 2.5 טון","KARNAF U-SP25E mobile single-post lift, 2.5 t","KARNAF","archive/lift-mobile.webp"]];
+  return air.concat(lifts,fini,out.filter((p,i)=>i%2===0&&p[3]!=="FINI").slice(0,7));})();
 function catalogShow(t){
   const he=settings.lang==="he",N=catalogItems.length;
   const cards=catalogItems.map((p,i)=>'<figure class="rc" style="--a:'+(i*360/N)+'deg"><span class="rc-img"><img'+(p[4]?' class="fit-c"':'')+' src="'+(p[4]||domainPhotos[p[0]])+'" alt="'+(he?p[1]:p[2])+'"></span><figcaption>'+(p[3]?'<span class="equipment-brand"><bdi>'+p[3]+'</bdi></span>':'')+'<b>'+(he?p[1]:p[2])+'</b></figcaption></figure>').join("");
@@ -269,6 +274,10 @@ function brandShow(t){
   const GAL_FIRST=["AIR-COM","FINI","MAER","MEGA","MAZZOLA","TEA","RAASM"],rank=n=>{const i=GAL_FIRST.indexOf(n.toUpperCase());return i<0?99:i;};
   galData=galData.filter(g=>g.name.toUpperCase()!=="NEWCO"); /* NEWCO הוסר מהגלריה */
   galData=galData.map((g,i)=>[g,i]).sort((a,b)=>rank(a[0].name)-rank(b[0].name)||a[1]-b[1]).map(x=>x[0]);
+  /* כרטיס הליפטים של KARNAF – מיד אחרי AIR-COM, לפני FINI */
+  galData.splice(galData.findIndex(g=>g.name==="AIR-COM")+1,0,{name:"KARNAF",img:"../05-Brand-Boards/KARNAF-LIFTS.webp",
+    des:he?"ליפטים לרכב":"Vehicle lifts",
+    desc:he?"ליפטים דו־עמודיים, 4 עמודים, ליפטי מספריים וליפט נייד – כ־180 ליפטים בשנה, כולל מכירה ושירות.":"Two-post, four-post, scissor and mobile lifts – about 180 lifts a year, with sales and service."});
   const M=galData.length,slot=f=>f<=3?f:f-6;
   const faces=[0,1,2,3,4,5].map(f=>{const k=((he?slot(f):-slot(f))%M+M)%M;return '<figure class="rc gcard" data-f="'+f+'" data-k="'+k+'" style="--a:'+(f*60)+'deg">'+galFace(k)+'</figure>';}).join("");
   const line=he?"בזכות השותפים שלנו – שותפים שמובילים את המשק בישראל. נבנה את עתיד התעשייה בישראל":"Thanks to our partners – partners who lead Israel’s economy. Together we build the future of Israeli industry";
@@ -320,7 +329,7 @@ const domainWho={
      "לאתרים, לעסקים ולמבנים שזקוקים לחשמל זמין וגיבוי בחירום.",
      "למסגריות, בתי מלאכה ומפעלי מתכת.",
      "למפעלים, חברות ניקיון ומבני תעשייה.",
-     "למפעלים, מוסכים ובתי מלאכה – כולל התקנה ושירות.",
+     "למפעלים, מוסכים ובתי מלאכה – כולל מכירה ושירות.",
      "למוסכים, מכוני רישוי וחנויות אופנועים.",
      "למוסכים ולמרכזי שירות לרכב."],
  en:["For warehouses, logistics centres and factories that move goods every day.",
