@@ -222,8 +222,8 @@ const story = {
 
 /* נתוני החברה — מסך "לוירון במבט אחד". אפשר לערוך מספרים ותיאורים כאן */
 const companyStats={
-he:[["1972","שנת ההקמה"],["42","עובדים"],["600+","לקוחות פעילים"],["1,150","מק״טים בקטלוג"],["25","מותגים מיוצגים"],["10","טכנאי שירות"],["5","ניידות שירות בכל הארץ"],["150","מדחסים בורגיים שהותקנו"],["30","גנרטורים תעשייתיים גדולים בשנה"]],
-en:[["1972","founded"],["42","employees"],["600+","active customers"],["1,150","catalog SKUs"],["25","brands represented"],["10","service technicians"],["5","service vans nationwide"],["150","rotary screw compressors installed"],["30","large industrial generators a year"]]
+he:[["1972","שנת ההקמה"],["42","עובדים"],["600+","לקוחות פעילים"],["1,150","מק״טים בקטלוג"],["25","מותגים מיוצגים"],["10","טכנאי שירות"],["5","ניידות שירות בכל הארץ"],["250","מדחסים בורגיים שהותקנו"],["180","ליפטים בשנה"]],
+en:[["1972","founded"],["42","employees"],["600+","active customers"],["1,150","catalog SKUs"],["25","brands represented"],["10","service technicians"],["5","service vans nationwide"],["250","rotary screw compressors installed"],["180","vehicle lifts a year"]]
 };
 const tagline={he:"לוירון – מרגישים שזה בית",en:"At Leviron, it feels like home"};
 /* הסלוגן על לוחית הפתיחה — שתי שורות מדורגות */
