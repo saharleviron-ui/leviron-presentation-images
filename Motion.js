@@ -746,7 +746,7 @@ new MutationObserver(()=>{
    מתחילה מתחילת הקטע עם הפתיח, מלאה ב-12 השניות הראשונות, ואז יורדת לרקע מינימלי.
    מנגנת עד שקף "שירות", דועכת בשקף הסרטונים ובכל מה שאחריו ובזמן ניגון סרטון ===== */
 (function(){
-  const MUSIC_PAGES=[0,8,9,10,11,1,2,13,12,3,4], LOUD=.8, BG=.035, OPEN_MS=12000;
+  const MUSIC_PAGES=[0,8,9,10,11,1,2,13,12,3,4], LOUD=.8, BG=.04375, /* +25% (היה .035) */  OPEN_MS=12000;
   const a=window.__bgm=new Audio(VID+"bg-music.mp3");a.loop=true;a.preload="auto";a.volume=0;
   let on=true,started=false,raf=0,t0=0,duckT=0;
   try{on=localStorage.getItem("lv-music")!=="off";}catch(e){}
@@ -764,7 +764,7 @@ new MutationObserver(()=>{
     btn.setAttribute("aria-pressed",on?"true":"false");btn.classList.toggle("off",!on);}
   /* שקף KARNAF: הסרטון מנגן עם המוזיקה שלו (במקום מוזיקת הרקע), רק בשקף הזה */
   function karnafAudio(){const v=document.querySelector("#stage .kvid video");if(!v)return;
-    if(settings.page===5&&on&&started){v.muted=false;v.volume=BG*1.3; /* המוזיקה של סרטון KARNAF – נמוכה, אבל חזקה ב-30% מהרקע */v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});}
+    if(settings.page===5&&on&&started){v.muted=false;v.volume=.0455; /* המוזיקה של סרטון KARNAF – נמוכה, אבל חזקה ב-30% מהרקע */v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});}
     else v.muted=true;}
   function sync(ms){label();karnafAudio();setTimeout(karnafAudio,250);setTimeout(karnafAudio,900);if(!started)return;
     if(!want()){fadeTo(0,1600);return;}
