@@ -663,8 +663,8 @@ new MutationObserver(()=>{
   stage.querySelectorAll("p").forEach(el=>{if(!el.textContent.includes("||"))return;const [a,b2]=el.textContent.split("||");el.textContent=a;const n=el.cloneNode(false);n.textContent=b2;n.classList.add("gen-p2");el.after(n);});
   const fig=document.createElement("figure");fig.className="gen-photo";
   fig.innerHTML='<img src="archive/family-dance-bg2.webp" alt="'+(he?"משפחת לוירון – הדורות שבנו את העסק":"The Leviron family – the generations who built the business")+'">'
-    +'<div class="dancer" aria-hidden="true"><i class="dn-shadow"></i><div class="dn-hop"><img src="archive/rhino-dancer.webp" alt=""></div></div>'; /* הקרנף רוקד: קפיצה, סיבוב ונחיתה בלופ */
-  void 0; /* הקרנף על כף היד: מסתובב וקד קידה בלופ */
+    +'<div class="dancer" aria-hidden="true"><i class="dn-shadow"></i><div class="dn-hop"><img src="archive/rhino-dancer.webp" alt=""></div></div>'; /* הקרנף מופיע קטן וגדל לגובה המלא */
+  void 0;
   lay.appendChild(fig);
   const cta=lay.querySelector(".cta");if(cta){cta.classList.add("on-photo");fig.appendChild(cta);} /* הכפתור עובר לפינת התמונה כדי לפנות לה גובה */
 }).observe(stage,{childList:true});
