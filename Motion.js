@@ -502,8 +502,8 @@ function karnafShow(t){
   return '<section class="kstage"><h1 id="heading" class="sr-only" tabindex="-1">KARNAF – '+(he?"הכי חזק בשטח":"Strongest in the field")+'</h1>'+
     '<div class="kframe"><div class="kplate kvid"><video src="'+VID+'karnaf-sound.mp4" poster="'+VID+'karnaf-sound.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div>'+
     w.map((x,i)=>'<span class="kword kw'+i+'" aria-hidden="true">'+x+'</span>').join("")+'</div>'+
-    (he?'<p class="kstory"><b>KARNAF – מותג הבית של לוירון.</b> המותג נולד ברעיון של ישראל ז״ל ואיציק, שבנו אותו לשם נרדף לציוד חזק ואמין בשטח.</p>'
-       :'<p class="kstory"><b>KARNAF – Leviron’s house brand.</b> Born from an idea of the late Israel and Itzik, who built it into a name for strong, reliable equipment in the field.</p>')+'</section>';
+    (he?'<p class="kstory"><b>KARNAF – מותג הבית של לוירון.</b> המותג נולד ברעיון של ישראל ז״ל ואיציק, שצפו את הקידמה, ובאומץ ובהחלטה שמעצבת עתיד בנו אותו לשם נרדף לציוד חזק ואמין בשטח.</p>'
+       :'<p class="kstory"><b>KARNAF – Leviron’s house brand.</b> Born from an idea of the late Israel and Itzik, who foresaw progress and, with courage and a future-shaping decision, built it into a name for strong, reliable equipment in the field.</p>')+'</section>';
 }
 /* באנרים שקופצים ונעלמים סביב הסרטון, אחד אחרי השני */
 let kwI=0;
@@ -607,14 +607,14 @@ const newHome={
    ["החלום","ב־1972 צבי הופמן ז״ל הקים את לוירון מתוך צורך שראה בשטח. שלושה דורות בנו את החברה צעד אחר צעד, וישראל ז״ל ואיציק, הדור השני, ראו שהיא צריכה בית גדול יותר – וחזו מתחם חדש במודיעין שבבעלות החברה.","archive/old-building-2.webp",true],
    ["המבנה","המתחם החדש במודיעין, שבבעלות החברה, משתרע על 5,900 מ״ר – כמעט פי שלושה מהיום. מבנה מודרני שמרכז את כל פעילות החברה תחת קורת גג אחת.","archive/new-3.webp"],
    ["המבט קדימה","יותר מקום פירושו יותר מלאי זמין, שירות טכני מהיר יותר ומקום להציג ללקוחות את מגוון הציוד. הבית החדש בנוי לגדול יחד עם השותפים שלנו.","archive/new-2-rhino.webp"],
-   ["ההגעה הביתה","בינואר 2027 לוירון עוברת הביתה – למתחם חדש שבבעלות החברה במודיעין. המעבר כולו נולד בראשם של ישראל ז״ל ואיציק, שראו וחזו את הבית החדש – והדור השלישי מוביל אותו קדימה.","archive/new-1-rhino.webp"]],
+   ["ההגעה הביתה","בינואר 2027 לוירון עוברת הביתה – למתחם חדש שבבעלות החברה במודיעין. המעבר כולו נולד בראשם של ישראל ז״ל ואיציק, שצפו את הקידמה וקיבלו באומץ החלטות שמעצבות עתיד – והדור השלישי ממשיך להוביל את החברה קדימה.","archive/new-1-rhino.webp"]],
   stats:[["ינואר 2027","מועד המעבר"],["5,900 מ״ר","שטח המשכן"],["פי 3","מהשטח היום"],["3","דורות"]]},
  en:{tag:"A dream taking shape",title:"A new home for Leviron",cta:"Leviron 360",
   chapters:[
    ["The dream","In 1972 the late Zvi Hoffman founded Leviron out of a need he saw in the field. Three generations built the company step by step, and the late Israel and Itzik, the second generation, saw that it needed a bigger home – and envisioned a new company-owned compound in Modi’in.","archive/old-building-2.webp",true],
    ["The building","The new company-owned compound in Modi’in covers 5,900 m² – almost three times today’s space. A modern building that brings all of the company’s activity under one roof.","archive/new-3.webp"],
    ["Looking ahead","More space means more stock on hand, faster technical service and room to show customers the full range. The new home is built to grow with our partners.","archive/new-2-rhino.webp"],
-   ["Coming home","In January 2027 Leviron moves home – to a new company-owned compound in Modi’in. The whole move was born in the minds of the late Israel and Itzik, who saw and envisioned the new home – and the third generation leads it forward.","archive/new-1-rhino.webp"]],
+   ["Coming home","In January 2027 Leviron moves home – to a new company-owned compound in Modi’in. The whole move was born in the minds of the late Israel and Itzik, who foresaw progress and boldly made future-shaping decisions – and the third generation keeps leading the company forward.","archive/new-1-rhino.webp"]],
   stats:[["January 2027","move date"],["5,900 m²","premises"],["3×","today’s space"],["3","generations"]]}
 };
 let nhI=0,nhT=0;const NH_STEP=9450; /* זמן לכל פרק – הוארך ב-35% כדי שיהיה זמן לקרוא */

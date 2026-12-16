@@ -83,7 +83,7 @@ const story = {
       [
         "החזון",
         "הדור השני המשיך לבנות",
-        "בנותיו של צבי הופמן, אריאלה וזהבה, וחתניו, ישראל ז״ל ואיציק, צמחו וגדלו עם העסק, קיבלו במסירות את הדרך שהתוו להם ציפקה וצבי ובנו משפחה מורחבת ומפוארת על היסודות שהניחו. ישראל ואיציק הובילו את לוירון לשלב הבא: מהרעיון שלהם נולד KARNAF – מותג הבית של לוירון, והם שראו וחזו את המתחם החדש שבבעלות החברה במודיעין.",
+        "בנותיו של צבי הופמן, אריאלה וזהבה, וחתניו, ישראל ז״ל ואיציק, צמחו וגדלו עם העסק, קיבלו במסירות את הדרך שהתוו להם ציפקה וצבי ובנו משפחה מורחבת ומפוארת על היסודות שהניחו. ישראל ואיציק ראו את הקידמה וצפו אותה מראש, ובאומץ ובהחלטות שמעצבות עתיד צעדו קדימה: מהרעיון שלהם נולד KARNAF – מותג הבית של לוירון, והם שראו וחזו את המתחם החדש שבבעלות החברה במודיעין.",
         "דור ההמשך",
         "בנותיו של צבי, ישראל רונן ז״ל ואיציק לוין",
         "החזון קיבל ביטוי ביום־יום: להתאים ציוד לעבודה ולתת מענה מקצועי גם אחרי הרכישה.",
@@ -165,7 +165,7 @@ const story = {
       [
         "The vision",
         "The second generation carried it forward",
-        "Zvi Hoffman’s daughters, Ariela and Zehava, and his sons-in-law, the late Israel and Itzik, grew up with the business, devotedly embraced the path Tzipka and Zvi set for them, and built a large, proud extended family on the foundations they laid. Israel and Itzik led Leviron into its next stage: KARNAF, Leviron’s house brand, was born from their idea – and they were the ones who saw and envisioned the new company-owned compound in Modi’in.",
+        "Zvi Hoffman’s daughters, Ariela and Zehava, and his sons-in-law, the late Israel and Itzik, grew up with the business, devotedly embraced the path Tzipka and Zvi set for them, and built a large, proud extended family on the foundations they laid. Israel and Itzik saw progress coming and anticipated it, and with courage and future-shaping decisions they stepped forward: KARNAF, Leviron’s house brand, was born from their idea – and they were the ones who saw and envisioned the new company-owned compound in Modi’in.",
         "Second generation",
         "Zvi’s daughters, the late Israel Ronen and Itzik Levin",
         "The vision took practical form in helping customers select the right equipment and supporting them after the sale.",
@@ -374,8 +374,8 @@ const brandData = [
   [
     "KARNAF",
     31,
-    "קרנף הוא מותג הבית של לוירון. אנחנו גאים בו ומרחיבים איתו את מגוון הציוד שלנו. המוצרים כוללים גנרטורים, מדחסים, איירלסים, ציוד ריתוך, שינוע, שטיפה ומוסכים.",
-    "KARNAF is Leviron’s house brand. We’re proud of its growth and continue to expand our range with it, including generators, compressors, airless sprayers, welding, material handling, cleaning and workshop equipment.",
+    "קרנף הוא מותג הבית של לוירון. הוא נולד ברעיון של ישראל ז״ל ואיציק, שצפו את הקידמה ובאומץ ובהחלטה שמעצבת עתיד הקימו ללוירון מותג בית משלה. המוצרים כוללים גנרטורים, מדחסים, איירלסים, ציוד ריתוך, שינוע, שטיפה ומוסכים.",
+    "KARNAF is Leviron’s house brand, born from an idea of the late Israel and Itzik, who foresaw progress and, with courage and a future-shaping decision, gave Leviron a brand of its own. Its range includes generators, compressors, airless sprayers, welding, material handling, cleaning and workshop equipment.",
     "multi"
   ],
   [
