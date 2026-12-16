@@ -962,3 +962,24 @@ body .story-layout.with-wide .gen-photo{width:min(100%,calc(64vh * 1942 / 810));
 .kstory b{color:#ff8a1f}
 /* שקף החזון: הפסקה השנייה – על ישראל ז״ל ואיציק */
 .gen-p2{margin-top:.5em!important;color:#fff}
+/* שקף החזון: הקרנף שבמרכז התמונה רוקד – קפיצה, סיבוב ונחיתה בלופ */
+.gen-photo .dancer{position:absolute;left:49.17%;top:32.3%;width:9.33%;height:61.9%;perspective:600px;pointer-events:none}
+.gen-photo .dn-hop{position:absolute;inset:0;transform-origin:50% 100%;animation:dnHop 3.2s cubic-bezier(.45,0,.35,1) infinite}
+.gen-photo .dancer .dn-hop img{position:static!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:50% 100%;display:block;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;filter:none!important;aspect-ratio:auto!important}
+.gen-photo .dn-shadow{position:absolute;left:12%;right:12%;bottom:-1.2%;height:4.5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);animation:dnShadow 3.2s cubic-bezier(.45,0,.35,1) infinite}
+@keyframes dnHop{
+  0%,100%{transform:translateY(0) rotateY(0) scale(1,1)}
+  8%{transform:translateY(0) rotateY(0) scale(1.05,.93)}
+  22%{transform:translateY(-16%) rotateY(180deg) scale(.98,1.03)}
+  36%{transform:translateY(0) rotateY(360deg) scale(1.06,.92)}
+  44%{transform:translateY(0) rotateY(360deg) scale(1,1)}
+  52%{transform:translateY(-6%) rotateY(360deg) rotateZ(-4deg) scale(1,1)}
+  60%{transform:translateY(0) rotateY(360deg) rotateZ(0) scale(1.04,.95)}
+  68%{transform:translateY(-6%) rotateY(360deg) rotateZ(4deg) scale(1,1)}
+  76%{transform:translateY(0) rotateY(360deg) rotateZ(0) scale(1.04,.95)}
+  84%{transform:translateY(0) rotateY(360deg) scale(1,1)}}
+@keyframes dnShadow{
+  0%,100%,44%,84%{transform:scale(1);opacity:1}
+  22%{transform:scale(.6);opacity:.45}
+  52%,68%{transform:scale(.85);opacity:.75}}
+@media (prefers-reduced-motion:reduce){.gen-photo .dn-hop,.gen-photo .dn-shadow{animation:none}}
