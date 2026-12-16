@@ -604,17 +604,17 @@ new MutationObserver(()=>{
 const newHome={
  he:{tag:"החלום שהפך למציאות",title:"בית חדש ללוירון",cta:"ללוירון 360",
   chapters:[
-   ["החלום","ב־1972 צבי הופמן ז״ל הקים את לוירון מתוך צורך שראה בשטח. שלושה דורות בנו את החברה צעד אחר צעד, וישראל ז״ל ואיציק, הדור השני, ראו שהיא צריכה בית גדול יותר – וחזו את המשכן החדש במודיעין.","archive/old-building-2.webp",true],
-   ["המבנה","המשכן החדש במודיעין משתרע על 5,900 מ״ר – כמעט פי שלושה מהיום. מבנה מודרני שמרכז את כל פעילות החברה תחת קורת גג אחת.","archive/new-3.webp"],
+   ["החלום","ב־1972 צבי הופמן ז״ל הקים את לוירון מתוך צורך שראה בשטח. שלושה דורות בנו את החברה צעד אחר צעד, וישראל ז״ל ואיציק, הדור השני, ראו שהיא צריכה בית גדול יותר – וחזו מתחם חדש במודיעין שבבעלות החברה.","archive/old-building-2.webp",true],
+   ["המבנה","המתחם החדש במודיעין, שבבעלות החברה, משתרע על 5,900 מ״ר – כמעט פי שלושה מהיום. מבנה מודרני שמרכז את כל פעילות החברה תחת קורת גג אחת.","archive/new-3.webp"],
    ["המבט קדימה","יותר מקום פירושו יותר מלאי זמין, שירות טכני מהיר יותר ומקום להציג ללקוחות את מגוון הציוד. הבית החדש בנוי לגדול יחד עם השותפים שלנו.","archive/new-2-rhino.webp"],
-   ["ההגעה הביתה","בינואר 2027 לוירון עוברת הביתה, למודיעין. המעבר כולו נולד בראשם של ישראל ז״ל ואיציק, שראו וחזו את הבית החדש – והדור השלישי מוביל אותו קדימה.","archive/new-1-rhino.webp"]],
+   ["ההגעה הביתה","בינואר 2027 לוירון עוברת הביתה – למתחם חדש שבבעלות החברה במודיעין. המעבר כולו נולד בראשם של ישראל ז״ל ואיציק, שראו וחזו את הבית החדש – והדור השלישי מוביל אותו קדימה.","archive/new-1-rhino.webp"]],
   stats:[["ינואר 2027","מועד המעבר"],["5,900 מ״ר","שטח המשכן"],["פי 3","מהשטח היום"],["3","דורות"]]},
  en:{tag:"A dream taking shape",title:"A new home for Leviron",cta:"Leviron 360",
   chapters:[
-   ["The dream","In 1972 the late Zvi Hoffman founded Leviron out of a need he saw in the field. Three generations built the company step by step, and the late Israel and Itzik, the second generation, saw that it needed a bigger home – and envisioned the new premises in Modi’in.","archive/old-building-2.webp",true],
-   ["The building","The new premises in Modi’in cover 5,900 m² – almost three times today’s space. A modern building that brings all of the company’s activity under one roof.","archive/new-3.webp"],
+   ["The dream","In 1972 the late Zvi Hoffman founded Leviron out of a need he saw in the field. Three generations built the company step by step, and the late Israel and Itzik, the second generation, saw that it needed a bigger home – and envisioned a new company-owned compound in Modi’in.","archive/old-building-2.webp",true],
+   ["The building","The new company-owned compound in Modi’in covers 5,900 m² – almost three times today’s space. A modern building that brings all of the company’s activity under one roof.","archive/new-3.webp"],
    ["Looking ahead","More space means more stock on hand, faster technical service and room to show customers the full range. The new home is built to grow with our partners.","archive/new-2-rhino.webp"],
-   ["Coming home","In January 2027 Leviron moves home, to Modi’in. The whole move was born in the minds of the late Israel and Itzik, who saw and envisioned the new home – and the third generation leads it forward.","archive/new-1-rhino.webp"]],
+   ["Coming home","In January 2027 Leviron moves home – to a new company-owned compound in Modi’in. The whole move was born in the minds of the late Israel and Itzik, who saw and envisioned the new home – and the third generation leads it forward.","archive/new-1-rhino.webp"]],
   stats:[["January 2027","move date"],["5,900 m²","premises"],["3×","today’s space"],["3","generations"]]}
 };
 let nhI=0,nhT=0;const NH_STEP=9450; /* זמן לכל פרק – הוארך ב-35% כדי שיהיה זמן לקרוא */
