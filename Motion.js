@@ -617,7 +617,7 @@ const newHome={
    ["Coming home","In January 2027 Leviron moves home – to a new company-owned compound in Modi’in. The whole move was born in the minds of the late Israel and Itzik, who foresaw progress and boldly made future-shaping decisions – and the third generation keeps leading the company forward.","archive/new-1-rhino.webp"]],
   stats:[["January 2027","move date"],["5,900 m²","premises"],["3×","today’s space"],["3","generations"]]}
 };
-let nhI=0,nhT=0;const NH_STEP=9450; /* זמן לכל פרק – הוארך ב-35% כדי שיהיה זמן לקרוא */
+let nhI=0,nhT=0;const NH_STEP=18000; /* 18 שניות לכל פרק */
 function newHomeShow(t){
   const he=settings.lang==="he",c=newHome[he?"he":"en"],s=story[settings.lang],next=sequence[sequence.indexOf(11)+1];
   const pics=c.chapters.map((x,i)=>'<img class="nh-pic'+(x[3]?' past':'')+(i===nhI?' on':'')+'" src="'+x[2]+'" alt="">').join("");
