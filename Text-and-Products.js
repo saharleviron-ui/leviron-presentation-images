@@ -83,9 +83,9 @@ const story = {
       [
         "החזון",
         "הדור השני המשיך לבנות",
-        "בנותיו של צבי הופמן, אריאלה וזהבה, וחתניו, ישראל ואיציק, כאנשים שצמחו וגדלו עם העסק, קיבלו במסירות את הדרך שהתוו להם ציפקה וצבי – ובנו משפחה מורחבת ומפוארת על היסודות שהניחו צבי וציפקה.",
+        "בנותיו של צבי הופמן, אריאלה וזהבה, וחתניו, ישראל ז״ל ואיציק, צמחו וגדלו עם העסק, קיבלו במסירות את הדרך שהתוו להם ציפקה וצבי ובנו משפחה מורחבת ומפוארת על היסודות שהניחו. ישראל ואיציק הובילו את לוירון לשלב הבא: מהרעיון שלהם נולד KARNAF – מותג הבית של לוירון, והם שראו וחזו את הבית החדש של החברה במודיעין.",
         "דור ההמשך",
-        "בנותיו של צבי, ישראל רונן ואיציק לוין",
+        "בנותיו של צבי, ישראל רונן ז״ל ואיציק לוין",
         "החזון קיבל ביטוי ביום־יום: להתאים ציוד לעבודה ולתת מענה מקצועי גם אחרי הרכישה.",
         "לדור השלישי",
         "משפחה שהיא בית"
@@ -106,9 +106,9 @@ const story = {
         "בתחילת 2027 לוירון מתכננת לעבור למשכן החדש. הבניין משקף את הדרך שעברה החברה בשלושה דורות ואת המקום שאליו הדור השלישי מוביל אותה.",
         "מועד מעבר מתוכנן",
         "ינואר 2027",
-        "המשכן החדש ייתן ביטוי פיזי לחזון שהתחיל אצל צבי הופמן.",
+        "המשכן החדש במודיעין ייתן ביטוי פיזי לחזון של ישראל ז״ל ואיציק.",
         "ללוירון 360",
-        "7,000 מ״ר · פי שלושה וחצי מהיום"
+        "5,900 מ״ר · כמעט פי שלושה מהיום"
       ]
     ],
     "notes": [
@@ -165,9 +165,9 @@ const story = {
       [
         "The vision",
         "The second generation carried it forward",
-        "Zvi Hoffman’s daughters, Ariela and Zehava, and his sons-in-law, Israel and Itzik – people who grew up with the business – devotedly embraced the path Tzipka and Zvi set for them, and built a large, proud extended family on the foundations Zvi and Tzipka laid.",
+        "Zvi Hoffman’s daughters, Ariela and Zehava, and his sons-in-law, the late Israel and Itzik, grew up with the business, devotedly embraced the path Tzipka and Zvi set for them, and built a large, proud extended family on the foundations they laid. Israel and Itzik led Leviron into its next stage: KARNAF, Leviron’s house brand, was born from their idea – and they were the ones who saw and envisioned the company’s new home in Modi’in.",
         "Second generation",
-        "Zvi’s daughters, Israel Ronen and Itzik Levin",
+        "Zvi’s daughters, the late Israel Ronen and Itzik Levin",
         "The vision took practical form in helping customers select the right equipment and supporting them after the sale.",
         "The third generation",
         "A family that feels like home"
@@ -188,9 +188,9 @@ const story = {
         "Leviron plans to move to its new premises in early 2027. The building reflects the company’s growth across three generations and where the third generation is taking it.",
         "Planned move",
         "January 2027",
-        "The new premises give physical form to the vision that began with Zvi Hoffman.",
+        "The new premises in Modi’in give physical form to the vision of the late Israel and Itzik.",
         "Leviron 360",
-        "7,000 m² · three and a half times today’s space"
+        "5,900 m² · almost three times today’s space"
       ]
     ],
     "notes": [
