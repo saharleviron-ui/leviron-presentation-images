@@ -73,7 +73,7 @@ const story = {
       [
         "הרעיון",
         "<span class=\"h1-pre\">צבי הופמן יחד עם ציפקה השותפה לעסק ולחיים</span><br>ראו צורך בשטח",
-        "לוירון התחילה ברעיון של המייסד, צבי הופמן ז״ל: לתת לבעלי מקצוע בישראל ציוד תעשייתי לעבודה מורכבת ועוצמתית - מתוך מקום לתת כתובת מקצועית לעסקים - לפנות אליה.\n\nלצידו של צבי עמדה ציפי, המכונה ציפקה – שותפה מלאה ביצירת העסק. היא הייתה עוגן עבור צבי ועבור העסק: שותפה פעילה ויוצרת, שבנתה את חוזקה של לוירון וראתה בה עסק שצועד קדימה.\n\nב־1972 הוא הפך את הרעיון לעסק משפחתי. הוא בחר ציוד שעומד בתנאי עבודה מאומצת, צבי - הכיר את הלקוחות בשמם, ודאג שמי שקנה אצלו יקבל גם ייעוץ, חלפים ושירות ללא דופי.\n\nמהערכים האלה – מקצועיות, אמינות ויחס אישי – נבנתה לוירון של היום והפכה לבית לציוד תעשייתי ושם נרדף לעוצמה ואמינות בתחום.",
+        "לוירון התחילה ברעיון של המייסד, צבי הופמן ז״ל: לתת לבעלי מקצוע בישראל ציוד תעשייתי לעבודה מורכבת ועוצמתית – וכתובת מקצועית לפנות אליה.\n\nלצידו עמדה ציפי, המכונה ציפקה – שותפה מלאה ביצירת העסק ועוגן עבור צבי ועבור החברה.\n\nב־1972 הפך צבי את הרעיון לעסק משפחתי: ציוד שעומד בתנאי עבודה מאומצת, היכרות אישית עם הלקוחות, וייעוץ, חלפים ושירות ללא דופי.\n\nישראל ז״ל ואיציק לקחו את המושכות והצעידו את העסק קדימה בראייה עסקית נכונה ופורצת דרך – וזה מה שהביא את לוירון למקום שבו היא נמצאת היום.",
         "המייסד",
         "צבי הופמן ז״ל",
         "הקים עסק משפחתי בתחום הציוד הטכני וכלי העבודה.",
@@ -83,7 +83,7 @@ const story = {
       [
         "החזון",
         "הדור השני המשיך לבנות",
-        "בנותיו של צבי הופמן, אריאלה וזהבה, וחתניו, ישראל ז״ל ואיציק, גדלו עם העסק ובנו משפחה מורחבת על היסודות שהניחו צבי וציפקה.||ישראל ז״ל ואיציק לקחו את המושכות והצעידו את העסק קדימה בראייה עסקית נכונה ופורצת דרך: הם צפו את הקידמה, הקימו את KARNAF – מותג הבית של לוירון, וחזו את המתחם החדש שבבעלות החברה במודיעין. בזכותם לוירון נמצאת היום במקום שאליו התפתחה.",
+        "בנותיו של צבי הופמן, אריאלה וזהבה, וחתניו, ישראל ז״ל ואיציק, צמחו וגדלו עם העסק, קיבלו במסירות את הדרך שהתוו להם ציפקה וצבי ובנו משפחה מורחבת ומפוארת על היסודות שהניחו.||ישראל ואיציק ראו את הקידמה וצפו אותה מראש, ובאומץ ובהחלטות שמעצבות עתיד צעדו קדימה: מהרעיון שלהם נולד KARNAF – מותג הבית של לוירון, והם שראו וחזו את המתחם החדש שבבעלות החברה במודיעין.",
         "דור ההמשך",
         "בנותיו של צבי, ישראל רונן ז״ל ואיציק לוין",
         "החזון קיבל ביטוי ביום־יום: להתאים ציוד לעבודה ולתת מענה מקצועי גם אחרי הרכישה.",
@@ -155,7 +155,7 @@ const story = {
       [
         "The idea",
         "<span class=\"h1-pre\">Zvi Hoffman, together with Tzipka – his partner in business and in life –</span><br>saw a need in the field",
-        "Leviron began with an idea of its founder, the late Zvi Hoffman: to give professionals in Israel industrial equipment for complex, demanding work – and to give businesses a professional address to turn to.\n\nAt Zvi’s side stood Tzipi, known as “Tzipka” – a full partner in creating the business. She was an anchor for Zvi and for the company: an active, creative partner who built Leviron’s strength and saw it as a business always moving forward.\n\nIn 1972 he turned the idea into a family business. He chose equipment built for heavy-duty work, knew his customers by name, and made sure that everyone who bought from him also got advice, spare parts and flawless service.\n\nFrom these values – professionalism, reliability and a personal touch – today’s Leviron was built, becoming a home for industrial equipment and a byword for strength and reliability in the field.",
+        "Leviron began with an idea of its founder, the late Zvi Hoffman: to give professionals in Israel industrial equipment for complex, demanding work – and a professional address to turn to.\n\nAt his side stood Tzipi, known as “Tzipka” – a full partner in creating the business and an anchor for Zvi and the company.\n\nIn 1972 Zvi turned the idea into a family business: equipment built for tough working conditions, a personal relationship with customers, and flawless advice, spare parts and service.\n\nThe late Israel and Itzik took the reins and drove the business forward with sound, groundbreaking business vision – which brought Leviron to where it is today.",
         "Founder",
         "Zvi Hoffman",
         "He founded a family business focused on technical equipment and professional tools.",
@@ -165,7 +165,7 @@ const story = {
       [
         "The vision",
         "The second generation carried it forward",
-        "Zvi Hoffman’s daughters, Ariela and Zehava, and his sons-in-law, the late Israel and Itzik, grew up with the business and built an extended family on the foundations Zvi and Tzipka laid.||The late Israel and Itzik took the reins and drove the business forward with sound, groundbreaking business vision: they foresaw progress, created KARNAF – Leviron’s house brand – and envisioned the new company-owned compound in Modi’in. Thanks to them, Leviron has grown into what it is today.",
+        "Zvi Hoffman’s daughters, Ariela and Zehava, and his sons-in-law, the late Israel and Itzik, grew up with the business, devotedly embraced the path Tzipka and Zvi set for them, and built a large, proud extended family on the foundations they laid.||Israel and Itzik saw progress coming and anticipated it, and with courage and future-shaping decisions they stepped forward: KARNAF, Leviron’s house brand, was born from their idea – and they were the ones who saw and envisioned the new company-owned compound in Modi’in.",
         "Second generation",
         "Zvi’s daughters, the late Israel Ronen and Itzik Levin",
         "The vision took practical form in helping customers select the right equipment and supporting them after the sale.",
