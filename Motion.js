@@ -659,6 +659,8 @@ new MutationObserver(()=>{
   if(settings.page!==9||stage.querySelector(".gen-photo"))return;
   const lay=stage.querySelector(".story-layout"),card=stage.querySelector(".story-card");if(!lay||!card)return;
   const he=settings.lang==="he";card.remove();lay.classList.add("with-wide");
+  /* טקסט עם || מתפצל לשתי פסקאות */
+  stage.querySelectorAll("p").forEach(el=>{if(!el.textContent.includes("||"))return;const [a,b2]=el.textContent.split("||");el.textContent=a;const n=el.cloneNode(false);n.textContent=b2;n.classList.add("gen-p2");el.after(n);});
   const fig=document.createElement("figure");fig.className="gen-photo";
   fig.innerHTML='<img src="archive/family-rhino-bg2.webp" alt="'+(he?"משפחת לוירון – הדורות שבנו את העסק":"The Leviron family – the generations who built the business")+'">'
     +'<div class="rhino" aria-hidden="true"><i class="rh-shadow"></i><div class="rh-hop"><div class="rh-breathe"><div class="rh-squash"><div class="rh-spin">'

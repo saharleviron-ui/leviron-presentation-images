@@ -83,7 +83,7 @@ const story = {
       [
         "החזון",
         "הדור השני המשיך לבנות",
-        "בנותיו של צבי הופמן, אריאלה וזהבה, וחתניו, ישראל ז״ל ואיציק, צמחו וגדלו עם העסק, קיבלו במסירות את הדרך שהתוו להם ציפקה וצבי ובנו משפחה מורחבת ומפוארת על היסודות שהניחו. ישראל ואיציק ראו את הקידמה וצפו אותה מראש, ובאומץ ובהחלטות שמעצבות עתיד צעדו קדימה: מהרעיון שלהם נולד KARNAF – מותג הבית של לוירון, והם שראו וחזו את המתחם החדש שבבעלות החברה במודיעין.",
+        "בנותיו של צבי הופמן, אריאלה וזהבה, וחתניו, ישראל ז״ל ואיציק, גדלו עם העסק ובנו משפחה מורחבת על היסודות שהניחו צבי וציפקה.||ישראל ז״ל ואיציק לקחו את המושכות והצעידו את העסק קדימה בראייה עסקית נכונה ופורצת דרך: הם צפו את הקידמה, הקימו את KARNAF – מותג הבית של לוירון, וחזו את המתחם החדש שבבעלות החברה במודיעין. בזכותם לוירון נמצאת היום במקום שאליו התפתחה.",
         "דור ההמשך",
         "בנותיו של צבי, ישראל רונן ז״ל ואיציק לוין",
         "החזון קיבל ביטוי ביום־יום: להתאים ציוד לעבודה ולתת מענה מקצועי גם אחרי הרכישה.",
@@ -165,7 +165,7 @@ const story = {
       [
         "The vision",
         "The second generation carried it forward",
-        "Zvi Hoffman’s daughters, Ariela and Zehava, and his sons-in-law, the late Israel and Itzik, grew up with the business, devotedly embraced the path Tzipka and Zvi set for them, and built a large, proud extended family on the foundations they laid. Israel and Itzik saw progress coming and anticipated it, and with courage and future-shaping decisions they stepped forward: KARNAF, Leviron’s house brand, was born from their idea – and they were the ones who saw and envisioned the new company-owned compound in Modi’in.",
+        "Zvi Hoffman’s daughters, Ariela and Zehava, and his sons-in-law, the late Israel and Itzik, grew up with the business and built an extended family on the foundations Zvi and Tzipka laid.||The late Israel and Itzik took the reins and drove the business forward with sound, groundbreaking business vision: they foresaw progress, created KARNAF – Leviron’s house brand – and envisioned the new company-owned compound in Modi’in. Thanks to them, Leviron has grown into what it is today.",
         "Second generation",
         "Zvi’s daughters, the late Israel Ronen and Itzik Levin",
         "The vision took practical form in helping customers select the right equipment and supporting them after the sale.",
