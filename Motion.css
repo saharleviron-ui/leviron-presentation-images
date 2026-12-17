@@ -990,3 +990,14 @@ body .story-layout.with-wide .gen-photo{width:min(100%,calc(64vh * 1942 / 810));
  48%,58%{transform:translate(-28.441%,0%) translate(63.904%,60.929%) scale(1.12) translate(-63.904%,-60.929%);animation-timing-function:cubic-bezier(.65,0,.35,1)}
  98%,100%{transform:translate(0%,0%) translate(35.463%,60.929%) scale(1.12) translate(-35.463%,-60.929%)}}
 @media (prefers-reduced-motion:reduce){.mx-intro .gaugebox>.gbub,.mx-intro .gbub .gcnt{animation:none}}
+/* שקף החזון: קולאז' תמונות המשפחה (16:9) */
+.gen-photo.collage{aspect-ratio:2576/1449;max-height:none;width:min(100%,calc((100dvh - 330px) * 2576 / 1449));margin-inline:auto}
+.gen-photo.collage img{object-fit:cover;background:none}
+@media (max-width:700px){.gen-photo.collage{width:100%}}
+/* שקף החזון עם הקולאז': טקסט מימין, קולאז' משמאל (כמו שקף הרעיון) */
+@media (min-width:901px){
+ .story-layout.with-wide:has(.gen-photo.collage){display:grid!important;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr)!important;grid-template-rows:auto!important;align-items:center;gap:clamp(20px,2.6vw,48px)}
+ .story-layout.with-wide:has(.gen-photo.collage) .gen-photo.collage{width:100%!important;min-width:0;max-width:100%;grid-column:2!important;grid-row:1!important;align-self:center}
+ .story-layout.with-wide:has(.gen-photo.collage)>div{grid-column:1!important;grid-row:1!important;min-width:0}
+ .gen-photo.collage img{max-width:100%}
+}
